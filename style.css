@@ -39,6 +39,35 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .hero-in{max-width:1360px;margin:0 auto;padding:10px 16px 14px}
 
+/* ───────── 최상단 3개 지도 탭 (돈아끼는·맛있는·교육) ─────────
+   good-price-map과 같은 디자인·순서: 어느 화면에서든 한 앱처럼 오간다. */
+.modes{
+  flex:0 0 auto;padding:7px 0;
+  background:rgba(255,255,255,.055);
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.modes-in{
+  display:flex;align-items:center;gap:6px;max-width:1360px;margin:0 auto;padding:0 18px;
+}
+.mode{
+  flex:1 1 0;min-width:0;max-width:330px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:7px 13px;border:1px solid rgba(255,255,255,.22);border-radius:999px;
+  background:rgba(255,255,255,.10);color:#c9d2e2;
+  font-family:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.01em;
+  cursor:pointer;white-space:nowrap;text-decoration:none;
+  transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .12s;
+}
+.mode:hover{background:rgba(255,255,255,.17);color:#fff}
+.mode:active{transform:scale(.98)}
+.mode:focus-visible{outline:2px solid #ffb066;outline-offset:2px}
+.mode.is-on{
+  background:#fff;border-color:#fff;color:var(--ink);
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.75)
+}
+.mode-e{font-size:15px;line-height:1}
+.mode-t{letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 /* 분류 탭 — 히어로 최상단 */
 .tabs{
   display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
@@ -291,12 +320,20 @@ ul,ol{margin:0;padding:0;list-style:none}
   .sheet{left:auto;right:0;bottom:0;top:0;transform:none;width:min(520px,42vw);max-height:100dvh;border-radius:18px 0 0 18px;animation:side .2s ease-out}
   @keyframes side{from{transform:translateX(20px);opacity:.7}to{transform:translateX(0);opacity:1}}
 }
+@media (max-width:900px){
+  .modes-in{padding:0 12px;gap:5px}
+  .mode{font-size:12.5px;padding:7px 8px;gap:5px}
+}
 @media (max-width:540px){
   .flabel{width:48px}
   .hero h1{font-size:22px}
   .map-hint{display:none}
 }
 @media (max-width:430px){
+  .modes{padding:6px 0}
+  .modes-in{padding:0 8px;gap:4px}
+  .mode{flex:1 1 auto;font-size:12px;padding:7px 5px;gap:4px}
+  .mode-e{font-size:13.5px}
   .tabs{gap:5px}
   .tab{padding:7px 10px;font-size:13px;gap:4px}
   .tab b{font-size:10.5px}
@@ -306,4 +343,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(17,24,39,.16)}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{
   background:rgba(17,24,39,.86);color:#fff;font-weight:800;font-size:12px;box-shadow:0 1px 6px rgba(0,0,0,.25)
+}
+
+/* 좁은 폰(360px 이하)에서도 3개 지도 탭이 한 줄에 다 들어가게 */
+@media (max-width:360px){
+  .mode{font-size:11px;padding:6px 4px;gap:3px}
+  .mode-e{font-size:12.5px}
 }

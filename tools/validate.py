@@ -185,12 +185,42 @@ def check_copy():
     if 'localStorage' not in app:
         err('localStorage 저장 없음')
 
-    # 외부 CDN 금지 (로컬 자산만)
+    # 외부 CDN 금지 (로컬 자산만). 단, 상단 3개 지도 탭은 자산이 아니라 다른 지도로 가는 링크다.
+    SIBLING = 'https://hshsnoh-sketch.github.io/good---price---map/'
     for m in re.finditer(r'(?:src|href)="(https?://[^"]+)"', html):
         url = m.group(1)
         if 'openstreetmap.org' in url or url.startswith('data:'):
             continue
+        if url.startswith(SIBLING):
+            continue
         err('외부 자산 참조: ' + url)
+
+    # 상단 3개 지도 탭: good-price-map과 같은 순서·디자인, 분류 탭보다 위
+    i_modes = html.find('class="modes"')
+    if i_modes < 0:
+        err('최상단 3개 지도 탭 없음(.modes)')
+    elif i_tabs >= 0 and i_modes > i_tabs:
+        err('3개 지도 탭이 분류 탭보다 아래에 있음')
+    for lab, href in (('💸', SIBLING), ('🍴', SIBLING + '?mode=tasty'), ('🎓', './')):
+        if ('%s</span><span class="mode-t">' % lab) not in html:
+            err('3개 지도 탭 아이콘 누락: ' + lab)
+        if 'href="%s"' % href not in html:
+            err('3개 지도 탭 링크 누락: ' + href)
+    for lab in ('<span class="mode-t">돈아끼는 지도</span>',
+                '<span class="mode-t">맛있는 지도</span>',
+                '<span class="mode-t">내 아이 교육지도</span>'):
+        if lab not in html:
+            err('3개 지도 탭 라벨 누락: ' + lab)
+    if 'class="mode is-on"' not in html or 'aria-current="page"' not in html:
+        err('교육지도 탭이 active(aria-current)로 표시되지 않음')
+    _e = html.find('돈아끼는 지도</span>')
+    _t = html.find('맛있는 지도</span>')
+    _s = html.find('내 아이 교육지도</span>')
+    if not (_e < _t < _s):
+        err('3개 지도 탭 순서가 돈아끼는 → 맛있는 → 교육이 아님')
+    for cls in ('.modes{', '.modes-in{', '.mode{', '.mode.is-on{'):
+        if cls not in css:
+            err('3개 지도 탭 스타일 누락: ' + cls)
 
     # 필수 파일
     for f in ('index.html', 'style.css', 'app.js', 'data/edu.json',

@@ -73,13 +73,29 @@ def main():
             result: document.querySelector('#resultLine').innerText,
             pins: document.querySelectorAll('.leaflet-marker-icon').length,
             sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-            tagsHint: document.querySelector('#tagFilter').innerText
+            tagsHint: document.querySelector('#tagFilter').innerText,
+            modes: [...document.querySelectorAll('.modes .mode')].map(t => t.innerText.replace(/\s+/g, ' ').trim()),
+            modeHrefs: [...document.querySelectorAll('.modes .mode')].map(t => t.getAttribute('href')),
+            modeCurrent: [...document.querySelectorAll('.modes .mode')].map(t => t.getAttribute('aria-current')),
+            modeTops: [...document.querySelectorAll('.modes .mode')].map(t => Math.round(t.getBoundingClientRect().top)),
+            modeTrunc: [...document.querySelectorAll('.modes .mode .mode-t')].map(t => t.scrollWidth - t.clientWidth),
+            modesTop: document.querySelector('.modes').getBoundingClientRect().top,
+            modesBottom: document.querySelector('.modes').getBoundingClientRect().bottom
           };
         }""")
         print('1 데스크톱:', json.dumps(st, ensure_ascii=False))
         check(st['title'].startswith('천안·아산 내 아이 교육지도'), '문서 제목')
         check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
         check(st['tabsBottom'] <= st['h1Top'] + 1, '분류 탭이 제목 위(최상단)에 있음')
+        GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
+        check(st['modes'] == ['💸 돈아끼는 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'],
+              f"최상단 3개 지도 탭 순서·라벨: {st['modes']}")
+        check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './'],
+              f"3개 탭 링크 = 돈아끼는/맛있는(?mode=tasty)/교육: {st['modeHrefs']}")
+        check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None, '교육지도 탭이 active')
+        check(st['modesBottom'] <= st['tabsTop'] + 1, '3개 지도 탭이 분류 탭보다 위')
+        check(len(set(st['modeTops'])) == 1, f"3개 탭 한 줄: {st['modeTops']}")
+        check(max(st['modeTrunc']) <= 1, f"3개 탭 글자 잘림 없음: {st['modeTrunc']}")
         check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '탭 건수 = 3,009/1,900/410/699')
         check(st['sw'] <= st['cw'] + 1, f"가로 넘침 없음 (scrollWidth {st['sw']} / client {st['cw']})")
         check(st['pins'] > 0, f"지도 핀 표시 {st['pins']}")
@@ -174,12 +190,24 @@ def main():
           const t = document.querySelector('#tabs').getBoundingClientRect();
           const h = document.querySelector('h1').getBoundingClientRect();
           const mp = document.querySelector('#map').getBoundingClientRect();
+          const tabs = document.querySelector('#tabs').getBoundingClientRect();
+          const tabsAll = [...document.querySelectorAll('.modes .mode')];
           return {tabsBottom: t.bottom, h1Top: h.top, mapTop: mp.top, mapH: mp.height,
                   sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-                  pins: document.querySelectorAll('.leaflet-marker-icon').length};
+                  pins: document.querySelectorAll('.leaflet-marker-icon').length,
+                  catTop: tabs.top,
+                  modeTops: tabsAll.map(x => Math.round(x.getBoundingClientRect().top)),
+                  modeRight: Math.round(tabsAll[tabsAll.length - 1].getBoundingClientRect().right),
+                  modeTrunc: [...document.querySelectorAll('.modes .mode .mode-t')].map(x => x.scrollWidth - x.clientWidth),
+                  modeBarOverflow: document.querySelector('.modes').scrollWidth - document.querySelector('.modes').clientWidth};
         }""")
         print('3 모바일:', json.dumps(ms, ensure_ascii=False))
         check(ms['tabsBottom'] <= ms['h1Top'] + 1, '모바일: 탭이 제목 위')
+        check(len(set(ms['modeTops'])) == 1, f"모바일: 3개 지도 탭 한 줄: {ms['modeTops']}")
+        check(max(ms['modeTrunc']) <= 1, f"모바일: 3개 지도 탭 글자 잘림 없음: {ms['modeTrunc']}")
+        check(ms['modeRight'] <= ms['cw'] + 1 and ms['modeBarOverflow'] <= 1,
+              f"모바일: 3개 지도 탭이 화면 안: right {ms['modeRight']} / overflow {ms['modeBarOverflow']}")
+        check(ms['catTop'] >= ms['modeTops'][0], '모바일: 분류 탭이 3개 지도 탭 아래')
         check(ms['sw'] <= ms['cw'] + 1, f"모바일: 가로 넘침 없음 ({ms['sw']}/{ms['cw']})")
         check(ms['mapH'] >= 280, f"모바일 지도 높이 {ms['mapH']:.0f}px")
         m.screenshot(path=os.path.join(SHOTS, 'edu-map-mobile.png'), full_page=False)
