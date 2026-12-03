@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""천안·아산 내 아이 교육지도 — 배포 전 데이터·화면 문구 점검.
+
+- data/edu.json 문법·필수값·좌표 범위·중복·집계 일치
+- 화면 문구(제목·탭·태그) 맞춤법·띄어쓰기 규칙
+- 정적 자산 참조(외부 CDN 없이 로컬만)
+"""
+import json, os, re, sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LAT = (36.60, 37.05)
+LNG = (126.80, 127.45)
+CATS = ('학습', '운동', '예술')
+GUS = ('천안 서북구', '천안 동남구', '아산시')
+COORDS = ('건물 확인', '같은 번지 건물', '공공데이터 좌표', '도로명 위치 추정', '좌표 미확보')
+TAGS = {
+    '학습': ['기초 꼼꼼', '진도 빠름', '숙제 많음', '소수 정예', '1:1 관리', '원장 직강', '내신·입시 전문', '셔틀버스 있음', '형제 할인'],
+    '운동': ['학교 앞 픽업·하원', '주말반 있음', '방학 돌봄·특강', '시설 깨끗함', '아이가 가기 좋아함', '인성·예절 강조', '선수 출신·전공 강사', '정식 단증·자격증'],
+    '예술': ['1:1 개인 레슨', '음대·미대 전공 강사', '개인 연습실 충분', '악기 대여 가능', '정기 연주회·전시회', '창의·표현 미술', '재료비 포함', '픽업·셔틀 있음'],
+}
+
+errors, warns = [], []
+
+
+def err(m):
+    errors.append(m)
+
+
+def warn(m):
+    warns.append(m)
+
+
+def check_data():
+    p = os.path.join(ROOT, 'data', 'edu.json')
+    data = json.load(open(p, encoding='utf-8'))
+    meta, items = data['meta'], data['items']
+    if meta['title'] != '천안·아산 내 아이 교육지도':
+        err('제목이 지시와 다름: ' + meta['title'])
+    if meta['asOf'] != '2026-12-03':
+        err('기준일이 다름: ' + meta['asOf'])
+    if len(items) < 2000:
+        err('수록 항목이 너무 적음: %d' % len(items))
+
+    ids, keys = set(), set()
+    cnt = Counter()
+    region = Counter()
+    coords = Counter()
+    srcs = Counter()
+    for it in items:
+        for k in ('id', 'n', 'cat', 'sub', 'gu', 'addr', 'coord', 'src', 'asOf'):
+            if it.get(k) in (None, ''):
+                err('필수값 없음 %s / %s' % (it.get('n'), k))
+        if it['cat'] not in CATS:
+            err('분류 값 오류 %s / %s' % (it['n'], it['cat']))
+        if it['gu'] not in GUS:
+            err('지역 값 오류 %s / %s' % (it['n'], it['gu']))
+        if it['coord'] not in COORDS:
+            err('좌표 상태 값 오류 %s / %s' % (it['n'], it['coord']))
+        if ('천안시' not in it['addr']) and ('아산시' not in it['addr']):
+            err('주소가 천안·아산이 아님 %s / %s' % (it['n'], it['addr']))
+        lat, lng = it.get('lat'), it.get('lng')
+        if lat is None or lng is None:
+            if it['coord'] != '좌표 미확보':
+                err('좌표 없는데 상태가 다름 %s / %s' % (it['n'], it['coord']))
+        else:
+            if not (LAT[0] <= lat <= LAT[1] and LNG[0] <= lng <= LNG[1]):
+                err('좌표 범위 밖 %s %s,%s' % (it['n'], lat, lng))
+            if it['coord'] == '좌표 미확보':
+                err('좌표 있는데 미확보 표기 %s' % it['n'])
+        if it['id'] in ids:
+            err('id 중복 ' + it['id'])
+        ids.add(it['id'])
+        k2 = (it['n'].replace(' ', ''), it['addr'].replace(' ', ''))
+        if k2 in keys:
+            err('이름+주소 중복 %s / %s' % k2)
+        keys.add(k2)
+        cnt[it['cat']] += 1
+        region[it['gu']] += 1
+        coords[it['coord']] += 1
+        srcs['나이스' if it['src'].startswith('나이스') else '행안부'] += 1
+
+        y = it.get('years')
+        if y is not None and not (0 <= y <= 60):
+            err('업력 값 이상 %s / %s' % (it['n'], y))
+        o = it.get('open') or ''
+        if o and not re.fullmatch(r'\d{8}', o):
+            err('개설일 형식 오류 %s / %s' % (it['n'], o))
+        fee = it.get('fee') or ''
+        if fee:
+            if not re.search(r':\d+', fee):
+                err('수강료에 금액이 없음 %s / %s' % (it['n'], fee[:40]))
+            if fee.count('(') != fee.count(')'):
+                warn('수강료 원문 괄호 불일치(원자료 그대로) %s / %s' % (it['n'], fee[:40]))
+        cap = it.get('cap')
+        if cap is not None and (not isinstance(cap, int) or cap < 0 or cap > 5000):
+            err('정원 값 이상 %s / %s' % (it['n'], cap))
+
+    for c in CATS:
+        if meta['counts'].get(c) != cnt[c]:
+            err('분류 집계 불일치 %s: meta %s / 실제 %s' % (c, meta['counts'].get(c), cnt[c]))
+    if meta['total'] != len(items):
+        err('전체 집계 불일치 meta %s / 실제 %s' % (meta['total'], len(items)))
+    for g in GUS:
+        if meta['regions'].get(g) != region[g]:
+            err('지역 집계 불일치 %s' % g)
+    for k, v in coords.items():
+        if meta['coord'].get(k) != v:
+            err('좌표 집계 불일치 %s: meta %s / 실제 %s' % (k, meta['coord'].get(k), v))
+
+    # 좌표 확인율 (브리프 보고 대상)
+    confirmed = coords['건물 확인'] + coords['같은 번지 건물'] + coords['공공데이터 좌표']
+    rate = confirmed / len(items) * 100
+    if rate < 97:
+        warn('건물 단위 좌표 확인율 %.1f%% (브리프 보고 대상)' % rate)
+    print('좌표 확인 %d/%d = %.1f%% · 추정 %d · 미확보 %d'
+          % (confirmed, len(items), rate, coords['도로명 위치 추정'], coords['좌표 미확보']))
+
+    # 출처 건수
+    s0 = meta['sources'][0]['count']
+    if s0 != srcs['나이스']:
+        err('나이스 출처 건수 불일치 %s / %s' % (s0, srcs['나이스']))
+    if meta['sources'][1]['count'] != srcs['행안부']:
+        err('행안부 출처 건수 불일치')
+
+    # 실제 데이터에 태그 문자열은 저장되지 않는다(집계 없음 확인)
+    for it in items:
+        if 'tags' in it or 'rating' in it or 'reviews' in it:
+            err('집계·평점 흔적이 데이터에 있음: ' + it['n'])
+    return data
+
+
+def check_copy():
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    app = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
+    css = open(os.path.join(ROOT, 'style.css'), encoding='utf-8').read()
+    blob = html + '\n' + app
+
+    # 제목·배지·부제
+    if '천안·아산 <b>내 아이 교육지도</b>' not in html:
+        err('히어로 제목 마크업이 지시와 다름')
+    if '<title>천안·아산 내 아이 교육지도' not in html:
+        err('문서 제목이 지시와 다름')
+    if '2026년 12월' not in html or '천안·아산' not in html:
+        err('기간·지역 배지 없음')
+    if '📚 학습 · ⚽ 운동 · 🎨 예술 | 교육청 공식 정보 + 학부모 성향 태그' not in html:
+        err('부제 문구가 지시와 다름')
+
+    # 탭이 히어로 최상단(제목 위)에 있는지
+    i_tabs = html.find('id="tabs"')
+    i_h1 = html.find('<h1>')
+    if i_tabs < 0 or i_h1 < 0 or i_tabs > i_h1:
+        err('분류 탭이 제목보다 위에 있지 않음')
+
+    # 성향 태그 세트 (맞춤법·띄어쓰기 확정본)
+    for cat, tags in TAGS.items():
+        for t in tags:
+            if ('"%s"' % t) not in app and ("'%s'" % t) not in app:
+                err('성향 태그 누락 %s / %s' % (cat, t))
+
+    # 흔한 띄어쓰기 오류(이전 표기)가 남아 있지 않은지
+    bad = ['학교앞', '형제할인', '선수출신', '창의·표현미술', '개인레슨', '소수정예', '셔틀버스있음',
+           '내신·입시전문', '방학돌봄', '정식단증', '악기대여', '재료비포함', '아이가가기', '시설깨끗함',
+           '주말반있음', '원장직강', '진도빠름', '숙제많음', '기초꼼꼼', '픽업·셔틀있음', '음대·미대전공']
+    for b in bad:
+        if b in blob:
+            err('붙여쓰기 오류 발견: ' + b)
+
+    # 화면 문구의 기본 맞춤법 점검
+    pairs = [
+        ('가까운 순', '가까운순'), ('업력 순', '업력순'), ('이름 순', '이름순'),
+        ('성향 태그', '성향태그'), ('세부 과목', '세부과목'), ('더 보기', '더보기'),
+        ('학원·교습소 이름, 과목, 동네로 찾기', '학원·교습소이름'),
+    ]
+    for good, wrong in pairs:
+        if good not in blob:
+            warn('화면 문구 확인 필요: %s' % good)
+        if wrong in blob:
+            err('붙여쓰기 오류: ' + wrong)
+
+    # 집계 전 안내 문구
+    if '아직 집계 전' not in blob:
+        err('“아직 집계 전” 안내 문구 없음')
+    if 'localStorage' not in app:
+        err('localStorage 저장 없음')
+
+    # 외부 CDN 금지 (로컬 자산만)
+    for m in re.finditer(r'(?:src|href)="(https?://[^"]+)"', html):
+        url = m.group(1)
+        if 'openstreetmap.org' in url or url.startswith('data:'):
+            continue
+        err('외부 자산 참조: ' + url)
+
+    # 필수 파일
+    for f in ('index.html', 'style.css', 'app.js', 'data/edu.json',
+              'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.markercluster.js',
+              'vendor/leaflet/leaflet.css'):
+        if not os.path.exists(os.path.join(ROOT, f)):
+            err('파일 없음: ' + f)
+
+    # 줌 19 · 전화 · 네이버 지도
+    if '건물 확대(19)' not in app:
+        err('줌 19 버튼 없음')
+    if 'tel:' not in app:
+        err('전화(tel:) 링크 없음')
+    if 'map.naver.com' not in app:
+        err('네이버 지도 링크 없음')
+
+    # 가짜 숫자(리뷰 수·평점) 흔적: 화면 문구에 실제 점수 표기가 없는지
+    if re.search(r'★\s*\d', html) or re.search(r'평점\s*\d', html):
+        err('가짜 평점 표기 발견')
+
+
+def main():
+    data = check_data()
+    check_copy()
+    print('항목 %d · 학습 %d · 운동 %d · 예술 %d'
+          % (data['meta']['total'], data['meta']['counts']['학습'],
+             data['meta']['counts']['운동'], data['meta']['counts']['예술']))
+    if warns:
+        print('\n주의 %d건' % len(warns))
+        for w in warns:
+            print('  · ' + w)
+    if errors:
+        print('\n오류 %d건' % len(errors))
+        for e in errors:
+            print('  ✗ ' + e)
+        return 1
+    print('\n✓ 점검 통과')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
