@@ -22,6 +22,7 @@
   var state = {
     tab: '전체', region: '전체', sub: '전체', q: '', sort: 'name',
     tagFilters: {},        // {tag: true}
+    feeOnly: false,        // 수강료(교습비) 금액이 공개된 곳만
     limit: PAGE,
     origin: null,          // [lat, lng] 가까운 순 기준
     originLabel: '지도 중심'
@@ -70,6 +71,7 @@
     if (state.tab !== '전체' && it.cat !== state.tab) return false;
     if (state.region !== '전체' && it.gu !== state.region) return false;
     if (state.sub !== '전체' && it.sub !== state.sub) return false;
+    if (state.feeOnly && !it.fee) return false;
     var picked = Object.keys(state.tagFilters).filter(function (t) { return state.tagFilters[t]; });
     if (picked.length) {
       var mine = tagsOf(it);
@@ -128,6 +130,14 @@
     $('subs').innerHTML = html;
   }
 
+  function feeChip() {
+    var box = $('feeFilter');
+    if (!box) return;
+    var n = ITEMS.filter(function (i) { return i.fee && (state.tab === '전체' || i.cat === state.tab); }).length;
+    box.innerHTML = '<button class="chip' + (state.feeOnly ? ' is-on' : '') + '" data-fee="only" type="button">' +
+      '💰 수강료 기재만<small>' + num(n) + '</small></button>';
+  }
+
   function tagFilterChips() {
     var box = $('tagFilter');
     var mine = {};
@@ -155,7 +165,10 @@
     else meta.push(esc(it.gu));
     if (it.years != null) meta.push('업력 ' + it.years + '년');
     if (it.cap) meta.push('정원 ' + num(it.cap) + '명');
-    if (it.fee) meta.push('수강료 공개');
+    if (it.fee) {
+      var min = feeMin(it);
+      meta.push(min ? '수강료 ' + Math.round(min / 10000) + '만원~' : '수강료 공개');
+    }
     var flag = '';
     if (it.coord === '도로명 위치 추정') flag = '<span class="card-flag">위치 추정</span>';
     else if (it.coord === '좌표 미확보') flag = '<span class="card-flag">좌표 미확인</span>';
@@ -233,7 +246,7 @@
   /* ── 상세 시트 ── */
   var sheetItem = null;
 
-  function feePairs(raw) {
+  function feePairs(raw, full) {
     if (!raw) return [];
     var segs = String(raw).split(',');
     var out = [], buf = '';
@@ -250,19 +263,34 @@
       if (!/^\d+$/.test(won)) return null;
       return { label: label, won: won };
     }).filter(Boolean);
-    // 원자료 끝값이 잘려 보이면(5자리 이하) 표시에서 제외
-    if (pairs.length > 1 && pairs[pairs.length - 1].won.length <= 5) pairs = pairs.slice(0, -1);
+    // 원자료 끝값이 잘려 보이면(5자리 이하) 표시에서 제외 — 나이스 민원서비스 원문(full)은 그대로 표시
+    if (!full && pairs.length > 1 && pairs[pairs.length - 1].won.length <= 5) pairs = pairs.slice(0, -1);
     return pairs;
   }
 
-  function feeText(raw) {
-    var pairs = feePairs(raw);
+  function feeText(raw, full) {
+    var pairs = feePairs(raw, full);
     if (!pairs.length) return '';
     var shown = pairs.slice(0, 4).map(function (p) {
       return esc(p.label) + ' <b>' + num(p.won) + '원</b>';
     });
     var more = pairs.length > 4 ? ' 외 ' + (pairs.length - 4) + '개 과정' : '';
     return shown.join('<br>') + more;
+  }
+
+  function feeMin(it) {
+    var pairs = feePairs(it.fee, it.feeFull);
+    if (!pairs.length) return 0;
+    var v = pairs.map(function (p) { return Number(p.won); }).filter(function (n) { return n > 0; });
+    return v.length ? Math.min.apply(null, v) : 0;
+  }
+
+  function feeSourceNote(it) {
+    if (!it.feeSrc) return '교육청 공개 원자료 표기 그대로';
+    var d = it.feeAsOf || '';
+    if (/^\d{8}$/.test(d)) d = d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6, 8);
+    var tail = d === '조정중' ? ' · 최종 교습비 변경 심사 중(조정중)' : (d ? ' · 최종 교습비 변경 ' + d : '');
+    return '나이스 학원민원서비스 공개 교습내역(교습비 A)' + tail;
   }
 
   function openSheet(it) {
@@ -277,7 +305,7 @@
     facts.push(['주소', esc(it.addr)]);
     if (it.open) facts.push(['개설일', it.open.slice(0, 4) + '-' + it.open.slice(4, 6) + '-' + it.open.slice(6, 8) + (it.years != null ? ' <span class="muted">(업력 ' + it.years + '년)</span>' : '')]);
     if (it.cap) facts.push(['정원', num(it.cap) + '명']);
-    if (it.fee) facts.push(['수강료', feeText(it.fee) + '<br><span class="muted">교육청 공개 원자료 표기 그대로</span>']);
+    if (it.fee) facts.push(['수강료', feeText(it.fee, it.feeFull) + '<br><span class="muted">' + feeSourceNote(it) + '</span>']);
     else facts.push(['수강료', '<span class="muted">미기재 — 원자료에 금액이 없습니다</span>']);
     facts.push(['좌표', coordLabel(it.coord)]);
     facts.push(['출처', esc(it.src)]);
@@ -304,6 +332,8 @@
     if (it.series) raw.push(['교습계열', esc(it.series)]);
     if (it.course) raw.push(['교습과정', esc(it.course)]);
     raw.push(['구분', esc(it.kind)]);
+    if (it.feeAsOf) raw.push(['교습비 적용일', esc(it.feeAsOf)]);
+    if (it.feeSrc) raw.push(['교습비 출처', esc(it.feeSrc)]);
     raw.push(['자료 기준일', esc(it.asOf)]);
     if (it.leaders) raw.push(['지도자 수', esc(it.leaders) + '명']);
     $('rawList').innerHTML = raw.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
@@ -337,17 +367,20 @@
       '<h3>무엇을 옮겼나</h3><ul>' +
       '<li><b>나이스(NEIS) 학원교습소정보</b> — 충청남도교육청 자료를 2026-12-03 조회. 등록상태 <b>개원</b>인 천안시·아산시 학원·교습소 ' + num((m.sources && m.sources[0] && m.sources[0].count) || 0) + '곳.</li>' +
       '<li><b>행정안전부 지방행정 인허가</b> — 체육도장업·수영장업·무도장업·무도학원업·체력단련장업 중 <b>영업/정상</b>인 천안·아산 ' + num((m.sources && m.sources[1] && m.sources[1].count) || 0) + '곳. 체력단련장업(헬스)은 이름에 유소년 신호가 있는 곳만 넣었습니다.</li>' +
-      '<li><b>소상공인시장진흥공단 상가(상권)정보(충남, 2026-09)</b> — 도로명주소로 건물 좌표를 맞추는 데만 사용했습니다.</li></ul>' +
+      '<li><b>소상공인시장진흥공단 상가(상권)정보(충남, 2026-09)</b> — 도로명주소로 건물 좌표를 맞추는 데만 사용했습니다.</li>' +
+      '<li><b>나이스 학원민원서비스 · 충청남도교육청 · 학원·교습소 정보(교습비등)</b> — 2026-12-03 조회·내려받기. 불당동·성성동·백석동·두정동·탕정면에서 수강료가 비어 있던 학원·교습소 ' + num(((m.feeFilled || {}).filled) || 0) + '곳의 <b>교습과정별 교습비(A)</b>를 교습과목명과 함께 옮겼습니다.</li></ul>' +
       '<h3>좌표 확인율</h3><ul>' +
       '<li>건물 확인 ' + num(co['건물 확인'] || 0) + '곳 · 같은 번지 건물 ' + num(co['같은 번지 건물'] || 0) + '곳 · 공공데이터 좌표 ' + num(co['공공데이터 좌표'] || 0) + '곳</li>' +
       '<li>도로명 위치 추정 ' + num(co['도로명 위치 추정'] || 0) + '곳(카드에 <b>위치 추정</b> 표시) · 좌표 미확인 ' + num(co['좌표 미확보'] || 0) + '곳(지도 핀 없이 목록에만)</li></ul>' +
       '<h3>주의</h3><ul>' +
       '<li>폐원·휴원·이전·명칭 변경은 2026-12-03 이후 달라질 수 있습니다. 방문 전에 학원에 직접 확인하세요.</li>' +
       '<li>수강료는 교육청에 공개된 원자료 표기만 옮겼습니다. 금액이 없는 곳은 <b>미기재</b>로 표시합니다.</li>' +
+      '<li>수강료 금액 뒤의 이름은 학원이 신고한 <b>교습과목</b>, 숫자는 <b>교습비(A)</b>(월 기준)입니다. 기타경비(재료비·차량비 등)는 넣지 않았습니다. 카드의 상세 화면에서 <b>최종 교습비 변경일</b>을 함께 볼 수 있고, 그 날짜가 오래된 곳은 지금 금액과 다를 수 있습니다.</li>' +
       '<li>성향 태그는 학부모가 직접 눌러 저장하는 <b>개인 메모</b>입니다. 다른 학부모의 평가를 집계한 점수·순위가 아니며, 저장값은 이 브라우저에만 남습니다.</li>' +
       '<li>이 지도는 학원 선택을 돕는 참고 자료이며, 특정 학원을 추천·보증하지 않습니다.</li></ul>' +
       '<h3>원문 링크</h3><ul>' +
       '<li><a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN19220231012134453534385&infSeq=1" target="_blank" rel="noopener">나이스 교육정보 개방 포털 · 학원교습소정보</a></li>' +
+      '<li><a href="https://hakwon.neis.go.kr/nxui/index.html" target="_blank" rel="noopener">나이스 학원민원서비스 · 학원·교습소 정보(교습비 조회)</a></li>' +
       '<li><a href="https://file.localdata.go.kr/file/martial_arts_dojo/info" target="_blank" rel="noopener">지방행정 인허가 데이터 · 업종별 파일</a></li>' +
       '<li><a href="https://www.data.go.kr/data/15083033/fileData.do" target="_blank" rel="noopener">공공데이터포털 · 상가(상권)정보</a></li></ul>';
     $('notesBody').innerHTML = body;
@@ -391,6 +424,7 @@
     renderList();
     drawMap(rows);
     tagFilterChips();
+    feeChip();
     var near = $('nearNote');
     if (state.sort === 'near') {
       near.hidden = false;
@@ -429,6 +463,11 @@
       if (!b) return;
       var t = b.getAttribute('data-tag');
       state.tagFilters[t] = !state.tagFilters[t];
+      refresh();
+    });
+    $('feeFilter') && $('feeFilter').addEventListener('click', function (e) {
+      if (!e.target.closest('[data-fee]')) return;
+      state.feeOnly = !state.feeOnly;
       refresh();
     });
     $('sort').addEventListener('change', function (e) {
