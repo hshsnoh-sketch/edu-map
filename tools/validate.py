@@ -206,18 +206,18 @@ def check_copy():
             err('3개 지도 탭 아이콘 누락: ' + lab)
         if 'href="%s"' % href not in html:
             err('3개 지도 탭 링크 누락: ' + href)
-    for lab in ('<span class="mode-t">돈아끼는 지도</span>',
+    for lab in ('<span class="mode-t">우리동네 할인 지도</span>',
                 '<span class="mode-t">맛있는 지도</span>',
                 '<span class="mode-t">내 아이 교육지도</span>'):
         if lab not in html:
             err('3개 지도 탭 라벨 누락: ' + lab)
     if 'class="mode is-on"' not in html or 'aria-current="page"' not in html:
         err('교육지도 탭이 active(aria-current)로 표시되지 않음')
-    _e = html.find('돈아끼는 지도</span>')
+    _e = html.find('우리동네 할인 지도</span>')
     _t = html.find('맛있는 지도</span>')
     _s = html.find('내 아이 교육지도</span>')
     if not (_e < _t < _s):
-        err('3개 지도 탭 순서가 돈아끼는 → 맛있는 → 교육이 아님')
+        err('3개 지도 탭 순서가 우리동네 할인 → 맛있는 → 교육이 아님')
     for cls in ('.modes{', '.modes-in{', '.mode{', '.mode.is-on{'):
         if cls not in css:
             err('3개 지도 탭 스타일 누락: ' + cls)
@@ -225,7 +225,8 @@ def check_copy():
     # 필수 파일
     for f in ('index.html', 'style.css', 'app.js', 'data/edu.json',
               'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.markercluster.js',
-              'vendor/leaflet/leaflet.css'):
+              'vendor/leaflet/leaflet.css', 'vendor/maplibre/maplibre-leaflet.js',
+              'vendor/maplibre/maplibre-gl.css', 'map-style-warm-sage.json'):
         if not os.path.exists(os.path.join(ROOT, f)):
             err('파일 없음: ' + f)
 

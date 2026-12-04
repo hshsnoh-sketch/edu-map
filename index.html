@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#eff2e9">
 <title>천안·아산 내 아이 교육지도 — 학습·운동·예술 학원 한눈에</title>
 <meta name="description" content="천안·아산 내 아이 교육지도. 교육청 공식 학원·교습소 정보와 체육도장업·수영장업 인허가 정보로 학습·운동·예술 3,009곳을 건물 단위 지도에서 확인합니다. 학부모 성향 태그는 직접 체크해 기기에만 저장합니다.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Cpath d='M16 5 4 11l12 6 12-6-12-6Zm0 13.6L6.6 14.1 4 15.4l12 6 12-6-2.6-1.3L16 18.6Z' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6b53'/%3E%3Cpath d='M16 5 4 11l12 6 12-6-12-6Zm0 13.6L6.6 14.1 4 15.4l12 6 12-6-2.6-1.3L16 18.6Z' fill='%23f3f0e2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
@@ -14,11 +15,12 @@
 </head>
 <body>
 
-<header class="hero">
+<header class="banner">
+  <div class="banner-stamp"><p class="era">2026년 12월 · 천안·아산</p></div>
   <nav class="modes" aria-label="지도 선택">
     <div class="modes-in">
-      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/" title="천안·아산 돈아끼는 지도로 이동">
-        <span class="mode-e">💸</span><span class="mode-t">돈아끼는 지도</span>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/" title="천안·아산 우리동네 할인 지도로 이동">
+        <span class="mode-e">💸</span><span class="mode-t">우리동네 할인 지도</span>
       </a>
       <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/?mode=tasty" title="천안·아산 맛있는 지도로 이동">
         <span class="mode-e">🍴</span><span class="mode-t">맛있는 지도</span>
@@ -28,15 +30,13 @@
       </a>
     </div>
   </nav>
-  <div class="hero-in">
+  <div class="banner-in">
     <nav class="tabs" id="tabs" aria-label="분류 선택">
       <button class="tab is-on" data-tab="전체" type="button">전체 <b id="nAll">0</b></button>
       <button class="tab tab--study" data-tab="학습" type="button">📚 학습 <b id="nStudy">0</b></button>
       <button class="tab tab--sport" data-tab="운동" type="button">⚽ 운동 <b id="nSport">0</b></button>
       <button class="tab tab--art" data-tab="예술" type="button">🎨 예술 <b id="nArt">0</b></button>
     </nav>
-
-    <p class="era"><span>2026년 12월</span><i></i><span>천안·아산</span></p>
     <h1>천안·아산 <b>내 아이 교육지도</b></h1>
     <p class="sub">📚 학습 · ⚽ 운동 · 🎨 예술 | 교육청 공식 정보 + 학부모 성향 태그</p>
     <p class="srcbar">
@@ -94,7 +94,7 @@
 
 <main class="wrap">
   <section class="map-panel">
-    <div id="map" aria-label="교육기관 지도"></div>
+    <div id="map" role="application" aria-label="교육기관 지도"></div>
     <div class="legend" aria-label="핀 색 안내">
       <span><i class="dot dot--study"></i>학습</span>
       <span><i class="dot dot--sport"></i>운동</span>
@@ -158,8 +158,8 @@
   <div class="modal-body" id="notesBody"></div>
 </section>
 
-<script src="vendor/leaflet/leaflet.js"></script>
-<script src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script src="app.js"></script>
+<script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
+<script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

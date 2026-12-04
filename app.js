@@ -398,11 +398,21 @@
       center: DEFAULT_CENTER, zoom: 12, zoomControl: true,
       maxZoom: 20, preferCanvas: false
     });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxNativeZoom: 19, maxZoom: 20,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(map);
-    cluster = L.markerClusterGroup({ maxClusterRadius: 42, disableClusteringAtZoom: 18, chunkedLoading: true, showCoverageOnHover: false });
+    // good---price---map과 같은 OpenFreeMap Positron(온화한 세이지·한글 지명 우선) 벡터 지도.
+    // 스타일 attribution에 OpenFreeMap·OpenMapTiles·OpenStreetMap을 명시합니다.
+    var warmSageStyle = 'map-style-warm-sage.json';
+    if (typeof window.maplibreGL === 'function') {
+      window.maplibreGL({ style: warmSageStyle }).addTo(map);
+    } else {
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxNativeZoom: 19, maxZoom: 20,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      }).addTo(map);
+    }
+    // 벡터 지도 캔버스 위로 핀이 보이도록 전용 pane을 씁니다.
+    map.createPane('eduPane');
+    map.getPane('eduPane').style.zIndex = 640;
+    cluster = L.markerClusterGroup({ maxClusterRadius: 42, disableClusteringAtZoom: 18, chunkedLoading: true, showCoverageOnHover: false, clusterPane: 'eduPane' });
     map.addLayer(cluster);
     map.on('moveend', function () {
       if (state.sort === 'near' && state.originLabel === '지도 중심') {
@@ -543,7 +553,7 @@
       navigator.geolocation.getCurrentPosition(function (pos) {
         var ll = [pos.coords.latitude, pos.coords.longitude];
         if (meMarker) map.removeLayer(meMarker);
-        meMarker = L.circleMarker(ll, { radius: 7, color: '#111827', weight: 2, fillColor: '#fbbf24', fillOpacity: 1 }).addTo(map);
+        meMarker = L.circleMarker(ll, { radius: 7, color: '#2d3c31', weight: 2, fillColor: '#2f6b53', fillOpacity: 1 }).addTo(map);
         map.setView(ll, 14);
         state.origin = ll; state.originLabel = '내 위치';
         $('btnLocate').classList.add('is-on');

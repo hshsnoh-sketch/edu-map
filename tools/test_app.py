@@ -55,7 +55,7 @@ def main():
         page = ctx.new_page()
         page.on('console', lambda m: errors.append('CONSOLE ' + m.text) if m.type == 'error' else None)
         page.on('pageerror', lambda e: errors.append('PAGEERROR ' + str(e)))
-        page.goto(base, wait_until='networkidle')
+        page.goto(base, wait_until='load')
         page.wait_for_function("() => document.querySelector('#resultLine') && /3,009|3009/.test(document.querySelector('#resultLine').innerText)", timeout=30000)
         page.wait_for_timeout(1200)
 
@@ -88,10 +88,10 @@ def main():
         check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
         check(st['tabsBottom'] <= st['h1Top'] + 1, '분류 탭이 제목 위(최상단)에 있음')
         GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
-        check(st['modes'] == ['💸 돈아끼는 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'],
+        check(st['modes'] == ['💸 우리동네 할인 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'],
               f"최상단 3개 지도 탭 순서·라벨: {st['modes']}")
         check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './'],
-              f"3개 탭 링크 = 돈아끼는/맛있는(?mode=tasty)/교육: {st['modeHrefs']}")
+              f"3개 탭 링크 = 우리동네 할인/맛있는(?mode=tasty)/교육: {st['modeHrefs']}")
         check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None, '교육지도 탭이 active')
         check(st['modesBottom'] <= st['tabsTop'] + 1, '3개 지도 탭이 분류 탭보다 위')
         check(len(set(st['modeTops'])) == 1, f"3개 탭 한 줄: {st['modeTops']}")
@@ -165,7 +165,7 @@ def main():
         check(tagchip == 1, f'태그 필터 칩 생성 {tagchip}')
 
         # ── 새로고침 후 유지 ──
-        page.reload(wait_until='networkidle')
+        page.reload(wait_until='load')
         page.wait_for_function("() => /3,009/.test(document.querySelector('#resultLine').innerText)", timeout=30000)
         page.wait_for_timeout(600)
         persisted = page.evaluate("() => ({chips: document.querySelectorAll('#tagFilter .chip--my').length, store: Object.keys(JSON.parse(localStorage.getItem('eduMapTags.v1')||'{}')).length})")
@@ -183,7 +183,7 @@ def main():
         m = ctx2.new_page()
         m.on('console', lambda x: errors.append('MOBILE CONSOLE ' + x.text) if x.type == 'error' else None)
         m.on('pageerror', lambda e: errors.append('MOBILE PAGEERROR ' + str(e)))
-        m.goto(base, wait_until='networkidle')
+        m.goto(base, wait_until='load')
         m.wait_for_function("() => /3,009/.test(document.querySelector('#resultLine').innerText)", timeout=30000)
         m.wait_for_timeout(1200)
         ms = m.evaluate("""() => {
