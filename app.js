@@ -31,6 +31,11 @@
   var DATA = null, ITEMS = [], BY_ID = {};
   var map = null, cluster = null, markers = {}, meMarker = null;
 
+  // 핀 정보창 — 마커에 매달지 않고 지도에 직접 띄웁니다. (아래 bindPinPopup 설명 참고)
+  var POPUP_OPTS = { maxWidth: 260, closeOnClick: false, autoPan: true, autoPanPadding: [18, 30] };
+  var lastPinTapAt = 0;
+  var activePopup = null;   // { id, popup }
+
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -234,13 +239,47 @@
     rows.forEach(function (it) {
       if (it.lat == null || it.lng == null) return;
       var m = L.marker([it.lat, it.lng], { icon: pinIcon(it.cat), title: it.n, keyboard: false });
-      m.bindPopup(popupHtml(it), { maxWidth: 260 });
+      m.__id = it.id;
+      bindPinPopup(m, popupHtml(it));
       markers[it.id] = m;
       cluster.addLayer(m);
       pts.push([it.lat, it.lng]);
     });
     if (pts.length && state.sort === 'near' && !state.origin) { /* noop */ }
     $('mapHint').textContent = '핀 ' + num(pts.length) + '곳 · 지도를 움직이면 가까운 순 기준이 바뀝니다';
+    prunePopup();
+  }
+
+  /* ── 핀 정보창 ──
+     정보창을 마커에 bindPopup으로 매달면, 정보창이 열리며 지도가 autoPan으로 움직일 때
+     Leaflet.MarkerCluster가 화면 밖으로 밀린 마커를 removeLayer 하면서 팝업까지 닫힙니다.
+     그래서 정보창은 지도에 직접 띄워(L.popup().openOn(map)) 마커 수명과 분리합니다. */
+  function bindPinPopup(m, html, opts) {
+    m.__popupHtml = html;
+    m.__popupOpts = opts || null;
+    m.on('click', function () {
+      lastPinTapAt = Date.now();
+      showPinPopup(m);
+    });
+  }
+
+  function showPinPopup(m) {
+    if (!m) return;
+    var id = m.__id;
+    if (activePopup && activePopup.id === id && map.hasLayer(activePopup.popup)) return;  // 이미 열려 있으면 그대로
+    var opts = {};
+    for (var k in POPUP_OPTS) if (Object.prototype.hasOwnProperty.call(POPUP_OPTS, k)) opts[k] = POPUP_OPTS[k];
+    if (m.__popupOpts) for (var j in m.__popupOpts) if (Object.prototype.hasOwnProperty.call(m.__popupOpts, j)) opts[j] = m.__popupOpts[j];
+    map.closePopup();
+    var popup = L.popup(opts).setLatLng(m.getLatLng()).setContent(m.__popupHtml);
+    popup.openOn(map);
+    activePopup = { id: id, popup: popup };
+  }
+
+  function prunePopup() {
+    if (!activePopup) return;
+    if (!map.hasLayer(activePopup.popup)) { activePopup = null; return; }
+    if (!markers[activePopup.id]) { map.closePopup(activePopup.popup); activePopup = null; }
   }
 
   /* ── 상세 시트 ── */
@@ -400,7 +439,7 @@
     });
     // good---price---map과 같은 OpenFreeMap Positron(온화한 세이지·한글 지명 우선) 벡터 지도.
     // 스타일 attribution에 OpenFreeMap·OpenMapTiles·OpenStreetMap을 명시합니다.
-    var warmSageStyle = 'map-style-warm-sage.json';
+    var warmSageStyle = 'map-style-warm-sage.json?v=20261204-2';   // 캐시 무력화(디자인 갱신 즉시 반영)
     if (typeof window.maplibreGL === 'function') {
       window.maplibreGL({ style: warmSageStyle }).addTo(map);
     } else {
@@ -419,6 +458,14 @@
         state.origin = [map.getCenter().lat, map.getCenter().lng];
         renderList();
       }
+    });
+    map.on('click', function () {
+      // 핀을 누른 직후 도착하는 지도 클릭(모바일 고스트 탭·중복 클릭)은 무시합니다.
+      if (Date.now() - lastPinTapAt < 700) return;
+      map.closePopup();
+    });
+    map.on('popupclose', function (e) {
+      if (!activePopup || !e || e.popup === activePopup.popup) activePopup = null;
     });
     state.origin = [DEFAULT_CENTER[0], DEFAULT_CENTER[1]];
   }

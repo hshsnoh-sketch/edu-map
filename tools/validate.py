@@ -230,6 +230,13 @@ def check_copy():
         if not os.path.exists(os.path.join(ROOT, f)):
             err('파일 없음: ' + f)
 
+    # 브라우저 캐시 때문에 예전 디자인이 보이지 않도록 자산에 버전 쿼리를 붙인다
+    for need in ('style.css?v=', 'app.js?v='):
+        if need not in html:
+            err('index.html 캐시 무력화 쿼리 없음: ' + need)
+    if 'map-style-warm-sage.json?v=' not in app:
+        err('app.js 벡터 스타일 경로에 캐시 무력화 쿼리 없음')
+
     # 줌 19 · 전화 · 네이버 지도
     if '건물 확대(19)' not in app:
         err('줌 19 버튼 없음')
