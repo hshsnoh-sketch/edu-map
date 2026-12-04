@@ -140,12 +140,14 @@ ul,ol{margin:0;padding:0;list-style:none}
   background:#fffefa;font-size:16px;line-height:1;
 }
 .locate.is-on{border-color:var(--study);background:var(--study-soft)}
+.map-locate{position:absolute;right:10px;top:10px;z-index:700;width:auto;height:auto;padding:8px 11px;border-radius:10px;color:var(--ink);font-size:12px;font-weight:800;box-shadow:0 2px 8px rgba(56,79,59,.15)}
 
 .filters{display:flex;flex-direction:column;gap:6px}
 .fgroup{display:flex;align-items:center;gap:8px;min-width:0}
 .flabel{flex:0 0 auto;width:56px;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 2px;min-width:0;flex:1 1 auto}
 .chips::-webkit-scrollbar{display:none}
+.dong-select{flex:0 0 auto;max-width:128px;border:1px solid var(--line);background:#fffefa;color:var(--ink-2);border-radius:10px;padding:6px 8px;font:600 12px inherit;white-space:nowrap}
 .chip{
   flex:0 0 auto;border:1px solid var(--line);background:#fffefa;color:var(--ink-2);
   border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;white-space:nowrap;
@@ -157,12 +159,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip--my{border-color:#ddd3e6}
 .chip--my.is-on{background:var(--art);border-color:var(--art)}
 .chip-hint{font-size:11.5px;color:var(--ink-3);padding:5px 2px;white-space:nowrap}
-
-.fgroup--sort{justify-content:flex-start}
-.sortsel{
-  border:1px solid var(--line);background:#fffefa;border-radius:10px;padding:6px 8px;
-  font-size:12.5px;font-weight:600;color:var(--ink-2);max-width:150px;
-}
 
 /* ───────── 레이아웃 ───────── */
 .wrap{max-width:1360px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}
@@ -198,8 +194,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .resultline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:2px 2px 8px}
 #resultLine{margin:0;font-size:13px;font-weight:700;color:var(--ink-2)}
 #resultLine b{color:var(--ink)}
-.result-note{margin:0;font-size:11px;color:var(--ink-3)}
-.result-note b{color:var(--ink-2)}
 
 .list{display:flex;flex-direction:column;gap:8px}
 .card{
@@ -345,7 +339,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:540px){
   .flabel{width:48px}
   .banner h1{font-size:22px}
-  .map-hint{display:none}
   .legend{bottom:26px}
 }
 @media (max-width:430px){

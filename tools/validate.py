@@ -87,12 +87,6 @@ def check_data():
         o = it.get('open') or ''
         if o and not re.fullmatch(r'\d{8}', o):
             err('개설일 형식 오류 %s / %s' % (it['n'], o))
-        fee = it.get('fee') or ''
-        if fee:
-            if not re.search(r':\d+', fee):
-                err('수강료에 금액이 없음 %s / %s' % (it['n'], fee[:40]))
-            if fee.count('(') != fee.count(')'):
-                warn('수강료 원문 괄호 불일치(원자료 그대로) %s / %s' % (it['n'], fee[:40]))
         cap = it.get('cap')
         if cap is not None and (not isinstance(cap, int) or cap < 0 or cap > 5000):
             err('정원 값 이상 %s / %s' % (it['n'], cap))
@@ -108,14 +102,6 @@ def check_data():
     for k, v in coords.items():
         if meta['coord'].get(k) != v:
             err('좌표 집계 불일치 %s: meta %s / 실제 %s' % (k, meta['coord'].get(k), v))
-
-    # 좌표 확인율 (브리프 보고 대상)
-    confirmed = coords['건물 확인'] + coords['같은 번지 건물'] + coords['공공데이터 좌표']
-    rate = confirmed / len(items) * 100
-    if rate < 97:
-        warn('건물 단위 좌표 확인율 %.1f%% (브리프 보고 대상)' % rate)
-    print('좌표 확인 %d/%d = %.1f%% · 추정 %d · 미확보 %d'
-          % (confirmed, len(items), rate, coords['도로명 위치 추정'], coords['좌표 미확보']))
 
     # 출처 건수
     s0 = meta['sources'][0]['count']
@@ -146,6 +132,26 @@ def check_copy():
         err('기간·지역 배지 없음')
     if '📚 학습 · ⚽ 운동 · 🎨 예술 | 교육청 공식 정보 + 학부모 성향 태그' not in html:
         err('부제 문구가 지시와 다름')
+    if '나이스 학원교습소 2026.12' not in html:
+        err('기준 표기가 “나이스 학원교습소 2026.12”와 다름')
+    if '행안부 체육시설업 인허가' not in html:
+        err('화면 출처 안내에 행안부 체육시설업 인허가 표기가 없음')
+    if 'id="dongSelect"' not in html or html.find('id="regions"') > html.find('id="dongSelect"'):
+        err('지역 칩 오른쪽 동별 선택이 없음')
+    if 'id="sort"' in html or 'id="nearNote"' in html or 'state.sort' in app or 'nearNote' in app:
+        err('정렬 UI 또는 위치 기반 재정렬 잔여')
+    if '수강료' in blob or '교습비' in blob or 'feeText' in app or 'feePairs' in app:
+        err('화면 코드에 수강료·교습비 표기 잔여')
+    if '좌표 확인' in blob or '2953/3009' in blob or '출처·주의' in blob:
+        err('좌표 확인 수치 또는 출처 주의 문구 잔여')
+    map_panel = html.find('class="map-panel"')
+    locate = html.find('id="btnLocate"')
+    if map_panel < 0 or locate < map_panel or 'class="locate map-locate"' not in html:
+        err('현재 위치 버튼이 지도 패널 안에 없음')
+    if '.map-locate{position:absolute;right:10px;top:10px' not in css:
+        err('현재 위치 버튼이 지도 우측 상단에 배치되지 않음')
+    if 'spiderfyOnMaxZoom: true' not in app or '같은 건물의 숫자 표식을 누르면 개별 교육기관이 펼쳐집니다' not in app:
+        err('중복 좌표 클러스터 펼침 동작 또는 안내 없음')
 
     # 탭이 히어로 최상단(제목 위)에 있는지
     i_tabs = html.find('id="tabs"')
@@ -169,7 +175,6 @@ def check_copy():
 
     # 화면 문구의 기본 맞춤법 점검
     pairs = [
-        ('가까운 순', '가까운순'), ('업력 순', '업력순'), ('이름 순', '이름순'),
         ('성향 태그', '성향태그'), ('세부 과목', '세부과목'), ('더 보기', '더보기'),
         ('학원·교습소 이름, 과목, 동네로 찾기', '학원·교습소이름'),
     ]

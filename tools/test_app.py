@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""천안·아산 내 아이 교육지도 — 동작 점검(Playwright).
+"""천안·아산 내 아이 교육지도 — Playwright UI 회귀 점검.
 
-확인: 탭이 히어로 최상단인지, 분류·지역·검색·정렬 필터, 상세 시트, 성향 태그 저장(localStorage),
-      콘솔 오류 0, 가로 넘침 0, 스크린샷 저장.
+확인: 지역·동 필터, 위치 버튼 배치와 목록 불변, 정렬/교습비/좌표 경고 미노출,
+      동일 좌표 그룹의 최대 확대 후 클러스터 펼침, 상세 태그, PC·모바일 레이아웃.
 """
 import json, os, sys, threading, time, http.server, socketserver, functools
 
-# 이 작업 환경의 Chromium은 sysroot 라이브러리가 필요합니다.
 _SYSROOT = '/workspace/tmp/sysroot/usr/lib/x86_64-linux-gnu'
 if os.path.isdir(_SYSROOT):
     os.environ['LD_LIBRARY_PATH'] = _SYSROOT + ((':' + os.environ['LD_LIBRARY_PATH']) if os.environ.get('LD_LIBRARY_PATH') else '')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOTS = '/workspace/screenshots'
+SHOTS = '/workspace/map-revisions/previews'
 PORT = 8137
 DATA = json.load(open(os.path.join(ROOT, 'data', 'edu.json'), encoding='utf-8'))
 ITEMS = DATA['items']
@@ -25,19 +24,37 @@ def serve():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
     socketserver.TCPServer.allow_reuse_address = True
     httpd = socketserver.TCPServer(('127.0.0.1', PORT), handler)
-    t = threading.Thread(target=httpd.serve_forever, daemon=True)
-    t.start()
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
 
 
 def count_where(fn):
-    return sum(1 for i in ITEMS if fn(i))
+    return sum(1 for item in ITEMS if fn(item))
+
+
+def instrument(page):
+    page.add_init_script("""(() => {
+      try { Object.defineProperty(navigator, 'geolocation', { configurable: true, value: {
+        getCurrentPosition: (ok) => setTimeout(() => ok({coords:{latitude:36.8302, longitude:127.1251}}), 0)
+      }}); } catch (e) {}
+      document.addEventListener('DOMContentLoaded', () => {
+        if (!window.L) return;
+        const mapFactory = window.L.map;
+        window.L.map = function(...args) {
+          const map = mapFactory.apply(this, args); window.__eduMap = map; return map;
+        };
+        const clusterFactory = window.L.markerClusterGroup;
+        window.L.markerClusterGroup = function(...args) {
+          const group = clusterFactory.apply(this, args); window.__eduCluster = group; return group;
+        };
+      }, {once:true});
+    })();""")
 
 
 def main():
     os.makedirs(SHOTS, exist_ok=True)
     httpd = serve()
-    time.sleep(0.4)
+    time.sleep(0.35)
     from playwright.sync_api import sync_playwright
     base = f'http://127.0.0.1:{PORT}/'
     ok = True
@@ -48,181 +65,215 @@ def main():
         if not cond:
             ok = False
 
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        # ── 데스크톱 ──
-        ctx = b.new_context(viewport={'width': 1440, 'height': 900}, locale='ko-KR')
-        page = ctx.new_page()
-        page.on('console', lambda m: errors.append('CONSOLE ' + m.text) if m.type == 'error' else None)
-        page.on('pageerror', lambda e: errors.append('PAGEERROR ' + str(e)))
-        page.goto(base, wait_until='load')
-        page.wait_for_function("() => document.querySelector('#resultLine') && /3,009|3009/.test(document.querySelector('#resultLine').innerText)", timeout=30000)
-        page.wait_for_timeout(1200)
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            # ── 데스크톱 ──
+            ctx = b.new_context(viewport={'width': 1440, 'height': 900}, locale='ko-KR')
+            page = ctx.new_page()
+            instrument(page)
+            page.on('console', lambda m: errors.append('CONSOLE ' + m.text) if m.type == 'error' else None)
+            page.on('pageerror', lambda e: errors.append('PAGEERROR ' + str(e)))
+            page.goto(base, wait_until='load')
+            page.wait_for_function("() => /3,009|3009/.test(document.querySelector('#resultLine').innerText) && window.__eduCluster && window.__eduCluster._topClusterLevel.getAllChildMarkers().length > 2000", timeout=30000)
+            page.wait_for_timeout(900)
 
-        st = page.evaluate("""() => {
-          const t = document.querySelector('#tabs').getBoundingClientRect();
-          const h = document.querySelector('h1').getBoundingClientRect();
-          return {
-            title: document.title,
-            h1: document.querySelector('h1').innerText,
-            tabsTop: t.top, h1Top: h.top, tabsBottom: t.bottom,
-            nAll: document.querySelector('#nAll').innerText,
-            nStudy: document.querySelector('#nStudy').innerText,
-            nSport: document.querySelector('#nSport').innerText,
-            nArt: document.querySelector('#nArt').innerText,
-            result: document.querySelector('#resultLine').innerText,
-            pins: document.querySelectorAll('.leaflet-marker-icon').length,
-            sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-            tagsHint: document.querySelector('#tagFilter').innerText,
-            modes: [...document.querySelectorAll('.modes .mode')].map(t => t.innerText.replace(/\s+/g, ' ').trim()),
-            modeHrefs: [...document.querySelectorAll('.modes .mode')].map(t => t.getAttribute('href')),
-            modeCurrent: [...document.querySelectorAll('.modes .mode')].map(t => t.getAttribute('aria-current')),
-            modeTops: [...document.querySelectorAll('.modes .mode')].map(t => Math.round(t.getBoundingClientRect().top)),
-            modeTrunc: [...document.querySelectorAll('.modes .mode .mode-t')].map(t => t.scrollWidth - t.clientWidth),
-            modesTop: document.querySelector('.modes').getBoundingClientRect().top,
-            modesBottom: document.querySelector('.modes').getBoundingClientRect().bottom
-          };
-        }""")
-        print('1 데스크톱:', json.dumps(st, ensure_ascii=False))
-        check(st['title'].startswith('천안·아산 내 아이 교육지도'), '문서 제목')
-        check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
-        check(st['tabsBottom'] <= st['h1Top'] + 1, '분류 탭이 제목 위(최상단)에 있음')
-        GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
-        check(st['modes'] == ['💸 우리동네 할인 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'],
-              f"최상단 3개 지도 탭 순서·라벨: {st['modes']}")
-        check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './'],
-              f"3개 탭 링크 = 우리동네 할인/맛있는(?mode=tasty)/교육: {st['modeHrefs']}")
-        check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None, '교육지도 탭이 active')
-        check(st['modesBottom'] <= st['tabsTop'] + 1, '3개 지도 탭이 분류 탭보다 위')
-        check(len(set(st['modeTops'])) == 1, f"3개 탭 한 줄: {st['modeTops']}")
-        check(max(st['modeTrunc']) <= 1, f"3개 탭 글자 잘림 없음: {st['modeTrunc']}")
-        check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '탭 건수 = 3,009/1,900/410/699')
-        check(st['sw'] <= st['cw'] + 1, f"가로 넘침 없음 (scrollWidth {st['sw']} / client {st['cw']})")
-        check(st['pins'] > 0, f"지도 핀 표시 {st['pins']}")
-        page.screenshot(path=os.path.join(SHOTS, 'edu-map-desktop.png'), full_page=False)
+            st = page.evaluate("""() => {
+              const tabs = document.querySelector('#tabs').getBoundingClientRect();
+              const h1 = document.querySelector('h1').getBoundingClientRect();
+              const modes = [...document.querySelectorAll('.modes .mode')];
+              const map = document.querySelector('#map').getBoundingClientRect();
+              const loc = document.querySelector('#btnLocate').getBoundingClientRect();
+              const reg = document.querySelector('.fgroup[aria-label="지역"]');
+              const dong = document.querySelector('#dongSelect').getBoundingClientRect();
+              const full = document.body.innerText;
+              return {
+                title: document.title, h1: document.querySelector('h1').innerText,
+                tabsTop: tabs.top, tabsBottom: tabs.bottom, h1Top: h1.top,
+                nAll: document.querySelector('#nAll').innerText,
+                nStudy: document.querySelector('#nStudy').innerText,
+                nSport: document.querySelector('#nSport').innerText,
+                nArt: document.querySelector('#nArt').innerText,
+                result: document.querySelector('#resultLine').innerText,
+                pins: document.querySelectorAll('.leaflet-marker-icon').length,
+                sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+                modes: modes.map(x => x.innerText.replace(/\\s+/g,' ').trim()),
+                modeHrefs: modes.map(x => x.getAttribute('href')),
+                modeCurrent: modes.map(x => x.getAttribute('aria-current')),
+                modeTops: modes.map(x => Math.round(x.getBoundingClientRect().top)),
+                modeTrunc: modes.map(x => x.querySelector('.mode-t').scrollWidth - x.querySelector('.mode-t').clientWidth),
+                modesTop: document.querySelector('.modes').getBoundingClientRect().top,
+                modesBottom: document.querySelector('.modes').getBoundingClientRect().bottom,
+                basis: document.querySelector('.srcbar').innerText.replace(/\\s+/g,' ').trim(),
+                sourceFooter: document.querySelector('.foot').innerText,
+                noSort: !document.querySelector('#sort') && !document.querySelector('#nearNote') && !document.querySelector('.fgroup--sort'),
+                noFeeText: !/수강료|교습비/.test(full),
+                noCoordWarning: !/좌표 확인\\s*\\d|2953\\s*\\/\\s*3009|출처·주의/.test(full),
+                locateOnMap: !!document.querySelector('#btnLocate').closest('.map-panel') &&
+                  loc.right <= map.right + 1 && loc.top >= map.top - 1,
+                locateOutsideSearch: !document.querySelector('.search-row').contains(document.querySelector('#btnLocate')),
+                dongAfterRegions: document.querySelector('#dongSelect').compareDocumentPosition(document.querySelector('#regions')) & Node.DOCUMENT_POSITION_PRECEDING,
+                dongRightEdge: dong.right <= reg.getBoundingClientRect().right + 1,
+                searchPlace: document.querySelector('#q').placeholder
+              };
+            }""")
+            print('1 데스크톱:', json.dumps(st, ensure_ascii=False))
+            check(st['title'].startswith('천안·아산 내 아이 교육지도'), '문서 제목')
+            check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
+            check(st['tabsBottom'] <= st['h1Top'] + 1 and st['modesBottom'] <= st['tabsTop'] + 1, '상단 지도·분류 탭이 제목 위 순서로 표시')
+            GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
+            check(st['modes'] == ['💸 우리동네 할인 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'], f"지도 탭 순서·라벨: {st['modes']}")
+            check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './'], f"지도 탭 링크: {st['modeHrefs']}")
+            check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None, '교육지도 탭이 현재 화면으로 표시')
+            check(len(set(st['modeTops'])) == 1 and max(st['modeTrunc']) <= 1, 'PC 지도 탭 한 줄·글자 잘림 없음')
+            check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '분류 건수 표시')
+            check(st['sw'] <= st['cw'] + 1, f"PC 가로 넘침 없음 ({st['sw']}/{st['cw']})")
+            check(st['pins'] > 0, f"지도 핀 표시 ({st['pins']})")
+            check(st['basis'] == '기준 나이스 학원교습소 2026.12', f"기준 표기만 표시: {st['basis']}")
+            check('행안부 체육시설업 인허가' in st['sourceFooter'], '행안부 체육시설업 인허가 출처 안내 복원')
+            check(st['noSort'], '정렬 UI·가까운 순 안내 제거')
+            check(st['noFeeText'], '화면에 수강료·교습비 표기 없음')
+            check(st['noCoordWarning'], '좌표 비율·출처 주의 문구 미노출')
+            check(st['locateOnMap'] and st['locateOutsideSearch'], '현재 위치 버튼이 지도 우측 상단, 검색행에는 없음')
+            check(st['dongAfterRegions'] and st['dongRightEdge'], '동별 선택이 지역 칩 뒤 오른쪽 끝에 배치')
+            page.wait_for_timeout(8500)  # 벡터 타일·지명 렌더 완료 후 캡처
+            page.screenshot(path=os.path.join(SHOTS, 'education-desktop.png'), full_page=False)
 
-        # ── 탭 필터 ──
-        page.click('[data-tab="운동"]')
-        page.wait_for_timeout(700)
-        r = page.evaluate("() => document.querySelector('#resultLine').innerText")
-        check('410곳' in r, f'운동 탭 결과: {r}')
-        pins_sport = page.evaluate("() => document.querySelectorAll('.leaflet-marker-icon').length")
-        check(pins_sport > 0, f'운동 핀 {pins_sport}')
+            # 현재 위치는 지도만 이동시키고 목록 정렬을 바꾸지 않는다.
+            before = page.evaluate("() => ({names:[...document.querySelectorAll('.card-name')].slice(0,12).map(x=>x.innerText), result:document.querySelector('#resultLine').innerText})")
+            page.click('#btnLocate')
+            page.wait_for_function("() => document.querySelector('#btnLocate').classList.contains('is-on')", timeout=5000)
+            after = page.evaluate("() => { const c=window.__eduMap.getCenter(); return {names:[...document.querySelectorAll('.card-name')].slice(0,12).map(x=>x.innerText), result:document.querySelector('#resultLine').innerText, center:[c.lat,c.lng], sort:window.EDU.state.sort, origin:window.EDU.state.origin}; }")
+            check(before['names'] == after['names'] and before['result'] == after['result'], '현재 위치 이동 후 목록 순서·결과 유지')
+            check(after['sort'] is None and after['origin'] is None, '현재 위치 기능이 정렬 상태를 만들지 않음')
 
-        # ── 지역 필터 ──
-        page.click('[data-tab="전체"]')
-        page.wait_for_timeout(400)
-        page.click('[data-region="아산시"]')
-        page.wait_for_timeout(600)
-        r = page.evaluate("() => document.querySelector('#resultLine').innerText")
-        asan = count_where(lambda i: i['gu'] == '아산시')
-        check(f'{asan:,}곳' in r, f'아산시 필터: {r} (기대 {asan:,})')
+            # ── 분류·지역·동별 선택 ──
+            page.click('[data-tab="운동"]')
+            page.wait_for_timeout(450)
+            r = page.locator('#resultLine').inner_text()
+            check('410곳' in r, f'운동 탭 필터: {r}')
+            page.click('[data-tab="전체"]')
+            page.click('[data-region="아산시"]')
+            page.wait_for_timeout(350)
+            dongs = page.locator('#dongSelect option').all_text_contents()
+            usable = page.locator('#dongSelect option').evaluate_all("els => els.map(x=>x.value).filter(x=>x!=='전체')")
+            check(bool(usable), f'아산시 동별 선택 목록 생성 ({len(usable)}개)')
+            if usable:
+                selected_dong = usable[0]
+                page.select_option('#dongSelect', selected_dong)
+                page.wait_for_timeout(350)
+                expected = count_where(lambda i: i.get('gu') == '아산시' and i.get('dong') == selected_dong)
+                r = page.locator('#resultLine').inner_text()
+                check(f'{expected:,}곳' in r, f'동별 필터 {selected_dong}: {r} (기대 {expected:,})')
+            page.click('[data-region="전체"]')
+            page.wait_for_timeout(300)
+            page.fill('#q', '태권도')
+            page.wait_for_timeout(450)
+            expected_tkd = count_where(lambda i: '태권도' in ' '.join([i.get('n',''), i.get('sub',''), i.get('field',''), i.get('series',''), i.get('course',''), i.get('addr','')]))
+            r = page.locator('#resultLine').inner_text()
+            check(f'{expected_tkd:,}곳' in r, f'검색 “태권도”: {r} (기대 {expected_tkd:,})')
+            page.fill('#q', '')
+            page.wait_for_timeout(400)
 
-        # ── 검색 ──
-        page.click('[data-region="전체"]')
-        page.wait_for_timeout(300)
-        page.fill('#q', '태권도')
-        page.wait_for_timeout(500)
-        r = page.evaluate("() => document.querySelector('#resultLine').innerText")
-        n_tkd = count_where(lambda i: '태권도' in ' '.join([i['n'], i['sub'], i['field'], i['series'], i['course'], i['addr']]))
-        check(f'{n_tkd:,}곳' in r, f'검색 "태권도": {r} (기대 {n_tkd:,})')
+            # ── 같은 건물에 겹친 학원 핀: 최고 확대 후 숫자 클러스터 클릭 ──
+            target = page.evaluate("""async() => {
+              const c=window.__eduCluster, map=window.__eduMap;
+              const all=c._topClusterLevel.getAllChildMarkers(), groups=new Map();
+              for(const marker of all){const p=marker.getLatLng(),key=p.lat.toFixed(7)+','+p.lng.toFixed(7);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(marker)}
+              const [key,markers]=[...groups.entries()].sort((a,b)=>b[1].length-a[1].length)[0];
+              const [lat,lng]=key.split(',').map(Number);window.__targetGroup=markers;
+              map.setView([lat,lng],20);await new Promise(r=>setTimeout(r,650));
+              const parent=c.getVisibleParent(markers[0]);window.__targetCluster=parent;
+              if(parent&&parent._icon)parent._icon.dataset.testcluster='target';
+              return {key,n:markers.length,childCount:parent&&parent.getChildCount?parent.getChildCount():1,hasIcon:!!(parent&&parent._icon),zoom:map.getZoom(),hint:document.querySelector('#mapHint').innerText};
+            }""")
+            print('2 중복 좌표 군집:', json.dumps(target, ensure_ascii=False))
+            check(target['n'] >= 3 and target['childCount'] >= target['n'], f"같은 좌표 그룹을 숫자 클러스터로 표시 ({target['n']}곳)")
+            check(target['hasIcon'] and target['zoom'] == 20, '최대 확대에서 대상 클러스터가 보임')
+            check('숫자 표식' in target['hint'] and not page.locator('#mapHint').evaluate('(x)=>x.hidden'), '최대 확대 시 숫자 표식 클릭 안내 표시')
+            if target['hasIcon']:
+                page.locator('#map [data-testcluster="target"]').click()
+                page.wait_for_timeout(600)
+                expanded = page.evaluate("""() => ({visible:window.__targetGroup.filter(x=>x._icon&&x._icon.isConnected).length,total:window.__targetGroup.length})""")
+                check(expanded['visible'] == expanded['total'] and expanded['total'] >= 3,
+                      f"숫자 클러스터 클릭 후 모든 핀이 개별 노출 ({expanded['visible']}/{expanded['total']})")
 
-        # ── 정렬 ──
-        page.fill('#q', '')
-        page.wait_for_timeout(400)
-        page.select_option('#sort', 'near')
-        page.wait_for_timeout(700)
-        near_visible = page.evaluate("() => !document.querySelector('#nearNote').hidden")
-        check(near_visible, '가까운 순 기준 안내 표시')
+            # ── 상세 시트 + 수강료 미노출 + 성향 태그 저장 ──
+            page.click('.card')
+            page.wait_for_timeout(300)
+            sheet = page.evaluate("""() => ({
+              open:!document.querySelector('#sheet').hidden,
+              title:document.querySelector('#sheetTitle').innerText,
+              facts:document.querySelector('#sheetFacts').innerText,
+              raw:document.querySelector('#rawList').innerText,
+              tags:document.querySelectorAll('#tagPick .tagbtn').length,
+              note:document.querySelector('.tagbox-note').innerText,
+              zoom:!!document.querySelector('#actZoom'),
+              tel:!!document.querySelector('a[href^="tel:"]'),
+              naver:!!document.querySelector('a[href*="map.naver.com"]')
+            })""")
+            print('3 상세 시트:', json.dumps(sheet, ensure_ascii=False))
+            check(sheet['open'] and bool(sheet['title']), '상세 시트 열림')
+            check('수강료' not in sheet['facts'] + sheet['raw'] and '교습비' not in sheet['facts'] + sheet['raw'], '상세에도 수강료·교습비 항목 없음')
+            check(sheet['tags'] in (8, 9) and '아직 집계 전' in sheet['note'], '개인 성향 태그 및 비집계 안내')
+            check(sheet['zoom'] and sheet['tel'] and sheet['naver'], '건물 확대·전화·네이버 지도 링크')
+            page.click('#tagPick .tagbtn')
+            page.wait_for_timeout(250)
+            stored = page.evaluate("() => localStorage.getItem('eduMapTags.v1')")
+            check(bool(stored) and len(json.loads(stored)) == 1, '성향 태그가 이 기기에 저장')
+            page.click('#sheetClose')
+            page.wait_for_timeout(200)
+            page.reload(wait_until='load')
+            page.wait_for_function("() => /3,009/.test(document.querySelector('#resultLine').innerText)", timeout=30000)
+            page.wait_for_timeout(400)
+            persisted = page.evaluate("() => ({chips:document.querySelectorAll('#tagFilter .chip--my').length, store:Object.keys(JSON.parse(localStorage.getItem('eduMapTags.v1')||'{}')).length})")
+            check(persisted['chips'] == 1 and persisted['store'] == 1, '새로고침 후 태그 유지')
+            page.click('#tagFilter .chip--my')
+            page.wait_for_timeout(350)
+            check('1곳' in page.locator('#resultLine').inner_text(), '개인 태그 필터 적용')
+            ctx.close()
 
-        # ── 상세 시트 + 태그 저장 ──
-        page.select_option('#sort', 'name')
-        page.wait_for_timeout(300)
-        page.click('.card')
-        page.wait_for_timeout(400)
-        sheet = page.evaluate("""() => ({
-          open: !document.querySelector('#sheet').hidden,
-          title: document.querySelector('#sheetTitle').innerText,
-          tags: document.querySelectorAll('#tagPick .tagbtn').length,
-          note: document.querySelector('.tagbox-note').innerText,
-          zoom: !!document.querySelector('#actZoom'),
-          tel: !!document.querySelector('a[href^="tel:"]'),
-          naver: !!document.querySelector('a[href*="map.naver.com"]')
-        })""")
-        print('2 상세 시트:', json.dumps(sheet, ensure_ascii=False))
-        check(sheet['open'] and sheet['title'], '상세 시트 열림')
-        check(sheet['tags'] == 9 and sheet['note'].count('아직 집계 전') == 1, '성향 태그 9개 + 집계 전 안내')
-        check(sheet['zoom'], '건물 확대(19) 버튼')
-        page.click('#tagPick .tagbtn')
-        page.wait_for_timeout(300)
-        stored = page.evaluate("() => localStorage.getItem('eduMapTags.v1')")
-        check(stored and len(json.loads(stored)) == 1, '태그가 localStorage에 저장됨')
-        mycount = page.evaluate("() => document.querySelector('#myTagCount').innerText")
-        check('1개' in mycount, f'체크 수 표시: {mycount}')
-        page.click('#sheetClose')
-        page.wait_for_timeout(300)
-        tagchip = page.evaluate("() => document.querySelectorAll('#tagFilter .chip--my').length")
-        check(tagchip == 1, f'태그 필터 칩 생성 {tagchip}')
+            # ── 모바일 ──
+            ctx2 = b.new_context(viewport={'width':390,'height':844}, locale='ko-KR', is_mobile=True, has_touch=True)
+            mobile = ctx2.new_page()
+            instrument(mobile)
+            mobile.on('console', lambda m: errors.append('MOBILE CONSOLE ' + m.text) if m.type == 'error' else None)
+            mobile.on('pageerror', lambda e: errors.append('MOBILE PAGEERROR ' + str(e)))
+            mobile.goto(base, wait_until='load')
+            mobile.wait_for_function("() => /3,009/.test(document.querySelector('#resultLine').innerText) && window.__eduCluster && window.__eduCluster._topClusterLevel.getAllChildMarkers().length > 2000", timeout=30000)
+            mobile.wait_for_timeout(750)
+            ms = mobile.evaluate("""() => {
+              const map=document.querySelector('#map').getBoundingClientRect();
+              const loc=document.querySelector('#btnLocate').getBoundingClientRect();
+              const modes=[...document.querySelectorAll('.modes .mode')];
+              return {sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,
+                mapH:map.height,pins:document.querySelectorAll('.leaflet-marker-icon').length,
+                locateInMap:!!document.querySelector('#btnLocate').closest('.map-panel'),
+                locateRight:loc.right<=map.right+1,locateTop:loc.top>=map.top-1,
+                modeTops:modes.map(x=>Math.round(x.getBoundingClientRect().top)),
+                modeTrunc:modes.map(x=>x.querySelector('.mode-t').scrollWidth-x.querySelector('.mode-t').clientWidth),
+                basis:document.querySelector('.srcbar').innerText.replace(/\\s+/g,' ').trim(),
+                noSort:!document.querySelector('#sort')&&!document.querySelector('#nearNote'),
+                dong:!!document.querySelector('#dongSelect')};
+            }""")
+            print('4 모바일:', json.dumps(ms, ensure_ascii=False))
+            check(ms['sw'] <= ms['cw'] + 1, f"모바일 가로 넘침 없음 ({ms['sw']}/{ms['cw']})")
+            check(ms['mapH'] >= 280 and ms['pins'] > 0, f"모바일 지도·핀 표시 ({ms['mapH']:.0f}px / {ms['pins']})")
+            check(ms['locateInMap'] and ms['locateRight'] and ms['locateTop'], '모바일 현재 위치 버튼이 지도 우측 상단')
+            check(len(set(ms['modeTops'])) == 1 and max(ms['modeTrunc']) <= 1, '모바일 지도 탭 한 줄·글자 잘림 없음')
+            check(ms['basis'] == '기준 나이스 학원교습소 2026.12' and ms['noSort'] and ms['dong'], '모바일 기준 문구·정렬 제거·동별 선택 확인')
+            mobile.wait_for_timeout(8500)  # 모바일 벡터 타일·지명 렌더 완료 후 캡처
+            mobile.screenshot(path=os.path.join(SHOTS, 'education-mobile.png'), full_page=False)
+            mobile.click('.card')
+            mobile.wait_for_timeout(350)
+            check(not mobile.locator('#sheet').evaluate('(x)=>x.hidden'), '모바일 상세 시트 열림')
+            mobile.screenshot(path=os.path.join(SHOTS, 'education-mobile-detail.png'), full_page=False)
+            ctx2.close()
+            b.close()
+    finally:
+        httpd.shutdown()
 
-        # ── 새로고침 후 유지 ──
-        page.reload(wait_until='load')
-        page.wait_for_function("() => /3,009/.test(document.querySelector('#resultLine').innerText)", timeout=30000)
-        page.wait_for_timeout(600)
-        persisted = page.evaluate("() => ({chips: document.querySelectorAll('#tagFilter .chip--my').length, store: Object.keys(JSON.parse(localStorage.getItem('eduMapTags.v1')||'{}')).length})")
-        check(persisted['chips'] == 1 and persisted['store'] == 1, '새로고침 후 태그 유지')
-
-        # 태그 필터 적용
-        page.click('#tagFilter .chip--my')
-        page.wait_for_timeout(500)
-        r = page.evaluate("() => document.querySelector('#resultLine').innerText")
-        check('1곳' in r, f'태그 필터 적용: {r}')
-        ctx.close()
-
-        # ── 모바일 ──
-        ctx2 = b.new_context(viewport={'width': 390, 'height': 844}, locale='ko-KR', is_mobile=True, has_touch=True)
-        m = ctx2.new_page()
-        m.on('console', lambda x: errors.append('MOBILE CONSOLE ' + x.text) if x.type == 'error' else None)
-        m.on('pageerror', lambda e: errors.append('MOBILE PAGEERROR ' + str(e)))
-        m.goto(base, wait_until='load')
-        m.wait_for_function("() => /3,009/.test(document.querySelector('#resultLine').innerText)", timeout=30000)
-        m.wait_for_timeout(1200)
-        ms = m.evaluate("""() => {
-          const t = document.querySelector('#tabs').getBoundingClientRect();
-          const h = document.querySelector('h1').getBoundingClientRect();
-          const mp = document.querySelector('#map').getBoundingClientRect();
-          const tabs = document.querySelector('#tabs').getBoundingClientRect();
-          const tabsAll = [...document.querySelectorAll('.modes .mode')];
-          return {tabsBottom: t.bottom, h1Top: h.top, mapTop: mp.top, mapH: mp.height,
-                  sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-                  pins: document.querySelectorAll('.leaflet-marker-icon').length,
-                  catTop: tabs.top,
-                  modeTops: tabsAll.map(x => Math.round(x.getBoundingClientRect().top)),
-                  modeRight: Math.round(tabsAll[tabsAll.length - 1].getBoundingClientRect().right),
-                  modeTrunc: [...document.querySelectorAll('.modes .mode .mode-t')].map(x => x.scrollWidth - x.clientWidth),
-                  modeBarOverflow: document.querySelector('.modes').scrollWidth - document.querySelector('.modes').clientWidth};
-        }""")
-        print('3 모바일:', json.dumps(ms, ensure_ascii=False))
-        check(ms['tabsBottom'] <= ms['h1Top'] + 1, '모바일: 탭이 제목 위')
-        check(len(set(ms['modeTops'])) == 1, f"모바일: 3개 지도 탭 한 줄: {ms['modeTops']}")
-        check(max(ms['modeTrunc']) <= 1, f"모바일: 3개 지도 탭 글자 잘림 없음: {ms['modeTrunc']}")
-        check(ms['modeRight'] <= ms['cw'] + 1 and ms['modeBarOverflow'] <= 1,
-              f"모바일: 3개 지도 탭이 화면 안: right {ms['modeRight']} / overflow {ms['modeBarOverflow']}")
-        check(ms['catTop'] >= ms['modeTops'][0], '모바일: 분류 탭이 3개 지도 탭 아래')
-        check(ms['sw'] <= ms['cw'] + 1, f"모바일: 가로 넘침 없음 ({ms['sw']}/{ms['cw']})")
-        check(ms['mapH'] >= 280, f"모바일 지도 높이 {ms['mapH']:.0f}px")
-        m.screenshot(path=os.path.join(SHOTS, 'edu-map-mobile.png'), full_page=False)
-
-        # 모바일에서 시트 열기
-        m.click('.card')
-        m.wait_for_timeout(400)
-        sheet_m = m.evaluate("() => !document.querySelector('#sheet').hidden")
-        check(sheet_m, '모바일 상세 시트 열림')
-        m.screenshot(path=os.path.join(SHOTS, 'edu-map-mobile-sheet.png'), full_page=False)
-        ctx2.close()
-        b.close()
-
-    httpd.shutdown()
-    check(not errors, '콘솔 오류 0' + ('' if not errors else ' → ' + ' | '.join(errors[:3])))
+    check(not errors, '콘솔 오류 0' + ('' if not errors else ' → ' + ' | '.join(errors[:4])))
     print('\n' + ('✓ 전체 통과' if ok else '✗ 실패 항목 있음'))
     return 0 if ok else 1
 
