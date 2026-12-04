@@ -62,7 +62,8 @@ def main():
             sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
             nCoord: document.querySelector('#nCoord').innerText,
             nTotalSrc: document.querySelector('#nTotalSrc').innerText,
-            mapTiles: document.querySelectorAll('.leaflet-tile-loaded').length
+            mapTiles: document.querySelectorAll('.leaflet-tile-loaded').length,
+            glCanvas: document.querySelectorAll('#map .maplibregl-canvas').length
           };
         }""")
         print('1 데스크톱:', json.dumps(st, ensure_ascii=False))
@@ -73,7 +74,7 @@ def main():
         check('3,009곳' in st['result'], f"결과 줄: {st['result']}")
         check(st['sw'] <= st['cw'] + 1, f"가로 넘침 없음 ({st['sw']}/{st['cw']})")
         check(st['pins'] > 0, f"지도 핀 {st['pins']}")
-        check(st['mapTiles'] > 0, f"OSM 타일 {st['mapTiles']}")
+        check(st['mapTiles'] > 0 or st['glCanvas'] > 0, f"지도 바탕 (래스터 타일 {st['mapTiles']} · 벡터 캔버스 {st['glCanvas']})")
         check(st['nCoord'] == '2,953' and st['nTotalSrc'] == '3,009', f"좌표 표기 {st['nCoord']}/{st['nTotalSrc']}")
         page.screenshot(path=os.path.join(SHOTS, 'edu-map-live-desktop.png'))
 
