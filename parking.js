@@ -78,7 +78,10 @@ function renderDetail(row) {
       `<p class="detail-empty"><b>지도 핀이나 목록에서 시설을 선택해 보세요.</b><br>공식 파일에 실제로 들어 있는 값만 표시합니다.</p>`;
     return;
   }
-  const restriction = hasRestriction(row.restrictions) ? row.restrictions : '별도 제한 내용 미기재';
+  const rawRestriction = String(row.restrictions ?? '').trim();
+  const restriction = hasRestriction(rawRestriction)
+    ? (/^\d+$/.test(rawRestriction) ? `제한 있음 (원자료 값 ${rawRestriction})` : rawRestriction)
+    : '별도 제한 내용 미기재';
   const evText = row.evSpaces > 0 ? formatSpaces(row.evSpaces) : '해당 CSV에 전기차 구획 없음';
   const fields = [
     ['주차 가능 면수', formatSpaces(row.totalSpaces)],
