@@ -1,4 +1,7 @@
-const DATA_URL = 'data/parking_cheonansi.json?v=20261206-1';
+const DATA_URL = 'data/parking_cheonansi.json?v=20261206-fee2';
+const CSV_URL = 'https://www.data.go.kr/data/15110970/fileData.do';
+const FEE_GUIDE_URL = 'https://www.cauc.or.kr/_parking/main.asp?no=2';
+const FEE_LIST_URL = 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html';
 const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const NUMBER = new Intl.NumberFormat('ko-KR');
 const FILTER_LABELS = {
@@ -48,6 +51,7 @@ function openParkingPopup(row, marker) {
     `<div class="popup-sub">${escapeHtml(row.address)}</div>` +
     `<div class="popup-badges"><span class="popup-badge">${escapeHtml(row.priceType)}</span>` +
     `<span class="popup-badge">${formatSpaces(row.totalSpaces)}</span>` +
+    `<span class="popup-badge popup-fee">${escapeHtml(feeShortLabel(row))}</span>` +
     (row.evSpaces > 0 ? `<span class="popup-badge">전기차 ${formatSpaces(row.evSpaces)}</span>` : '') + `</div>`;
   const popup = L.popup({ closeButton: true, closeOnClick: false, autoPan: true, maxWidth: 310, className: 'parking-popup' })
     .setLatLng(marker.getLatLng())
@@ -69,6 +73,44 @@ function makeMarker(row) {
   marker.on('click', () => openParkingPopup(row, marker));
   state.markers.set(row.id, marker);
   return marker;
+}
+
+function feeShortLabel(row) {
+  if (row.priceType === '무료') return '무료 · 공식 CSV 구분';
+  const fee = row.feeInfo || {};
+  if (fee.status === 'confirmed') {
+    const daily = String(fee.dailyFee || '');
+    return daily.startsWith('공식 자료에 미기재') ? `${fee.schedule} · 상세 요금표` : `1일 ${daily.replace(/^\s*/, '')}`;
+  }
+  return fee.notice ? '야간 무료 · 세부 요금 미확인' : '요금 구역 미매칭';
+}
+
+function renderFeePanel(row) {
+  const fee = row.feeInfo || {};
+  const free = row.priceType === '무료';
+  const matched = fee.status === 'confirmed';
+  const status = free ? '무료 · CSV 표기' : (matched ? `공식 요금표 확인 · ${fee.schedule}` : '공식 구역 미매칭');
+  const hourly = free ? '무료 (공식 CSV의 무료 구분)' : (fee.hourlyFee || '공식 자료에 미기재');
+  const daily = free ? '세부 일일 요금표 없음' : (fee.dailyFee || '공식 자료에 미기재');
+  const monthly = free ? '세부 월 정기권 요금표 없음' : (fee.monthlyFee || '공식 자료에 미기재');
+  const note = free ? '무료·유료 구분은 천안도시공사 CSV 기준입니다.' : (matched && !String(fee.schedule || '').startsWith('도시공원') ? ((fee.conditions || [])[0] || fee.matchNote) : fee.matchNote);
+  const notice = fee.notice ? `<p class="fee-notice"><b>운영 참고</b> ${escapeHtml(fee.notice)}</p>` : '';
+  const urls = free ? [CSV_URL] : (fee.sources || [FEE_GUIDE_URL, FEE_LIST_URL]);
+  const sourceLinks = [...new Set(urls)].map((url) => {
+    const label = url.includes('parking.cauc.or.kr') ? '요금·정기권 목록' : (url.includes('data.go.kr') ? '공식 주차장 CSV' : '천안도시공사 요금 안내');
+    return `<a class="fee-source-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+  }).join('');
+  return `<section class="fee-panel" aria-label="주차 요금">
+    <div class="fee-panel-head"><h3>주차 요금</h3><span class="fee-status${matched || free ? ' is-confirmed' : ' is-unmatched'}">${escapeHtml(status)}</span></div>
+    <div class="fee-rows">
+      <div class="fee-row"><span class="fee-label">구간 요금</span><span class="fee-value">${escapeHtml(hourly)}</span></div>
+      <div class="fee-row"><span class="fee-label">1일 요금</span><span class="fee-value">${escapeHtml(daily)}</span></div>
+      <div class="fee-row"><span class="fee-label">월 정기권</span><span class="fee-value">${escapeHtml(monthly)}</span></div>
+    </div>
+    ${notice}
+    <p class="fee-note">${escapeHtml(note)}</p>
+    <div class="fee-sources">${sourceLinks}</div>
+  </section>`;
 }
 
 function renderDetail(row) {
@@ -94,8 +136,9 @@ function renderDetail(row) {
   ];
   const mapsUrl = `https://map.naver.com/p/search/${encodeURIComponent(`${row.name} ${row.address}`)}`;
   detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(row.priceType)}</span></div>` +
+    renderFeePanel(row) +
     `<div class="detail-grid">${fields.map(([label, value, wide]) => `<div class="detail-field${wide ? ' wide' : ''}"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value">${escapeHtml(value)}</span></div>`).join('')}</div>` +
-    `<p class="detail-note">세부 요금·운영시간은 원본 CSV에 없습니다. 전기차 구획 수는 충전기 수나 현재 가용 상태를 뜻하지 않습니다. 충전기 타입·운영사·출력·실시간 상태는 연결되지 않았습니다.</p>` +
+    `<p class="detail-note">전기차 구획 수는 충전기 수나 현재 가용 상태를 뜻하지 않습니다. 충전기 타입·운영사·출력·실시간 상태는 연결되지 않았습니다.</p>` +
     `<div class="detail-actions"><a class="detail-action" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기</a></div>`;
 }
 
@@ -111,8 +154,8 @@ function renderRows(rows) {
     list.innerHTML = '<div class="empty-results">조건에 맞는 주차장이 없어요.<br>필터를 조금 풀거나 검색어를 바꿔 보세요.</div>';
     return;
   }
-  list.innerHTML = rows.map((row) => `<button class="result-item${row.id === state.selectedId ? ' is-selected' : ''}" type="button" data-id="${escapeHtml(row.id)}" aria-label="${escapeHtml(row.name)}, ${escapeHtml(row.priceType)}, ${formatSpaces(row.totalSpaces)}">` +
-    `<span><span class="result-name">${escapeHtml(row.name)}</span><span class="result-address">${escapeHtml(row.address)}</span></span>` +
+  list.innerHTML = rows.map((row) => `<button class="result-item${row.id === state.selectedId ? ' is-selected' : ''}" type="button" data-id="${escapeHtml(row.id)}" aria-label="${escapeHtml(row.name)}, ${escapeHtml(row.priceType)}, ${feeShortLabel(row)}, ${formatSpaces(row.totalSpaces)}">` +
+    `<span><span class="result-name">${escapeHtml(row.name)}</span><span class="result-address">${escapeHtml(row.address)}</span><span class="result-fee">${escapeHtml(feeShortLabel(row))}</span></span>` +
     `<span class="result-meta"><span class="result-kind">${escapeHtml(row.priceType)}</span><span class="result-spaces">${formatSpaces(row.totalSpaces)}</span></span></button>`).join('');
   list.querySelectorAll('.result-item').forEach((button) => button.addEventListener('click', () => selectFacility(button.dataset.id)));
 }
@@ -235,6 +278,9 @@ function renderSourceNotes(meta) {
     `${NUMBER.format(summary.rowCount || 0)}행·총 ${NUMBER.format(summary.totalSpaces || 0)}면·전기차 구획 ${NUMBER.format(summary.evSpaces || 0)}면입니다. ` +
     `화면의 시설과 면수는 다운로드 CSV 값으로 표시합니다.`;
   $('#source-date').textContent = `파일 등록·수정일 ${meta.sourceDate || '미확인'} · 갱신 주기 ${meta.sourceUpdateCycle || '미확인'} · 다음 등록 예정일 ${meta.sourceNextExpectedDate || '미기재'}`;
+  const feeInfo = meta.feeEnrichment || {};
+  const feeSummary = $('#fee-source-summary');
+  if (feeSummary) feeSummary.textContent = `공식 요금표: 유료 ${NUMBER.format(feeInfo.paidFacilities || 0)}곳 중 적용 구역 ${NUMBER.format(feeInfo.confirmedSchedules || 0)}곳 확인 · ${NUMBER.format(feeInfo.unmatchedSchedules || 0)}곳은 금액 미표시. 요금 안내 게시 기준일 ${feeInfo.feeGuideContentDate || '확인 불가'}; 현장 최신 안내를 확인해 주세요.`;
 }
 
 async function start() {

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="parking.css?v=20261206-1">
+<link rel="stylesheet" href="parking.css?v=20261206-fee2">
 </head>
 <body>
 <header class="park-banner">
@@ -92,11 +92,14 @@
       <p id="source-status">공식 CSV 정보를 불러오는 중…</p>
       <p id="source-date"></p>
       <p>현재 지도에는 천안도시공사 공개 파일에 실린 천안시 관리 주차장만 표시합니다. 아산시나 민간 주차장을 포함하는 통합 목록은 아닙니다.</p>
-      <p>원본 CSV에는 세부 요금, 운영시간, 운영기관 연락처, 실시간 잔여면 정보가 없습니다. 무료·유료 구분과 CSV에 기록된 구획·이용제한만 표시합니다.</p>
+      <p>CSV의 무료·유료 구분은 원본 값을 유지합니다. 유료 시설은 천안도시공사 공식 요금표와 시설·주소·구역이 확인된 경우에만 구간·1일·월 정기권 금액을 표시하고, 공식 구역을 연결하지 못한 시설은 금액을 추정하지 않습니다. 운영시간·실시간 잔여면은 제공하지 않습니다.</p>
     </div>
     <div class="data-note-card">
       <h2 class="data-note-title">공식 출처</h2>
       <p><a href="https://www.data.go.kr/data/15110970/fileData.do" target="_blank" rel="noopener noreferrer">천안도시공사 주차장 현황 CSV ↗</a> · 현재 지도에 사용</p>
+      <p id="fee-source-summary" class="quality-alert">공식 요금 안내를 불러오는 중…</p>
+      <p><a href="https://www.cauc.or.kr/_parking/main.asp?no=2" target="_blank" rel="noopener noreferrer">천안도시공사 공영주차장 요금 안내 ↗</a> · 급지·도시공원 요금 및 감면</p>
+      <p><a href="https://parking.cauc.or.kr/views/parkinglot/fee/fee.html" target="_blank" rel="noopener noreferrer">천안도시공사 요금·정기권 운영 목록 ↗</a> · 시설명·주소·운영시간 대조</p>
       <p id="source-quality" class="quality-alert">CSV와 포털 설명 간 차이를 확인하고 있습니다.</p>
       <p><a href="https://www.data.go.kr/data/15012896/standard.do" target="_blank" rel="noopener noreferrer">전국 주차장 표준데이터 ↗</a> · 추가 자료 확인처</p>
       <p><a href="https://www.data.go.kr/data/15076352/openapi.do" target="_blank" rel="noopener noreferrer">한국환경공단 전기차 충전소 API ↗</a> · 충전기 상세·실시간 상태는 인증 API 미연동</p>
@@ -104,9 +107,9 @@
     </div>
   </section>
 </main>
-<footer class="park-footer">자료 기준일을 확인한 뒤 이용해 주세요. 실시간 주차 가능 여부나 최신 요금은 운영기관의 안내를 확인해야 합니다.</footer>
+<footer class="park-footer">요금은 공식 자료로 확인한 적용 구역 기준이며, CSV와 요금 안내의 게시 기준일이 다를 수 있습니다. 방문 전 천안도시공사의 최신 요금·운영 안내를 확인해 주세요.</footer>
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script type="module" src="parking.js?v=20261206-3"></script>
+<script type="module" src="parking.js?v=20261206-fee2"></script>
 </body>
 </html>

@@ -80,6 +80,17 @@ def main():
             check('CSV·포털 설명 불일치 안내', '54개소' in page.locator('#source-quality').inner_text() and '4,906면' in page.locator('#source-quality').inner_text() and '18면' in page.locator('#source-quality').inner_text())
             check('천안 범위·아산 미포함 안내', '아산시나 민간 주차장' in page.locator('body').inner_text())
             check('충전기 타입 하위 필터 기본 숨김·비활성', page.locator('#charger-subfilters').is_hidden() and page.locator('[data-filter="charger-ac"]').is_disabled() and page.locator('[data-filter="charger-dc"]').is_disabled())
+
+            paid_items = [row for row in ITEMS if row['priceType'] == '유료']
+            matched_fees = [row for row in paid_items if row.get('feeInfo', {}).get('status') == 'confirmed']
+            unmatched_fees = [row for row in paid_items if row.get('feeInfo', {}).get('status') == 'unmatched']
+            check('공식 유료 11곳 중 7곳 요금표 매칭·4곳 미매칭', len(paid_items) == 11 and len(matched_fees) == 7 and len(unmatched_fees) == 4,
+                  f'유료 {len(paid_items)}, 확인 {len(matched_fees)}, 미매칭 {len(unmatched_fees)}')
+            check('미매칭 시설에 추정 금액 없음', all(
+                row['feeInfo']['hourlyFee'] == row['feeInfo']['dailyFee'] == row['feeInfo']['monthlyFee'] == '공식 자료에 미기재'
+                for row in unmatched_fees))
+            check('요금표 미매칭과 CSV 무료·유료 구분 분리', all(row['priceType'] == '유료' for row in unmatched_fees))
+            check('공식 요금 출처 링크 2종 존재', 'https://www.cauc.or.kr/_parking/main.asp?no=2' in page.locator('body').inner_html() and 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html' in page.locator('body').inner_html())
             check('운영시간 필터는 자료 없음으로 비활성', page.locator('[data-filter="weekend"]').is_disabled() and page.locator('[data-filter="24h"]').is_disabled())
 
             if shots and desktop_tiles_ready:
@@ -108,11 +119,33 @@ def main():
             page.fill('#parking-search', '')
             page.wait_for_timeout(200)
 
+            fee_case = page.locator('#result-list .result-item[data-id="cheon-an-001"]')
+            fee_case.click()
+            fee_text = page.locator('#parking-detail .fee-panel').inner_text()
+            check('불당 제1의 1급지 구간·1일·월 요금 표시', '최초 30분 무료' in fee_text and '10,000원 / 24시간' in fee_text and '80,000원 / 월 정기권' in fee_text, fee_text)
+            if shots and desktop_tiles_ready:
+                page.wait_for_function("() => document.querySelector('#parking-detail .fee-panel')?.innerText.includes('80,000원 / 월 정기권')")
+                page.wait_for_timeout(900)
+                page.screenshot(path=os.path.join(shots, 'parking-fee-desktop.png'), full_page=True)
+            page.locator('#result-list .result-item[data-id="cheon-an-002"]').evaluate('(el) => el.click()')
+            page.wait_for_function("() => document.querySelector('#parking-detail h2')?.innerText === '불당 제5공영주차장'")
+            unmatched_text = page.locator('#parking-detail .fee-panel').inner_text()
+            check('주소 미일치 시설은 금액 없이 미매칭 사유 표시', '공식 구역 미매칭' in unmatched_text and '공식 자료에 미기재' in unmatched_text and '10,000원' not in unmatched_text)
+            page.locator('#result-list .result-item[data-id="cheon-an-007"]').evaluate('(el) => el.click()')
+            page.wait_for_function("() => document.querySelector('#parking-detail h2')?.innerText === '신부 제4공영주차장'")
+            night_text = page.locator('#parking-detail .fee-panel').inner_text()
+            check('신부 제4는 야간 무료만 한정 안내하고 주간 금액 미표시', '21:00' in night_text and '익일 09:00' in night_text and '공식 자료에 미기재' in night_text and '공식 구역 미매칭' in night_text, night_text)
+            page.locator('#result-list .result-item[data-id="cheon-an-011"]').evaluate('(el) => el.click()')
+            page.wait_for_function("() => document.querySelector('#parking-detail h2')?.innerText === '노태공원 공영주차장'")
+            urban_text = page.locator('#parking-detail .fee-panel').inner_text()
+            check('노태공원은 도시공원 별도 요금과 월정기 미기재 표시', '도시공원 공영주차장' in urban_text and '최초 2시간 무료' in urban_text and '5,000원 / 1일' in urban_text and '공식 자료에 미기재' in urban_text)
+
             first = page.locator('#result-list .result-item').first
             first_name = first.locator('.result-name').inner_text()
-            first.click()
+            first.evaluate('(el) => el.click()')
+            page.wait_for_function("name => document.querySelector('#parking-detail h2')?.innerText === name && document.querySelector('.leaflet-popup')?.innerText.includes(name)", arg=first_name)
             page.wait_for_selector('.leaflet-popup', timeout=8000)
-            check('시설 선택 시 L.popup과 상세 정보 표시', page.locator('.leaflet-popup').count() == 1 and page.locator('#parking-detail h2').inner_text() == first_name)
+            check('시설 선택 시 L.popup과 상세 정보 표시', page.locator('.leaflet-popup').count() == 1 and page.locator('#parking-detail h2').inner_text() == first_name, f'기대 {first_name}')
             page.wait_for_timeout(900)
             check('선택 팝업 700ms 이후에도 유지', page.locator('.leaflet-popup').count() == 1)
             page.wait_for_timeout(150)
@@ -144,6 +177,16 @@ def main():
             }""")
             check('모바일 390px 4탭 한 줄·가로 넘침 없음', len(mobile_state['labels']) == 4 and len(set(mobile_state['tops'])) == 1 and mobile_state['scroll'] <= mobile_state['client'] + 1, str(mobile_state))
             check('모바일 지도·필터·핀 표시', mobile_state['map'] >= 300 and mobile_state['filters'] > 100 and mobile_state['pins'] > 0, str(mobile_state))
+            mobile.locator('#result-list .result-item[data-id="cheon-an-001"]').click()
+            mobile_fee = mobile.locator('#parking-detail .fee-panel')
+            mobile_fee.scroll_into_view_if_needed()
+            mobile.wait_for_function("() => document.querySelector('#parking-detail .fee-panel')?.innerText.includes('80,000원 / 월 정기권')")
+            mobile.wait_for_timeout(200)
+            mobile_box = mobile_fee.bounding_box()
+            mobile_doc = mobile.evaluate('() => ({scroll:document.documentElement.scrollWidth, client:document.documentElement.clientWidth})')
+            check('모바일 상세 요금 카드 표시·가로 넘침 없음', mobile_fee.is_visible() and '80,000원 / 월 정기권' in mobile_fee.inner_text() and mobile_box['width'] <= mobile_doc['client'] and mobile_doc['scroll'] <= mobile_doc['client'] + 1, f'box={mobile_box}, widths={mobile_doc}')
+            if shots and mobile_tiles_ready:
+                mobile.screenshot(path=os.path.join(shots, 'parking-fee-mobile.png'), full_page=True)
             if shots and mobile_tiles_ready:
                 mobile.screenshot(path=os.path.join(shots, 'parking-mobile.png'))
             mobile_ctx.close()
@@ -151,7 +194,7 @@ def main():
             narrow_ctx = browser.new_context(viewport={'width': 320, 'height': 740}, locale='ko-KR', is_mobile=True, has_touch=True)
             narrow = narrow_ctx.new_page()
             narrow.on('console', lambda msg: ERRORS.append('narrow console: ' + msg.text) if msg.type == 'error' else None)
-            narrow.on('pageerror', lambda exc: ERRORS.append('narrow pageerror: ' + str(exc)) if msg.type == 'error' else None)
+            narrow.on('pageerror', lambda exc: ERRORS.append('narrow pageerror: ' + str(exc)))
             narrow.goto(base, wait_until='domcontentloaded')
             narrow.wait_for_function("() => document.querySelectorAll('#result-list .result-item').length === 55", timeout=30000)
             narrow_state = narrow.evaluate("""() => {

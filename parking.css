@@ -185,3 +185,38 @@ button{cursor:pointer}
   .mode{white-space:normal}
   .mode-t{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;text-align:center}
 }
+
+
+/* Official fee review: clear hierarchy, compact enough for a phone detail card. */
+.fee-panel{margin-top:12px;padding:11px;border:1px solid #d9e5d9;border-radius:12px;background:#f3f7f1}
+.fee-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.fee-panel h3{margin:0;color:#3f5948;font-size:12px;font-weight:850}
+.fee-status{max-width:70%;padding:4px 7px;border-radius:999px;background:#f7f0df;color:#806a3f;font-size:9px;line-height:1.35;font-weight:800;text-align:right}
+.fee-status.is-confirmed{background:#e4eee2;color:#45694f}
+.fee-status.is-unmatched{background:#f7f0df;color:#806a3f}
+.fee-rows{display:grid;gap:6px;margin-top:9px}
+.fee-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;padding:7px 8px;border:1px solid #e7ede5;border-radius:9px;background:#fffefa}
+.fee-label{color:#87948a;font-size:9px;font-weight:750}
+.fee-value{color:#43584a;font-size:10px;line-height:1.45;font-weight:750;overflow-wrap:anywhere}
+.fee-note,.fee-notice{margin:8px 1px 0;color:#68766b;font-size:9px;line-height:1.5}
+.fee-notice{padding:7px 8px;border-left:3px solid #b59455;border-radius:5px;background:#faf4e5;color:#725e36}
+.fee-conditions{margin:7px 0 0;padding:0 0 0 15px;color:#748176;font-size:8.5px;line-height:1.5}
+.fee-conditions li+li{margin-top:3px}
+.fee-sources{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fee-source-link{display:inline-flex;align-items:center;min-height:26px;padding:4px 7px;border:1px solid #dce5da;border-radius:8px;background:#fffefa;color:#45604d;font-size:9px;font-weight:800;text-decoration:none}
+.fee-source-link:hover{text-decoration:underline;background:#edf4ec}
+.result-fee{display:block;margin-top:3px;color:#56735e;font-size:8.5px;font-weight:750;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.popup-fee{background:#e4eee2;color:#45694f}
+@media(max-width:640px){
+  .fee-panel{padding:10px}
+  .fee-row{grid-template-columns:66px minmax(0,1fr);gap:6px;padding:7px}
+  .fee-value{font-size:10px}
+  .fee-status{max-width:68%;font-size:8.5px}
+  .fee-conditions{font-size:8px}
+  .result-fee{font-size:8px}
+}
+@media(min-width:641px){
+  .side-panel{display:grid;grid-template-rows:minmax(0,1.55fr) minmax(180px,.85fr);height:min(70vh,760px);max-height:min(70vh,760px);overflow:hidden}
+  .detail-card{min-height:0;overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+  .list-card{min-height:0}
+}
