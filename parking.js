@@ -80,7 +80,7 @@ function renderDetail(row) {
   }
   const rawRestriction = String(row.restrictions ?? '').trim();
   const restriction = hasRestriction(rawRestriction)
-    ? (/^\d+$/.test(rawRestriction) ? `제한 있음 (원자료 값 ${rawRestriction})` : rawRestriction)
+    ? (/^\d+$/.test(rawRestriction) ? `있음 (원자료 값 ${rawRestriction})` : rawRestriction)
     : '별도 제한 내용 미기재';
   const evText = row.evSpaces > 0 ? formatSpaces(row.evSpaces) : '해당 CSV에 전기차 구획 없음';
   const fields = [
