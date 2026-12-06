@@ -362,3 +362,17 @@ ul,ol{margin:0;padding:0;list-style:none}
   .mode{font-size:11px;padding:6px 4px;gap:3px}
   .mode-e{font-size:12.5px}
 }
+
+/* 2026-12-05 review copy: 네 개 지도 탭을 모바일 한 줄에 표시 */
+@media (max-width:900px){
+  .modes-in{flex-wrap:nowrap}
+  .mode{flex:1 1 0;min-width:0;max-width:none}
+}
+@media (max-width:600px){
+  .mode{font-size:11px;padding:6px 3px;gap:3px;white-space:normal}
+  .mode-t{white-space:normal;text-align:center;line-height:1.12;overflow:visible;text-overflow:clip}
+}
+@media (max-width:360px){
+  .mode{font-size:10px;padding:6px 2px;gap:2px}
+  .mode-e{font-size:12px}
+}

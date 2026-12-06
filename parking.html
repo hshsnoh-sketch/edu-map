@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2e9">
+<link rel="icon" href="data:,">
+<title>편한 주차지도 · 천안 공영주차장</title>
+<meta name="description" content="천안도시공사 공식 CSV의 공영주차장 위치와 주차면 정보를 확인하는 편한 주차지도입니다. 실제 공개 데이터 범위와 최신성 한계를 함께 안내합니다.">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
+<link rel="stylesheet" href="parking.css?v=20261206-1">
+</head>
+<body>
+<header class="park-banner">
+  <div class="park-stamp"><span>2026년 12월 · 천안</span></div>
+  <nav class="modes" aria-label="지도 선택">
+    <div class="modes-in modes-in--four">
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/" title="천안·아산 우리동네 할인 지도로 이동"><span class="mode-e" aria-hidden="true">💸</span><span class="mode-t">우리동네 할인 지도</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/?mode=tasty" title="천안·아산 맛있는 지도로 이동"><span class="mode-e" aria-hidden="true">🍴</span><span class="mode-t">맛있는 지도</span></a>
+      <a class="mode" href="./index.html" title="천안·아산 내 아이 교육지도로 이동"><span class="mode-e" aria-hidden="true">🎓</span><span class="mode-t">내 아이 교육지도</span></a>
+      <a class="mode is-on" href="./parking.html" aria-current="page"><span class="mode-e" aria-hidden="true">P</span><span class="mode-t">편한 주차지도</span></a>
+    </div>
+  </nav>
+  <div class="park-hero">
+    <div>
+      <p class="park-eyebrow">CHEONAN PUBLIC PARKING</p>
+      <h1>공영주차장,<br>한눈에 찾아보기</h1>
+      <p class="sub">무료·유료와 필요한 주차 구획을 함께 골라 위치와 시설 정보를 확인해요.</p>
+    </div>
+    <div class="coverage-pill">천안시 · 천안도시공사 등록분</div>
+  </div>
+</header>
+<main class="parking-main">
+  <section class="filters" aria-label="주차장 검색과 조건 필터">
+    <div class="filters-head">
+      <div class="filters-title-wrap"><div class="filters-title">조건 필터 <span class="filters-hint">여러 조건을 함께 선택할 수 있어요</span></div></div>
+      <button class="filter-reset" id="clear-filters" type="button">초기화 ↺</button>
+    </div>
+    <div class="filter-controls">
+      <label class="search-box" for="parking-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="parking-search" type="search" placeholder="주차장명 또는 주소 검색" autocomplete="off"></label>
+      <div class="filter-grid">
+        <button class="chip chip-all" data-filter="all" type="button" aria-pressed="true">전체</button>
+        <button class="chip" data-filter="free" type="button" aria-pressed="false"><span class="chip-mark">◉</span>무료</button>
+        <button class="chip" data-filter="paid" type="button" aria-pressed="false"><span class="chip-mark">₩</span>유료</button>
+        <div class="filter-group" aria-label="전기차 구획 및 충전기 종류">
+          <button class="chip" data-filter="ev" type="button" aria-pressed="false"><span class="chip-mark">ϟ</span>전기차 구획</button>
+          <div class="filter-subfilters" id="charger-subfilters" hidden aria-label="전기차 구획 안의 충전기 종류 하위 필터">
+            <div class="filter-sub-label"><span>충전기 종류</span><small>전기차 구획 하위 조건</small></div>
+            <button class="chip" data-filter="charger-ac" type="button" disabled aria-disabled="true" title="충전기 종류 데이터 미제공">AC 계열 · 미연동</button>
+            <button class="chip" data-filter="charger-dc" type="button" disabled aria-disabled="true" title="충전기 종류 데이터 미제공">DC 계열 · 미연동</button>
+          </div>
+        </div>
+        <button class="chip" data-filter="accessible" type="button" aria-pressed="false">장애인 구획</button>
+        <button class="chip" data-filter="pregnant" type="button" aria-pressed="false">임산부 구획</button>
+        <button class="chip" data-filter="compact" type="button" aria-pressed="false">경차 구획</button>
+        <button class="chip" data-filter="restricted" type="button" aria-pressed="false">이용 제한 있음</button>
+        <button class="chip" data-filter="weekend" type="button" disabled aria-disabled="true" title="운영시간 데이터 미제공">주말 운영 · 자료 없음</button>
+        <button class="chip" data-filter="24h" type="button" disabled aria-disabled="true" title="운영시간 데이터 미제공">24시간 운영 · 자료 없음</button>
+      </div>
+    </div>
+    <p class="data-availability">전기차 하위 필터와 운영시간 필터는 원본 CSV에 상세 타입·운영시간이 없어 비활성화되어 있어요. ‘전기차 구획’은 CSV에 기재된 구획 수 기준입니다.</p>
+  </section>
+
+  <div class="results-heading"><div class="results-summary" id="results-summary" aria-live="polite">공식 CSV 좌표 기준 · 실시간 잔여면 정보 없음</div></div>
+
+  <div class="parking-layout">
+    <section class="map-card" aria-label="천안 공영주차장 지도">
+      <div id="parking-map" role="application" aria-label="천안시 공영주차장 위치 지도"></div>
+      <div class="map-toolbar"><span class="map-tag">천안도시공사 등록 시설</span><button class="locate-button" id="locate-me" type="button">⌖ 현재 위치</button></div>
+      <div class="map-legend" aria-label="지도 범례"><span class="legend-item"><i class="legend-dot free"></i>무료</span><span class="legend-item"><i class="legend-dot paid"></i>유료</span><span class="legend-item"><i class="legend-dot ev"></i>전기차 구획 있음</span></div>
+      <div class="map-status" id="map-status" aria-live="polite">실시간 잔여면·혼잡도는 제공하지 않습니다.</div>
+    </section>
+
+    <aside class="side-panel" aria-label="선택한 주차장 정보와 목록">
+      <section class="detail-card" id="parking-detail" aria-live="polite">
+        <div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>주차장 상세 정보</h2></div><span class="type-badge">시설 선택 전</span></div>
+        <p class="detail-empty"><b>지도 핀이나 목록에서 시설을 선택해 보세요.</b><br>공식 파일에 실제로 들어 있는 값만 표시합니다.</p>
+      </section>
+      <section class="list-card" aria-label="검색 결과 목록">
+        <div class="list-head"><strong>주차장 목록</strong></div>
+        <div class="result-list" id="result-list"><div class="empty-results">공식 주차장 자료를 불러오는 중입니다.</div></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="data-notes" aria-label="데이터 출처와 한계">
+    <div class="data-note-card">
+      <h2 class="data-note-title">데이터 기준과 범위</h2>
+      <p id="source-status">공식 CSV 정보를 불러오는 중…</p>
+      <p id="source-date"></p>
+      <p>현재 지도에는 천안도시공사 공개 파일에 실린 천안시 관리 주차장만 표시합니다. 아산시나 민간 주차장을 포함하는 통합 목록은 아닙니다.</p>
+      <p>원본 CSV에는 세부 요금, 운영시간, 운영기관 연락처, 실시간 잔여면 정보가 없습니다. 무료·유료 구분과 CSV에 기록된 구획·이용제한만 표시합니다.</p>
+    </div>
+    <div class="data-note-card">
+      <h2 class="data-note-title">공식 출처</h2>
+      <p><a href="https://www.data.go.kr/data/15110970/fileData.do" target="_blank" rel="noopener noreferrer">천안도시공사 주차장 현황 CSV ↗</a> · 현재 지도에 사용</p>
+      <p id="source-quality" class="quality-alert">CSV와 포털 설명 간 차이를 확인하고 있습니다.</p>
+      <p><a href="https://www.data.go.kr/data/15012896/standard.do" target="_blank" rel="noopener noreferrer">전국 주차장 표준데이터 ↗</a> · 추가 자료 확인처</p>
+      <p><a href="https://www.data.go.kr/data/15076352/openapi.do" target="_blank" rel="noopener noreferrer">한국환경공단 전기차 충전소 API ↗</a> · 충전기 상세·실시간 상태는 인증 API 미연동</p>
+      <p><a href="https://parking.asanfmc.or.kr/" target="_blank" rel="noopener noreferrer">아산시주차포털 ↗</a> · 요금·운영 확인처; 이 지도에 아산 시설 핀은 없음</p>
+    </div>
+  </section>
+</main>
+<footer class="park-footer">자료 기준일을 확인한 뒤 이용해 주세요. 실시간 주차 가능 여부나 최신 요금은 운영기관의 안내를 확인해야 합니다.</footer>
+<script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
+<script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
+<script type="module" src="parking.js?v=20261206-1"></script>
+</body>
+</html>

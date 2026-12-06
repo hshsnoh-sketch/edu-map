@@ -190,7 +190,7 @@ def check_copy():
     if 'localStorage' not in app:
         err('localStorage 저장 없음')
 
-    # 외부 CDN 금지 (로컬 자산만). 단, 상단 3개 지도 탭은 자산이 아니라 다른 지도로 가는 링크다.
+    # 외부 CDN 금지 (로컬 자산만). 단, 상단 지도 탭은 자산이 아니라 다른 지도로 가는 링크다.
     SIBLING = 'https://hshsnoh-sketch.github.io/good---price---map/'
     for m in re.finditer(r'(?:src|href)="(https?://[^"]+)"', html):
         url = m.group(1)
@@ -200,32 +200,72 @@ def check_copy():
             continue
         err('외부 자산 참조: ' + url)
 
-    # 상단 3개 지도 탭: good-price-map과 같은 순서·디자인, 분류 탭보다 위
+    # 상단 4개 지도 탭: good-price-map과 같은 순서·디자인, 분류 탭보다 위
     i_modes = html.find('class="modes"')
     if i_modes < 0:
-        err('최상단 3개 지도 탭 없음(.modes)')
+        err('최상단 4개 지도 탭 없음(.modes)')
     elif i_tabs >= 0 and i_modes > i_tabs:
-        err('3개 지도 탭이 분류 탭보다 아래에 있음')
-    for lab, href in (('💸', SIBLING), ('🍴', SIBLING + '?mode=tasty'), ('🎓', './')):
+        err('4개 지도 탭이 분류 탭보다 아래에 있음')
+    for lab, href in (('💸', SIBLING), ('🍴', SIBLING + '?mode=tasty'), ('🎓', './'), ('🅿️', './parking.html')):
         if ('%s</span><span class="mode-t">' % lab) not in html:
-            err('3개 지도 탭 아이콘 누락: ' + lab)
+            err('4개 지도 탭 아이콘 누락: ' + lab)
         if 'href="%s"' % href not in html:
-            err('3개 지도 탭 링크 누락: ' + href)
+            err('4개 지도 탭 링크 누락: ' + href)
     for lab in ('<span class="mode-t">우리동네 할인 지도</span>',
                 '<span class="mode-t">맛있는 지도</span>',
-                '<span class="mode-t">내 아이 교육지도</span>'):
+                '<span class="mode-t">내 아이 교육지도</span>',
+                '<span class="mode-t">편한 주차지도</span>'):
         if lab not in html:
-            err('3개 지도 탭 라벨 누락: ' + lab)
+            err('4개 지도 탭 라벨 누락: ' + lab)
     if 'class="mode is-on"' not in html or 'aria-current="page"' not in html:
         err('교육지도 탭이 active(aria-current)로 표시되지 않음')
     _e = html.find('우리동네 할인 지도</span>')
     _t = html.find('맛있는 지도</span>')
     _s = html.find('내 아이 교육지도</span>')
-    if not (_e < _t < _s):
-        err('3개 지도 탭 순서가 우리동네 할인 → 맛있는 → 교육이 아님')
+    _p = html.find('편한 주차지도</span>')
+    if not (_e < _t < _s < _p):
+        err('4개 지도 탭 순서가 우리동네 할인 → 맛있는 → 교육 → 주차가 아님')
     for cls in ('.modes{', '.modes-in{', '.mode{', '.mode.is-on{'):
         if cls not in css:
-            err('3개 지도 탭 스타일 누락: ' + cls)
+            err('4개 지도 탭 스타일 누락: ' + cls)
+    if 'href="./parking.html"' not in html:
+        err('교육 홈에 편한 주차지도 로컬 링크 없음')
+    parking_html_path = os.path.join(ROOT, 'parking.html')
+    parking_js_path = os.path.join(ROOT, 'parking.js')
+    parking_css_path = os.path.join(ROOT, 'parking.css')
+    parking_data_path = os.path.join(ROOT, 'data', 'parking_cheonansi.json')
+    for required in ('parking.html', 'parking.css', 'parking.js', 'tools/build_parking_data.py',
+                     'data/parking_cheonansi.json', 'data/source/cheonan-city-corporation-parking-20250716.csv'):
+        if not os.path.exists(os.path.join(ROOT, required)):
+            err('주차지도 필수 파일 없음: ' + required)
+    if os.path.exists(parking_data_path):
+        pdata = json.load(open(parking_data_path, encoding='utf-8'))
+        pitems = pdata.get('items') or []
+        psummary = (pdata.get('meta') or {}).get('csvSummary') or {}
+        if not pitems or psummary.get('rowCount') != len(pitems):
+            err('주차 CSV 행 수와 JSON 레코드 수 불일치')
+        if (pdata.get('meta') or {}).get('sourceUrl') != 'https://www.data.go.kr/data/15110970/fileData.do':
+            err('주차 데이터 공식 출처 URL 오류')
+        if psummary.get('totalSpaces') != sum(x.get('totalSpaces', 0) for x in pitems):
+            err('주차 총 면수 집계 불일치')
+        for row in pitems:
+            if not row.get('name') or not row.get('address') or not (36.6 <= row.get('lat', 0) <= 37.0 and 126.8 <= row.get('lng', 0) <= 127.45):
+                err('주차 필수값·천안 좌표 확인 실패: ' + str(row.get('name')))
+                break
+    if os.path.exists(parking_html_path) and os.path.exists(parking_js_path) and os.path.exists(parking_css_path):
+        phtml = open(parking_html_path, encoding='utf-8').read()
+        pjs = open(parking_js_path, encoding='utf-8').read()
+        pc = open(parking_css_path, encoding='utf-8').read()
+        for need in ('편한 주차지도', 'data-filter="ev"', 'charger-subfilters', 'AC 계열 · 미연동', 'DC 계열 · 미연동',
+                     'data-filter="weekend"', 'data-filter="24h"', 'href="parking.css?v=', 'src="parking.js?v='):
+            if need not in phtml:
+                err('주차지도 화면 UI·캐시 항목 없음: ' + need)
+        if 'data/parking_cheonansi.json?v=' not in pjs or 'L.popup(' not in pjs:
+            err('주차지도 JSON 캐시 경로 또는 L.popup 누락')
+        if 'Date.now() - state.lastPinTapAt < 700' not in pjs or 'state.selected.add(key)' not in pjs:
+            err('주차지도 700ms 고스트 탭 가드 또는 다중 선택 로직 누락')
+        if '.park-marker{position:relative' not in pc:
+            err('주차 핀 위치 기준 CSS 누락')
 
     # 필수 파일
     for f in ('index.html', 'style.css', 'app.js', 'data/edu.json',

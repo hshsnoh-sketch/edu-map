@@ -77,7 +77,8 @@ def main():
                 tag = f'[{label}]'
 
                 def open_page():
-                    page.goto(f'http://127.0.0.1:{PORT}/', wait_until='networkidle')
+                    page.goto(f'http://127.0.0.1:{PORT}/', wait_until='domcontentloaded')
+                    page.wait_for_function("() => document.querySelectorAll('.pin-wrap').length > 0", timeout=30000)
                     page.wait_for_timeout(2500)
 
                 def tap(x, y):

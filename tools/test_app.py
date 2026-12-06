@@ -12,7 +12,7 @@ if os.path.isdir(_SYSROOT):
     os.environ['LD_LIBRARY_PATH'] = _SYSROOT + ((':' + os.environ['LD_LIBRARY_PATH']) if os.environ.get('LD_LIBRARY_PATH') else '')
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOTS = '/workspace/map-revisions/previews'
+SHOTS = os.path.join(ROOT, 'review-screenshots')
 PORT = 8137
 DATA = json.load(open(os.path.join(ROOT, 'data', 'edu.json'), encoding='utf-8'))
 ITEMS = DATA['items']
@@ -122,9 +122,9 @@ def main():
             check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
             check(st['tabsBottom'] <= st['h1Top'] + 1 and st['modesBottom'] <= st['tabsTop'] + 1, '상단 지도·분류 탭이 제목 위 순서로 표시')
             GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
-            check(st['modes'] == ['💸 우리동네 할인 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도'], f"지도 탭 순서·라벨: {st['modes']}")
-            check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './'], f"지도 탭 링크: {st['modeHrefs']}")
-            check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None, '교육지도 탭이 현재 화면으로 표시')
+            check(st['modes'] == ['💸 우리동네 할인 지도', '🍴 맛있는 지도', '🎓 내 아이 교육지도', '🅿️ 편한 주차지도'], f"지도 탭 순서·라벨: {st['modes']}")
+            check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './', './parking.html'], f"지도 탭 링크: {st['modeHrefs']}")
+            check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None and st['modeCurrent'][3] is None, '교육지도 탭이 현재 화면으로 표시')
             check(len(set(st['modeTops'])) == 1 and max(st['modeTrunc']) <= 1, 'PC 지도 탭 한 줄·글자 잘림 없음')
             check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '분류 건수 표시')
             check(st['sw'] <= st['cw'] + 1, f"PC 가로 넘침 없음 ({st['sw']}/{st['cw']})")
