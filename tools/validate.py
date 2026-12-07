@@ -203,29 +203,30 @@ def check_copy():
             continue
         err('외부 자산 참조: ' + url)
 
-    # 상단 5개 지도 탭: 네 지도와 같은 순서·디자인, 공통 제목 아래
+    # 상단 6개 지도 탭: 다섯 지도와 같은 순서·디자인, 공통 제목 아래
     i_modes = html.find('class="modes"')
     if i_modes < 0:
-        err('최상단 5개 지도 탭 없음(.modes)')
+        err('최상단 6개 지도 탭 없음(.modes)')
     elif i_tabs >= 0 and i_modes > i_tabs:
-        err('5개 지도 탭이 분류 탭보다 아래에 있음')
-    for href in (SIBLING, SIBLING + '?mode=tasty', './', './parking.html', SIBLING + 'benefits/'):
+        err('6개 지도 탭이 분류 탭보다 아래에 있음')
+    for href in (SIBLING, SIBLING + '?mode=tasty', './', './parking.html', './medical.html', SIBLING + 'benefits/'):
         if 'href="%s"' % href not in html:
-            err('5개 지도 탭 링크 누락: ' + href)
+            err('6개 지도 탭 링크 누락: ' + href)
     for lab in ('<span class="mode-t">할인</span>', '<span class="mode-t">맛집</span>',
                 '<span class="mode-t">학원</span>', '<span class="mode-t">주차</span>',
-                '<span class="mode-t">혜택</span>'):
+                '<span class="mode-t">병원·약국</span>', '<span class="mode-t">혜택</span>'):
         if lab not in html:
-            err('5개 지도 탭 라벨 누락: ' + lab)
+            err('6개 지도 탭 라벨 누락: ' + lab)
     if 'class="mode is-on"' not in html or 'aria-current="page"' not in html:
         err('학원 지도 탭이 active(aria-current)로 표시되지 않음')
     _e = html.find('>할인</span>')
     _t = html.find('>맛집</span>')
     _s = html.find('>학원</span>')
     _p = html.find('>주차</span>')
+    _m = html.find('>병원·약국</span>')
     _b = html.find('>혜택</span>')
-    if not (0 <= _e < _t < _s < _p < _b):
-        err('5개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 혜택이 아님')
+    if not (0 <= _e < _t < _s < _p < _m < _b):
+        err('6개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 병원·약국 → 혜택이 아님')
     for cls in ('.modes{', '.modes-in{', '.mode{', '.mode.is-on{'):
         if cls not in css:
             err('지도 탭 기본 스타일 누락: ' + cls)
@@ -233,6 +234,31 @@ def check_copy():
         err('공통 탭 스타일(site.css) 링크 없음')
     if 'href="./parking.html"' not in html:
         err('교육 홈에 주차지도 로컬 링크 없음')
+    if 'href="./medical.html"' not in html:
+        err('교육 홈에 병원·약국 로컬 링크 없음')
+    # 병원·약국 탭 데이터·화면
+    for required in ('medical.html', 'medical.css', 'medical.js', 'data/medical_cheonansi.json'):
+        if not os.path.exists(os.path.join(ROOT, required)):
+            err('병원·약국 필수 파일 없음: ' + required)
+    _mp = os.path.join(ROOT, 'data', 'medical_cheonansi.json')
+    if os.path.exists(_mp):
+        _md = json.load(open(_mp, encoding='utf-8'))
+        _mc = _md.get('counts') or {}
+        if _mc.get('total') != len(_md.get('items') or []):
+            err('병원·약국 전체 수 집계 불일치')
+        if _mc.get('er', 0) < 7 or _mc.get('moonlight', 0) < 4 or _mc.get('pharmacy', 0) < 7:
+            err(f'병원·약국 데이터 부족: {_mc}')
+        for _row in _md.get('items') or []:
+            if _row.get('city') not in ('천안시', '아산시'):
+                err('병원·약국 지역 값 오류: ' + str(_row.get('name')))
+            if _row.get('lat') is not None and not (36.6 <= _row['lat'] <= 37.0 and 126.8 <= _row['lng'] <= 127.45):
+                err('병원·약국 좌표 범위 밖: ' + str(_row.get('name')))
+    _mh = os.path.join(ROOT, 'medical.html')
+    if os.path.exists(_mh):
+        _mhtml = open(_mh, encoding='utf-8').read()
+        for need in ('천안·아산 병원·약국 지도', '휴일·야간 전용', '방문 전 꼭 전화하세요', 'medical.js?v='):
+            if need not in _mhtml:
+                err('병원·약국 화면 필수 항목 없음: ' + need)
     parking_html_path = os.path.join(ROOT, 'parking.html')
     parking_js_path = os.path.join(ROOT, 'parking.js')
     parking_css_path = os.path.join(ROOT, 'parking.css')

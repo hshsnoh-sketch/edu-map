@@ -1,4 +1,4 @@
-/* Shared header, page-title, and five-category navigation for the unified maps. */
+/* Shared header, page-title, and six-category navigation for the unified maps. */
 .unified-brand {
   box-sizing: border-box;
   width: 100%; max-width: none; height: auto; min-height: 0; margin: 0;
@@ -15,6 +15,7 @@
 /* Keep all page-title text at the same visual scale below the shared navigation. */
 .banner h1.unified-page-title,
 .park-hero h1.unified-page-title,
+.med-hero h1.unified-page-title,
 .benefit-banner h1.unified-page-title {
   color: #31483a; font-family: inherit; font-size: clamp(23px, 2.8vw, 34px);
   line-height: 1.22; font-weight: 850; letter-spacing: -.045em;
@@ -29,9 +30,9 @@
 .shell > .unified-brand { padding-left: max(14px, calc((100vw - 1360px) / 2 + 18px)); padding-right: max(14px, calc((100vw - 1360px) / 2 + 18px)); }
 
 .modes { padding: 6px 0; background: #fbfcf8; border-bottom: 1px solid #e3e9e1; }
-.modes-in { box-sizing: border-box; display: flex; justify-content: center; align-items: stretch; gap: 6px; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 18px; }
+.modes-in { box-sizing: border-box; display: flex; justify-content: center; align-items: stretch; gap: 5px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 14px; }
 .modes-tabs { display: contents; }
-.mode { box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: auto; min-width: 104px; max-width: none; min-height: 40px; margin: 0; padding: 7px 20px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #596d5e; font: inherit; font-family: inherit; font-size: 14px; font-weight: 850; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.mode { box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: auto; min-width: 92px; max-width: none; min-height: 40px; margin: 0; padding: 7px 16px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #596d5e; font: inherit; font-family: inherit; font-size: 14px; font-weight: 850; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease; }
 .mode:hover { background: #f0f4ec; color: #31483a; }
 .mode:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
 .mode.is-on { background: #e6eee3; border-color: #c9d9c7; color: #2f6144; box-shadow: 0 2px 8px rgba(52, 78, 65, .08); }
@@ -42,18 +43,23 @@
   .unified-brand-meta { font-size: 10px; padding-left: 8px; }
   .shell > .unified-brand { padding: 8px 12px; }
   .modes { padding: 5px 0; }
-  .modes-in { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 0 8px; }
-  .mode { width: 100%; min-width: 0; min-height: 38px; padding: 6px 3px; font-size: 12px; }
+  .modes-in { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; padding: 0 6px; }
+  .mode { width: 100%; min-width: 0; min-height: 38px; padding: 6px 0; font-size: 11.5px; letter-spacing: -.04em; }
   .mode-t { white-space: nowrap; line-height: 1.1; }
   .banner h1.unified-page-title,
   .park-hero h1.unified-page-title,
+  .med-hero h1.unified-page-title,
   .benefit-banner h1.unified-page-title { font-size: 24px; line-height: 1.24; }
+}
+@media (max-width: 400px) {
+  .modes-in { gap: 1px; padding: 0 4px; }
+  .mode { font-size: 11px; letter-spacing: -.05em; }
 }
 @media (max-width: 360px) {
   .unified-brand { padding-right: 10px; padding-left: 10px; gap: 6px; }
   .unified-brand-title { font-size: 15px; }
   .unified-brand-meta { font-size: 9px; padding-left: 6px; }
   .shell > .unified-brand { padding-right: 10px; padding-left: 10px; }
-  .modes-in { gap: 3px; padding: 0 6px; }
-  .mode { min-height: 36px; padding: 5px 2px; font-size: 11px; }
+  .modes-in { gap: 1px; padding: 0 3px; }
+  .mode { min-height: 36px; padding: 5px 0; font-size: 10px; letter-spacing: -.055em; }
 }

@@ -1,0 +1,3599 @@
+{
+ "version": "v1.0",
+ "asOf": "2026.12",
+ "generatedAt": "2026-12-08",
+ "counts": {
+  "er": 7,
+  "moonlight": 4,
+  "midnight": 7,
+  "holiday": 95,
+  "pharmacy": 97,
+  "cheonan": 67,
+  "asan": 40,
+  "total": 107
+ },
+ "items": [
+  {
+   "name": "단국대학교병원",
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 망향로 201",
+   "phone": "041-550-7114",
+   "altPhone": "1588-0063",
+   "grade": "권역응급의료센터",
+   "hours": [
+    "응급실 24시간 연중무휴"
+   ],
+   "note": "권역응급의료센터. 응급실 직통 041-550-7114, 대표 1588-0063.",
+   "lat": 36.841909,
+   "lng": 127.172363,
+   "source": "er",
+   "id": "er-0",
+   "kinds": [
+    "er"
+   ],
+   "rank": 0,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "충남 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)",
+    "url": "https://chnet4u.org/?page_id=43",
+    "extra": [
+     [
+      "천안시 보건소 응급실 현황",
+      "https://www.cheonan.go.kr/dhealth/sub02_06_01.do"
+     ],
+     [
+      "충청남도 24시간 응급의료체계 안내",
+      "https://www.chungnam.go.kr/cnportal/media/article/view.do?articleNo=MD0003334210&menuNo=500170"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "순천향대학교 부속 천안병원",
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 순천향6길 31",
+   "phone": "041-570-2114",
+   "grade": "권역응급의료센터",
+   "hours": [
+    "응급실 24시간 연중무휴",
+    "소아전문응급의료센터 운영"
+   ],
+   "note": "권역응급의료센터이자 천안시 소아전문응급의료센터(041-570-3911)입니다.",
+   "lat": 36.803404,
+   "lng": 127.13597,
+   "source": "er",
+   "id": "er-1",
+   "kinds": [
+    "er"
+   ],
+   "rank": 0,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "충남 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)",
+    "url": "https://chnet4u.org/?page_id=43",
+    "extra": [
+     [
+      "천안시 보건소 응급실 현황",
+      "https://www.cheonan.go.kr/dhealth/sub02_06_01.do"
+     ],
+     [
+      "충청남도 24시간 응급의료체계 안내",
+      "https://www.chungnam.go.kr/cnportal/media/article/view.do?articleNo=MD0003334210&menuNo=500170"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "천안충무병원",
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 다가말3길 8",
+   "phone": "041-570-7555",
+   "grade": "지역응급의료센터",
+   "hours": [
+    "응급실 24시간 연중무휴"
+   ],
+   "note": "응급진료센터 041-570-7519.",
+   "lat": 36.79738,
+   "lng": 127.131587,
+   "source": "er",
+   "id": "er-2",
+   "kinds": [
+    "er"
+   ],
+   "rank": 1,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "충남 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)",
+    "url": "https://chnet4u.org/?page_id=43",
+    "extra": [
+     [
+      "천안시 보건소 응급실 현황",
+      "https://www.cheonan.go.kr/dhealth/sub02_06_01.do"
+     ],
+     [
+      "충청남도 24시간 응급의료체계 안내",
+      "https://www.chungnam.go.kr/cnportal/media/article/view.do?articleNo=MD0003334210&menuNo=500170"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "충청남도 천안의료원",
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 충절로 537",
+   "phone": "041-570-7200",
+   "grade": "지역응급의료기관",
+   "hours": [
+    "응급실 24시간 연중무휴"
+   ],
+   "note": "응급실 041-570-7119.",
+   "lat": 36.775663,
+   "lng": 127.179153,
+   "source": "er",
+   "id": "er-3",
+   "kinds": [
+    "er"
+   ],
+   "rank": 2,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "충남 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)",
+    "url": "https://chnet4u.org/?page_id=43",
+    "extra": [
+     [
+      "천안시 보건소 응급실 현황",
+      "https://www.cheonan.go.kr/dhealth/sub02_06_01.do"
+     ],
+     [
+      "충청남도 24시간 응급의료체계 안내",
+      "https://www.chungnam.go.kr/cnportal/media/article/view.do?articleNo=MD0003334210&menuNo=500170"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "나은필병원",
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 만남로 64",
+   "phone": "041-417-0001",
+   "grade": "응급의료시설",
+   "hours": [
+    "응급실 24시간 연중무휴"
+   ],
+   "note": "법정 응급의료기관은 아니고 응급의료시설로 지정된 병원입니다.",
+   "lat": 36.81915,
+   "lng": 127.159326,
+   "source": "er",
+   "id": "er-4",
+   "kinds": [
+    "er"
+   ],
+   "rank": 3,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "충남 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)",
+    "url": "https://chnet4u.org/?page_id=43",
+    "extra": [
+     [
+      "천안시 보건소 응급실 현황",
+      "https://www.cheonan.go.kr/dhealth/sub02_06_01.do"
+     ],
+     [
+      "충청남도 24시간 응급의료체계 안내",
+      "https://www.chungnam.go.kr/cnportal/media/article/view.do?articleNo=MD0003334210&menuNo=500170"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "아산충무병원",
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 문화로 381",
+   "phone": "041-536-6666",
+   "grade": "지역응급의료센터",
+   "hours": [
+    "응급실 24시간 연중무휴",
+    "달빛어린이병원 평일 18:00~23:00",
+    "달빛어린이병원 토 08:30~18:00",
+    "달빛어린이병원 일·공휴일 09:00~18:00"
+   ],
+   "note": "응급실은 365일 24시간이고, 소아 경증은 달빛어린이병원(041-536-6678)에서 봅니다. 설·추석 당일은 달빛어린이병원 휴진.",
+   "lat": 36.779311,
+   "lng": 127.020043,
+   "source": "er",
+   "id": "er-5",
+   "kinds": [
+    "er",
+    "moonlight"
+   ],
+   "rank": 1,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "충남 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)",
+    "url": "https://chnet4u.org/?page_id=43",
+    "extra": [
+     [
+      "천안시 보건소 응급실 현황",
+      "https://www.cheonan.go.kr/dhealth/sub02_06_01.do"
+     ],
+     [
+      "충청남도 24시간 응급의료체계 안내",
+      "https://www.chungnam.go.kr/cnportal/media/article/view.do?articleNo=MD0003334210&menuNo=500170"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "현대병원",
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 온천대로 1442",
+   "phone": "041-546-3636",
+   "grade": "지역응급의료기관",
+   "hours": [
+    "응급실 24시간 연중무휴"
+   ],
+   "note": "응급실 041-546-7744. 2025-11-17 온천대로 1442로 이전한 주소입니다.",
+   "lat": 36.782437,
+   "lng": 126.998217,
+   "source": "er",
+   "id": "er-6",
+   "kinds": [
+    "er"
+   ],
+   "rank": 2,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "충남 응급의료지원단 「응급의료기관 현황」(자료 추출일 2026.9.2)",
+    "url": "https://chnet4u.org/?page_id=43",
+    "extra": [
+     [
+      "천안시 보건소 응급실 현황",
+      "https://www.cheonan.go.kr/dhealth/sub02_06_01.do"
+     ],
+     [
+      "충청남도 24시간 응급의료체계 안내",
+      "https://www.chungnam.go.kr/cnportal/media/article/view.do?articleNo=MD0003334210&menuNo=500170"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "두정이진병원",
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 동서대로 65",
+   "phone": "041-562-2021",
+   "grade": "달빛어린이병원",
+   "hours": [
+    "평일 08:30~23:00",
+    "토 08:30~18:00",
+    "일 08:30~18:00"
+   ],
+   "note": "천안시 서북구보건소가 안내하는 달빛어린이병원입니다. 공휴일 세부 시간은 병원에 확인하세요.",
+   "lat": 36.826067,
+   "lng": 127.130613,
+   "source": "moon",
+   "id": "moon-0",
+   "kinds": [
+    "moonlight"
+   ],
+   "rank": 0,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "응급의료포털 E-Gen 달빛어린이병원 목록(2026.12)",
+    "url": "https://www.e-gen.or.kr/moonlight/main.do",
+    "extra": [
+     [
+      "천안시 서북구보건소 달빛어린이병원 운영",
+      "https://www.cheonan.go.kr/shealth/sub03_18.do"
+     ],
+     [
+      "아산충무병원 달빛어린이병원 진료시간 변경 안내(2026-11-04)",
+      "https://asancm.co.kr/board/notice/741/"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "김종인소아청소년과의원",
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 충무로 174",
+   "phone": "041-577-3373",
+   "grade": "달빛어린이병원",
+   "hours": [
+    "평일 08:30~23:00",
+    "토 08:30~18:00",
+    "일 09:00~18:00",
+    "점심 13:00~14:00"
+   ],
+   "note": "천안시 서북구보건소 안내 기준입니다. 공휴일도 09:00~18:00 진료로 게시되어 있습니다.",
+   "lat": 36.794091,
+   "lng": 127.12675,
+   "source": "moon",
+   "id": "moon-1",
+   "kinds": [
+    "moonlight"
+   ],
+   "rank": 0,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "응급의료포털 E-Gen 달빛어린이병원 목록(2026.12)",
+    "url": "https://www.e-gen.or.kr/moonlight/main.do",
+    "extra": [
+     [
+      "천안시 서북구보건소 달빛어린이병원 운영",
+      "https://www.cheonan.go.kr/shealth/sub03_18.do"
+     ],
+     [
+      "아산충무병원 달빛어린이병원 진료시간 변경 안내(2026-11-04)",
+      "https://asancm.co.kr/board/notice/741/"
+     ]
+    ]
+   }
+  },
+  {
+   "name": "신도시이진병원",
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 희망로46번길 45-9",
+   "phone": "041-546-9800",
+   "grade": "달빛어린이병원",
+   "hours": [
+    "월~금 09:00~23:00",
+    "토 09:00~22:00",
+    "일 09:00~18:00",
+    "점심 13:00~14:00"
+   ],
+   "note": "병원 홈페이지에 게시된 진료시간입니다. 공휴일은 09:00~18:00으로 안내됩니다.",
+   "lat": 36.78967,
+   "lng": 127.107354,
+   "source": "moon",
+   "id": "moon-2",
+   "kinds": [
+    "moonlight"
+   ],
+   "rank": 0,
+   "coordSource": "카카오맵 장소 좌표",
+   "sourceInfo": {
+    "label": "응급의료포털 E-Gen 달빛어린이병원 목록(2026.12)",
+    "url": "https://www.e-gen.or.kr/moonlight/main.do",
+    "extra": [
+     [
+      "천안시 서북구보건소 달빛어린이병원 운영",
+      "https://www.cheonan.go.kr/shealth/sub03_18.do"
+     ],
+     [
+      "아산충무병원 달빛어린이병원 진료시간 변경 안내(2026-11-04)",
+      "https://asancm.co.kr/board/notice/741/"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200113871",
+   "name": "바로약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 충절로 278 1층",
+   "phone": "041-551-3112",
+   "hours": [
+    "일요일 08:30~19:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.79405793,
+   "lng": 127.159708685,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200118656",
+   "name": "명보약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 중앙로 50",
+   "phone": "041-522-8119",
+   "hours": [
+    "공휴일(12/25 크리스마스) 09:00~18:00"
+   ],
+   "note": "12/25(성탄절) 09:00~18:00 · 약사회 등록 갱신 2026-06-25",
+   "lat": 36.802903004,
+   "lng": 127.15306998,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-06-25",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200114631",
+   "name": "밝은미래약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 사직로 4",
+   "phone": "041-565-5006",
+   "hours": [
+    "일요일 10:00~19:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8004816041324,
+   "lng": 127.149756064037,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200112124",
+   "name": "참사랑약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 대흥로 127 1층 2호",
+   "phone": "041-551-8080",
+   "hours": [
+    "일요일 10:00~14:00"
+   ],
+   "note": "약사회 등록 갱신 2024-05-12",
+   "lat": 36.800548575871,
+   "lng": 127.148519132471,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-05-12",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240620142526218",
+   "name": "천안제일약국",
+   "kinds": [
+    "midnight"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 버들로 41 1층 101호",
+   "phone": "070-7787-1111",
+   "hours": [
+    "심야 22:00~익일 01:00",
+    "연중무휴 운영"
+   ],
+   "note": "",
+   "lat": 36.8072127264762,
+   "lng": 127.15202812565899,
+   "grade": "공공심야약국",
+   "source": "pharmacy",
+   "updated": "",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111600",
+   "name": "보건약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 문화1길 3",
+   "phone": "041-907-6663",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8082328895594,
+   "lng": 127.150883728782,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200122458",
+   "name": "모범약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 봉정로 4",
+   "phone": "041-572-4829",
+   "hours": [
+    "일요일 09:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2025-08-14",
+   "lat": 36.8027604379929,
+   "lng": 127.139597139165,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-08-14",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200115046",
+   "name": "백화점약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 봉정로 20 1층",
+   "phone": "041-576-8733",
+   "hours": [
+    "일요일 08:30~12:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8039726621241,
+   "lng": 127.13947865329,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200122441",
+   "name": "대진약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 봉정로 47 에이스빌딩",
+   "phone": "041-573-5744",
+   "hours": [
+    "일요일 09:00~17:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8064690074782,
+   "lng": 127.13963491193,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200122528",
+   "name": "조은약국",
+   "kinds": [
+    "midnight",
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 봉정로 64",
+   "phone": "041-558-1588",
+   "hours": [
+    "심야 22:00~익일 01:00",
+    "연중무휴 운영",
+    "일요일 21:30~익일 01:00"
+   ],
+   "note": "약사회 등록 갱신 2024-09-13",
+   "lat": 36.807812637358,
+   "lng": 127.140490713833,
+   "grade": "공공심야약국",
+   "source": "pharmacy",
+   "updated": "2024-09-13",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200112848",
+   "name": "가까운삼성약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 봉명4길 15 센트럴아파트 101동 상가 39호",
+   "phone": "041-578-1134",
+   "hours": [
+    "일요일 운영 등록 · 시간 미확인"
+   ],
+   "note": "",
+   "lat": 36.805370592472805,
+   "lng": 127.13626025508901,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200116928",
+   "name": "창가약국",
+   "kinds": [
+    "midnight"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 성황동 11-10",
+   "phone": "041-551-2747",
+   "hours": [
+    "심야 22:00~익일 01:00",
+    "연중무휴 운영"
+   ],
+   "note": "",
+   "lat": 36.8166904489187,
+   "lng": 127.150590660752,
+   "grade": "공공심야약국",
+   "source": "pharmacy",
+   "updated": "",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200113437",
+   "name": "이튼약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 만남로 28",
+   "phone": "010-2290-5025",
+   "hours": [
+    "일요일 16:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8185489319833,
+   "lng": 127.155257906401,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20250310120244515",
+   "name": "서해약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 만남로 40 1층",
+   "phone": "041-557-7005",
+   "hours": [
+    "일요일 09:00~14:00"
+   ],
+   "note": "약사회 등록 갱신 2025-03-10",
+   "lat": 36.8186146341145,
+   "lng": 127.156623610052,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-03-10",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200107415",
+   "name": "캐럿21약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 만남로 6 1층",
+   "phone": "041-556-9178",
+   "hours": [
+    "일요일 운영 등록 · 시간 미확인"
+   ],
+   "note": "",
+   "lat": 36.818441638,
+   "lng": 127.152798401,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200107843",
+   "name": "힘찬약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 터미널9길 50 1층 102호",
+   "phone": "041-551-0414",
+   "hours": [
+    "일요일 09:00~18:00"
+   ],
+   "note": "12/25(성탄절) 09:00~18:00 · 약사회 등록 갱신 2026-02-15",
+   "lat": 36.822776734,
+   "lng": 127.157970232,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-02-15",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200120992",
+   "name": "해누리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 방죽안3길 19",
+   "phone": "041-555-5705",
+   "hours": [
+    "일요일 15:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8228377564421,
+   "lng": 127.154360024888,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200106847",
+   "name": "솔온누리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 신촌1길 23 홈플러스 2층",
+   "phone": "041-579-9630",
+   "hours": [
+    "일요일 10:00~21:30"
+   ],
+   "note": "약사회 등록 갱신 2024-09-09",
+   "lat": 36.787155019,
+   "lng": 127.120568721,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-09-09",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200104826",
+   "name": "윤온누리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 신촌1길 23 신방동 홈플러스 2층",
+   "phone": "041-579-9630",
+   "hours": [
+    "일요일 10:00~21:30"
+   ],
+   "note": "약사회 등록 갱신 2025-09-25",
+   "lat": 36.7754281897244,
+   "lng": 127.211696459933,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-09-25",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200121889",
+   "name": "남관약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 풍세면 풍세로 465",
+   "phone": "041-571-1579",
+   "hours": [
+    "공휴일(12/25 크리스마스) 09:00~18:00"
+   ],
+   "note": "12/25(성탄절) 09:00~18:00 · 약사회 등록 갱신 2026-06-08",
+   "lat": 36.7547097731799,
+   "lng": 127.127261445182,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-06-08",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200116876",
+   "name": "아우내약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "동남구",
+   "address": "충남 천안시 동남구 병천면 아우내장터3길 4 1층",
+   "phone": "041-564-1456",
+   "hours": [
+    "일요일 운영 등록 · 시간 미확인"
+   ],
+   "note": "",
+   "lat": 36.7614281051818,
+   "lng": 127.298557464542,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117644",
+   "name": "온누리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 두정로 104",
+   "phone": "041-522-5620",
+   "hours": [
+    "일요일 09:00~29:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8337358759937,
+   "lng": 127.128332087139,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200115872",
+   "name": "맘편한약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 오성로 1",
+   "phone": "041-335-3497",
+   "hours": [
+    "일요일 09:00~13:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.830720625,
+   "lng": 127.127599557,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200112140",
+   "name": "이화약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성성9로 7 하나타워 105호",
+   "phone": "041-555-5559",
+   "hours": [
+    "일요일 11:00~17:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.84020211,
+   "lng": 127.131249226,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200120273",
+   "name": "서부수약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성성8로 14-20 탑프라자 103호",
+   "phone": "041-574-8001",
+   "hours": [
+    "일요일 10:30~19:30"
+   ],
+   "note": "12/25(성탄절) 10:30~19:00 · 약사회 등록 갱신 2026-11-30",
+   "lat": 36.840399885,
+   "lng": 127.130645216,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-11-30",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117382",
+   "name": "행복한약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 두정중2길 4 서현빌딩 1층",
+   "phone": "041-552-6600",
+   "hours": [
+    "공휴일(12/25 크리스마스) 09:00~20:00"
+   ],
+   "note": "12/25(성탄절) 09:00~20:00 · 약사회 등록 갱신 2026-08-15",
+   "lat": 36.8338322128352,
+   "lng": 127.140213524416,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-08-15",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111974",
+   "name": "성정천사약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성정공원1길 9-13 퀸스빌딩1층",
+   "phone": "041-555-8169",
+   "hours": [
+    "일요일 08:30~13:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.826482996,
+   "lng": 127.137806493,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240823154520091",
+   "name": "노블약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성정공원1길 9-7 1층",
+   "phone": "041-566-0766",
+   "hours": [
+    "일요일 14:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8264264948952,
+   "lng": 127.138493209369,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200102971",
+   "name": "보룡약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 봉정로 362 104호 (두정동 160번지",
+   "phone": "041-567-3801",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2026-09-05",
+   "lat": 36.834308732,
+   "lng": 127.14580322,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-09-05",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20260517184736925",
+   "name": "천안제일큰약국",
+   "kinds": [
+    "midnight",
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 봉정로 338 1층 109~114호",
+   "phone": "041-562-1002",
+   "hours": [
+    "심야 22:00~익일 01:00",
+    "연중무휴 운영",
+    "일요일 08:00~익일 01:00"
+   ],
+   "note": "12/25(성탄절) 08:00~익일 01:00 · 약사회 등록 갱신 2026-05-17",
+   "lat": 36.8322110635507,
+   "lng": 127.145658459422,
+   "grade": "공공심야약국",
+   "source": "pharmacy",
+   "updated": "2026-05-17",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200113094",
+   "name": "부광약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 쌍용대로 296-1 1층",
+   "phone": "041-578-6770",
+   "hours": [
+    "일요일 09:00~21:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8234407651004,
+   "lng": 127.137247708218,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200109062",
+   "name": "6단지약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 쌍용대로 292 1층",
+   "phone": "041-592-6800",
+   "hours": [
+    "일요일 09:00~22:00"
+   ],
+   "note": "약사회 등록 갱신 2025-12-08",
+   "lat": 36.823361441,
+   "lng": 127.137133056,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-12-08",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200115398",
+   "name": "백석제일약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 백석3로 70 주상가 105호",
+   "phone": "041-900-6325",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8203207856687,
+   "lng": 127.11971571933,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117497",
+   "name": "본약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당25로 226 111호",
+   "phone": "041-557-7588",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8212772100055,
+   "lng": 127.10993046032,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117425",
+   "name": "원마트약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 음봉로 909-11 1층",
+   "phone": "041-584-2234",
+   "hours": [
+    "일요일 09:30~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.82486468,
+   "lng": 127.106680953,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200104862",
+   "name": "토마스온누리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당24로 51 1층 103호",
+   "phone": "041-523-3017",
+   "hours": [
+    "일요일 09:00~19:00"
+   ],
+   "note": "약사회 등록 갱신 2026-02-13",
+   "lat": 36.8222844276921,
+   "lng": 127.107711620167,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-02-13",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200106823",
+   "name": "다정약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당24로 51 103호",
+   "phone": "041-523-3017",
+   "hours": [
+    "일요일 09:00~22:00"
+   ],
+   "note": "약사회 등록 갱신 2025-01-01",
+   "lat": 36.8222844276921,
+   "lng": 127.10771162016701,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-01-01",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200109095",
+   "name": "신불당하나로약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당25로 200 105,106호",
+   "phone": "041-569-1234",
+   "hours": [
+    "일요일 10:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8188843270756,
+   "lng": 127.10913396361,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200109246",
+   "name": "청춘약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당25로 176 율곡스퀘어1층",
+   "phone": "041-566-7301",
+   "hours": [
+    "일요일 08:30~13:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8162380448409,
+   "lng": 127.109126844444,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200108917",
+   "name": "청담약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당33길 22 104호",
+   "phone": "041-555-3206",
+   "hours": [
+    "일요일 12:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8119560759099,
+   "lng": 127.1081221163,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200121215",
+   "name": "자연을담은약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당33길 18 102호",
+   "phone": "041-415-0155",
+   "hours": [
+    "일요일 09:00~16:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8115948341983,
+   "lng": 127.108008082548,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200110895",
+   "name": "아이미소약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 불당33길 1 한나빌딩 1층",
+   "phone": "041-558-3351",
+   "hours": [
+    "일요일 09:00~13:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.810441349,
+   "lng": 127.106961465,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200109116",
+   "name": "용암약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 월봉로 134 1층 104호",
+   "phone": "070-4240-7098",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8025846287394,
+   "lng": 127.119136792765,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111645",
+   "name": "큰사랑약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 월봉로 122",
+   "phone": "041-578-2383",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8014854168923,
+   "lng": 127.11890212963,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200119539",
+   "name": "두리이화약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 쌍용1길 21 101호",
+   "phone": "041-900-5522",
+   "hours": [
+    "일요일 09:00~13:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8013881246661,
+   "lng": 127.11923433132,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200121715",
+   "name": "푸른약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 월봉로 85",
+   "phone": "041-572-0331",
+   "hours": [
+    "일요일 09:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7983725924472,
+   "lng": 127.117928873397,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20241015194252310",
+   "name": "푸른약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 월봉로 85 1층",
+   "phone": "041-572-0331",
+   "hours": [
+    "일요일 09:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2025-09-14",
+   "lat": 36.798372592447194,
+   "lng": 127.117928873397,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-09-14",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200114302",
+   "name": "마더스약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 충무로 187 1층",
+   "phone": "041-578-7845",
+   "hours": [
+    "일요일 10:00~21:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7959246450724,
+   "lng": 127.127099784501,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200108029",
+   "name": "참조은약국",
+   "kinds": [
+    "midnight",
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 충무로 172",
+   "phone": "041-572-0002",
+   "hours": [
+    "심야 22:00~익일 01:00",
+    "연중무휴 운영",
+    "일요일 08:00~익일 01:00"
+   ],
+   "note": "12/25(성탄절) 08:00~익일 01:00 · 약사회 등록 갱신 2026-02-13",
+   "lat": 36.79400657819111,
+   "lng": 127.126468501505,
+   "grade": "공공심야약국",
+   "source": "pharmacy",
+   "updated": "2026-02-13",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111208",
+   "name": "쌍용부광약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 충무로 155",
+   "phone": "041-576-6770",
+   "hours": [
+    "일요일 10:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7939322552038,
+   "lng": 127.124572049729,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200114234",
+   "name": "그린약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 쌍용동 446-23 북일빌딩",
+   "phone": "041-576-7576",
+   "hours": [
+    "일요일 09:00~13:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.793215518768505,
+   "lng": 127.12221811788498,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200115743",
+   "name": "직산그린약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 직산읍 천안대로 1519-1",
+   "phone": "041-584-5009",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8760504512511,
+   "lng": 127.146270511682,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200119374",
+   "name": "우리집약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 직산읍 군수1길 1",
+   "phone": "041-585-1145",
+   "hours": [
+    "일요일 09:00~익일 01:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8938993649763,
+   "lng": 127.13709821849,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200110945",
+   "name": "튼튼약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성거읍 성거길 89",
+   "phone": "041-522-0822",
+   "hours": [
+    "일요일 13:00~20:30"
+   ],
+   "note": "12/25(성탄절) 08:30~21:00 · 약사회 등록 갱신 2026-10-03",
+   "lat": 36.87339450926841,
+   "lng": 127.201057579963,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-10-03",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117984",
+   "name": "수정약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성환읍 성환1로 228-1",
+   "phone": "041-581-3355",
+   "hours": [
+    "일요일 08:30~15:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.915054064823,
+   "lng": 127.12836574171,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111716",
+   "name": "성환녹십자약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성환읍 성환1로 248",
+   "phone": "041-582-6978",
+   "hours": [
+    "일요일 11:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2025-11-06",
+   "lat": 36.9169217113839,
+   "lng": 127.128163616314,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-11-06",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200115122",
+   "name": "영진약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성환읍 성환12길 46",
+   "phone": "041-581-2604",
+   "hours": [
+    "일요일 08:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.91700558988,
+   "lng": 127.13301223405,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200119607",
+   "name": "성환제일약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 성환읍 성환12길 45-8",
+   "phone": "041-585-0900",
+   "hours": [
+    "일요일 운영 등록 · 시간 미확인"
+   ],
+   "note": "",
+   "lat": 36.91750577,
+   "lng": 127.133477886,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200115111",
+   "name": "명가약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 입장면 석재길 3 하나마트 내",
+   "phone": "041-587-1500",
+   "hours": [
+    "일요일 10:00~19:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.9110428535566,
+   "lng": 127.221788797698,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200119719",
+   "name": "왕약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "천안시",
+   "district": "서북구",
+   "address": "충남 천안시 서북구 입장면 하장4길 8",
+   "phone": "041-585-5053",
+   "hours": [
+    "일요일 11:00~19:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.9144809459174,
+   "lng": 127.221467257139,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200123209",
+   "name": "염치약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 염치읍 충무로 218",
+   "phone": "041-533-4266",
+   "hours": [
+    "일요일 09:00~29:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8003875566253,
+   "lng": 127.007953044414,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200119106",
+   "name": "오렌지온누리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 번영로234번길 2",
+   "phone": "041-532-1400",
+   "hours": [
+    "일요일 09:00~13:00"
+   ],
+   "note": "약사회 등록 갱신 2025-10-06",
+   "lat": 36.7836997618364,
+   "lng": 127.016478464714,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-10-06",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200112818",
+   "name": "아산프라자약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 번영로 204 모종동",
+   "phone": "041-533-0787",
+   "hours": [
+    "일요일 09:00~12:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7844087949433,
+   "lng": 127.013315468731,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200107615",
+   "name": "가장큰약국",
+   "kinds": [
+    "midnight",
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 모종남로12번길 9",
+   "phone": "041-424-8953",
+   "hours": [
+    "심야 22:00~익일 01:00",
+    "연중무휴 운영",
+    "일요일 09:00~익일 01:00"
+   ],
+   "note": "12/25(성탄절) 09:00~익일 01:00 · 약사회 등록 갱신 2026-05-03",
+   "lat": 36.77894859027389,
+   "lng": 127.020760472675,
+   "grade": "공공심야약국",
+   "source": "pharmacy",
+   "updated": "2026-05-03",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117714",
+   "name": "충무드림약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 모종남로12번길 16 에이스플라자 104호",
+   "phone": "041-531-0321",
+   "hours": [
+    "일요일 09:00~21:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7784023406407,
+   "lng": 127.020720894116,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111047",
+   "name": "코끼리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 온천대로 1678 2층",
+   "phone": "041-544-0655",
+   "hours": [
+    "일요일 10:00~21:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7764234820617,
+   "lng": 127.021771311511,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200114313",
+   "name": "녹십자약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 충무로 22 103호",
+   "phone": "041-533-6080",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.782988178,
+   "lng": 127.005105726,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200115920",
+   "name": "솔약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 충무로 18 1층",
+   "phone": "041-547-6363",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.782621282,
+   "lng": 127.004836058,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200116184",
+   "name": "드림약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 시장길25번길 2 1층",
+   "phone": "041-425-0060",
+   "hours": [
+    "일요일 09:00~12:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7832565881054,
+   "lng": 127.003939003914,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200104798",
+   "name": "아산이화약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 온천대로 1509",
+   "phone": "041-545-1157",
+   "hours": [
+    "일요일 07:00~21:00"
+   ],
+   "note": "12/25(성탄절) 07:00~21:00 · 약사회 등록 갱신 2026-06-06",
+   "lat": 36.78121451043899,
+   "lng": 127.005454481165,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-06-06",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200108985",
+   "name": "시민약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 시민로 394",
+   "phone": "041-545-2219",
+   "hours": [
+    "일요일 09:00~29:30"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7837274804101,
+   "lng": 127.001160389414,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200120894",
+   "name": "대동약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 시장남길 3",
+   "phone": "041-545-2089",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7833008016452,
+   "lng": 127.001226927438,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200104749",
+   "name": "풍기온누리약국",
+   "kinds": [
+    "midnight",
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 남부로 321-21 1층",
+   "phone": "041-531-6555",
+   "hours": [
+    "심야 22:00~익일 01:00",
+    "연중무휴 운영",
+    "일요일 22:00~익일 01:00"
+   ],
+   "note": "12/25(성탄절) 08:30~익일 01:00 · 약사회 등록 갱신 2026-09-21",
+   "lat": 36.7737165487465,
+   "lng": 127.015956695995,
+   "grade": "공공심야약국",
+   "source": "pharmacy",
+   "updated": "2026-09-21",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200113059",
+   "name": "엄마약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 용화동 1589",
+   "phone": "041-534-3343",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7741034099481,
+   "lng": 127.012886015573,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200113678",
+   "name": "필그림약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 온천대로 1472",
+   "phone": "041-542-8855",
+   "hours": [
+    "일요일 08:30~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7816436513574,
+   "lng": 127.001120476993,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111901",
+   "name": "온양우정약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 용화고길 97",
+   "phone": "041-533-6209",
+   "hours": [
+    "일요일 10:00~19:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7737207450848,
+   "lng": 127.01251675416,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200120578",
+   "name": "세종약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 온천대로 1450",
+   "phone": "041-549-8981",
+   "hours": [
+    "일요일 09:00~22:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.782360579307,
+   "lng": 126.998926115527,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200106472",
+   "name": "광은약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 배방로14번길 9 1층",
+   "phone": "041-534-7098",
+   "hours": [
+    "일요일 10:00~22:00"
+   ],
+   "note": "약사회 등록 갱신 2026-02-13",
+   "lat": 36.7752699057027,
+   "lng": 127.053348635123,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-02-13",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200114130",
+   "name": "배방메디칼약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 배방로 25",
+   "phone": "041-534-2999",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7745762426139,
+   "lng": 127.054897209844,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200103215",
+   "name": "모산종로약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 모산로 185",
+   "phone": "041-549-4132",
+   "hours": [
+    "공휴일(12/25 크리스마스) 08:00~21:00"
+   ],
+   "note": "12/25(성탄절) 08:00~21:00 · 약사회 등록 갱신 2026-09-24",
+   "lat": 36.7755434702333,
+   "lng": 127.06313368132298,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-09-24",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200120632",
+   "name": "탕정온빛약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 탕정면 한들물빛도시로 85 103호 온빛약국",
+   "phone": "041-549-3649",
+   "hours": [
+    "일요일 09:00~13:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7867243473593,
+   "lng": 127.083180902792,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200109500",
+   "name": "우주약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 탕정면 한들물빛6로 16",
+   "phone": "041-910-7234",
+   "hours": [
+    "일요일 09:00~15:00"
+   ],
+   "note": "약사회 등록 갱신 2025-02-26",
+   "lat": 36.7874966402122,
+   "lng": 127.084912995556,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2025-02-26",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240823154520024",
+   "name": "원약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 탕정면 한들물빛5로 17 102호",
+   "phone": "041-910-7800",
+   "hours": [
+    "일요일 09:00~22:00"
+   ],
+   "note": "약사회 등록 갱신 2024-09-15",
+   "lat": 36.787212457757,
+   "lng": 127.08525035055,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-09-15",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200109821",
+   "name": "한들물빛약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 탕정면 한들물빛5로 25 107호 약국",
+   "phone": "041-533-3603",
+   "hours": [
+    "일요일 09:30~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7875523718762,
+   "lng": 127.086107001892,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117182",
+   "name": "탕정힘찬약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 탕정면 한들물빛6로 32",
+   "phone": "041-543-6300",
+   "hours": [
+    "일요일 09:00~14:00"
+   ],
+   "note": "약사회 등록 갱신 2024-12-10",
+   "lat": 36.7880868342518,
+   "lng": 127.08658778038,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-12-10",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200112821",
+   "name": "이층약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 음봉면 음봉로 279-22 1층",
+   "phone": "041-533-3525",
+   "hours": [
+    "공휴일(12/25 크리스마스) 10:00~17:00"
+   ],
+   "note": "12/25(성탄절) 10:00~17:00 · 약사회 등록 갱신 2026-11-09",
+   "lat": 36.84621409452339,
+   "lng": 127.041658530586,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-11-09",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117038",
+   "name": "갑자약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 용연로 84-7 에듀시티 105호",
+   "phone": "041-534-2747",
+   "hours": [
+    "일요일 09:00~20:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7889821934264,
+   "lng": 127.089852058654,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200105138",
+   "name": "세교약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 세교중앙로 36 1층 104호",
+   "phone": "041-533-8576",
+   "hours": [
+    "일요일 09:00~14:00"
+   ],
+   "note": "12/25(성탄절) 09:00~14:00 · 약사회 등록 갱신 2026-09-24",
+   "lat": 36.7788771671572,
+   "lng": 127.09383807594199,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-09-24",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200119059",
+   "name": "이진약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 장재리 1789",
+   "phone": "041-531-9474",
+   "hours": [
+    "일요일 08:00~18:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7897084949318,
+   "lng": 127.10734983501,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240823154520055",
+   "name": "하임약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 배방읍 고속철대로 61 지하 1층",
+   "phone": "041-546-8110",
+   "hours": [
+    "일요일 07:30~13:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7897896113058,
+   "lng": 127.107830139168,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200110550",
+   "name": "대광약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 음봉면 연암율금로 32 101호",
+   "phone": "041-534-8858",
+   "hours": [
+    "공휴일(12/25 크리스마스) 09:00~24:00"
+   ],
+   "note": "12/25(성탄절) 09:00~24:00 · 약사회 등록 갱신 2026-09-29",
+   "lat": 36.8650130278916,
+   "lng": 127.030333151814,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2026-09-29",
+   "stale": false,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200117932",
+   "name": "신창약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 신창면 행목로 49 신창역",
+   "phone": "041-542-5425",
+   "hours": [
+    "일요일 08:00~19:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.7698704705936,
+   "lng": 126.949677981827,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200118710",
+   "name": "서울온누리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 신창면 온천대로 831",
+   "phone": "041-547-8873",
+   "hours": [
+    "일요일 10:00~22:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.776960995908,
+   "lng": 126.934168871885,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200120269",
+   "name": "모범약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 둔포면 둔포면로 1-1",
+   "phone": "041-531-2200",
+   "hours": [
+    "일요일 09:00~21:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.9273254640954,
+   "lng": 127.036239208758,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200121508",
+   "name": "둔포우리약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 둔포면 둔포중앙로 137",
+   "phone": "041-531-2053",
+   "hours": [
+    "일요일 08:30~21:00"
+   ],
+   "note": "약사회 등록 갱신 2024-10-07",
+   "lat": 36.9285021123632,
+   "lng": 127.038527774163,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-10-07",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200114796",
+   "name": "새아산약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 인주면 현대로 1308",
+   "phone": "041-533-5423",
+   "hours": [
+    "일요일 08:00~21:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.8697387004425,
+   "lng": 126.885718450626,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ph-PHAR20240130200111952",
+   "name": "인주민약국",
+   "kinds": [
+    "holiday"
+   ],
+   "city": "아산시",
+   "district": "",
+   "address": "충남 아산시 인주면 현대로 1298 1층",
+   "phone": "041-533-0238",
+   "hours": [
+    "일요일 09:00~21:00"
+   ],
+   "note": "약사회 등록 갱신 2024-08-23",
+   "lat": 36.869277,
+   "lng": 126.88521,
+   "grade": "휴일지킴이약국",
+   "source": "pharmacy",
+   "updated": "2024-08-23",
+   "stale": true,
+   "rank": 9,
+   "coordSource": "대한약사회 등록 좌표",
+   "sourceInfo": {
+    "label": "대한약사회 휴일지킴이약국(팜114) 공개 데이터",
+    "url": "https://www.pharm114.or.kr/main/",
+    "extra": [
+     [
+      "천안시 보건소 공공심야약국 운영",
+      "https://mng.cheonan.go.kr/dhealth/sub03_17.do"
+     ]
+    ]
+   }
+  }
+ ]
+}

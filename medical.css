@@ -1,0 +1,200 @@
+/* 병원·약국 지도 — 응급실·달빛어린이병원·심야/휴일 약국 전용 (v3.13, 세이지 팔레트) */
+:root{
+  --m-bg:#f2f2e9;--m-panel:#fffefa;--m-ink:#2d3c31;--m-ink-2:#596a5e;--m-ink-3:#87968a;
+  --m-line:#d9e2d7;--m-sage:#2f6b53;--m-sage-dark:#234f3d;--m-teal:#4d8177;--m-ochre:#b8904a;
+  --m-shadow:0 8px 24px rgba(48,71,53,.08);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--m-bg);color:var(--m-ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+body{overflow-x:hidden}
+a{color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.med-banner{background:linear-gradient(120deg,#f1f2e9 0%,#f5f4ec 58%,#e9eee4 100%);border-bottom:1px solid var(--m-line)}
+.med-hero{max-width:1360px;margin:0 auto;padding:11px 18px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+.med-lead{min-width:0}
+.med-hero h1{margin:0}
+.med-hero .sub{margin:6px 0 0;color:var(--m-ink-2);font-size:12px;line-height:1.5}
+.med-hero .sub b{color:#33553f}
+.med-srcbar{margin:8px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#748579}
+.med-srcbar-k{font-weight:800;color:#49604f;letter-spacing:.02em}
+.med-srcbar-i{white-space:nowrap}
+.med-srcbar-i:has(+ .med-srcbar-i)::after{content:"·";color:#a6b1a2;margin-left:6px}
+.med-stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.med-stat{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid #d9e2d7;border-radius:999px;background:#fbfcf8;color:#4c6253;font-size:11.5px;font-weight:750;white-space:nowrap}
+.med-stat::before{content:"";width:6px;height:6px;border-radius:50%;background:#7d9a86}
+.med-stat--er::before{background:#2f6b53}
+.med-stat--moon::before{background:#4d8177}
+.med-stat--pharm::before{background:#c9a25a}
+/* 방문 전 전화 확인 — 휴일·야간 지도에서 가장 중요한 안내라 히어로 바로 아래에 띠로 둔다 */
+.med-notice{border-bottom:1px solid #e4dcc6;background:#fbf6e8}
+.med-notice-in{max-width:1360px;margin:0 auto;display:flex;align-items:flex-start;gap:9px;padding:9px 18px;color:#6f5c34;font-size:11.5px;line-height:1.55}
+.med-notice-ico{flex:0 0 auto;font-size:13px;line-height:1.35}
+.med-notice b{color:#5c4a25}
+.med-notice small{display:block;margin-top:2px;color:#8a7749;font-size:10.5px}
+.med-main{max-width:1360px;margin:0 auto;padding:16px 18px 34px}
+.filters{background:#f8f9f3;border-bottom:1px solid var(--m-line)}
+.filters-in{max-width:1360px;margin:0 auto;padding:9px 18px 8px;display:flex;flex-direction:column;gap:7px}
+.filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-box{flex:1 1 240px;min-width:0;max-width:400px;display:flex;align-items:center;gap:8px;height:38px;padding:0 11px;border:1px solid #dde4da;border-radius:11px;background:#fffefa;color:var(--m-ink-3)}
+.search-box .search-symbol{font-size:16px;color:var(--m-sage)}
+.search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--m-ink);font-size:12.5px}
+.search-box input::placeholder{color:#99a399}
+.filter-grid{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.chip{min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border:1px solid #dbe3d8;border-radius:999px;background:#fffefa;color:#526559;font-size:12.5px;font-weight:750;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.chip:hover{border-color:#8da997;background:#f2f7f1}
+.chip:active{transform:scale(.98)}
+.chip[aria-pressed="true"]{border-color:var(--m-sage-dark);background:var(--m-sage-dark);color:#fff}
+.chip .chip-dot{width:8px;height:8px;border-radius:50%;background:#8ca395}
+.chip[aria-pressed="true"] .chip-dot{background:#eaf2e8}
+.chip .chip-n{font-size:10.5px;font-weight:800;color:#7f8e83}
+.chip[aria-pressed="true"] .chip-n{color:#d8e7d9}
+.seg{display:inline-flex;padding:3px;border:1px solid #dfe6dc;border-radius:11px;background:#f1f4ed}
+.seg-b{min-height:29px;padding:4px 12px;border:0;border-radius:8px;background:transparent;color:#5f7263;font-size:12px;font-weight:800}
+.seg-b[aria-pressed="true"],.seg-b.is-on{background:#fffefa;color:var(--m-sage-dark);box-shadow:0 1px 4px rgba(47,80,60,.12)}
+.locate-button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 11px;border:1px solid #dbe3d8;border-radius:999px;background:#fffefa;color:var(--m-sage);font-size:12px;font-weight:800}
+.locate-button:hover{background:#f2f7f1}
+.data-availability{margin:1px 0 0;color:#7c897f;font-size:10.5px;line-height:1.45}
+.results-heading{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:0 2px 9px}
+.results-summary{color:#7b887f;font-size:11px;text-align:left}
+.med-layout{display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);gap:14px;align-items:start}
+.map-card{position:relative;min-width:0;height:min(72vh,780px);min-height:470px;overflow:hidden;border:1px solid #d9e4da;border-radius:18px;background:#e7efe7;box-shadow:var(--m-shadow)}
+#medical-map{position:absolute;inset:0;width:100%;height:100%;background:#edf1e8}
+#medical-map .maplibregl-canvas{outline:none}
+#medical-map .maplibregl-ctrl-attrib{font-size:9px;color:#40594b;background:rgba(255,254,250,.85)}
+#medical-map .maplibregl-ctrl-attrib a{color:#2f6b53!important}
+/* 지도 컨트롤(줌·출처)이 상단 검색·필터를 덮지 않도록 툴바(800)보다 낮춘다 */
+.map-card .leaflet-top,.map-card .leaflet-bottom{z-index:700}
+.map-card .leaflet-control-attribution{font-size:9px;color:#40594b;background:rgba(255,254,250,.86)}
+.map-toolbar{position:absolute;top:12px;left:54px;right:12px;z-index:800;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.map-tag{pointer-events:auto;padding:8px 10px;border:1px solid #ffffffc9;border-radius:10px;background:#fffefaed;color:#4c6253;box-shadow:0 2px 8px #425a4b10;font-size:10px;font-weight:800}
+.map-legend{position:absolute;left:12px;bottom:28px;z-index:800;display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;border:1px solid #ffffffd6;border-radius:11px;background:#fffefaed;box-shadow:0 2px 8px #425a4b10;color:#53685a;font-size:9px;font-weight:750}
+.legend-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend-dot{width:9px;height:9px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #8ca395;background:#4d8177}
+.legend-dot.er{background:#2f6b53}.legend-dot.moonlight{background:#4d8177}.legend-dot.pharmacy{background:#c9a25a}
+.map-status{position:absolute;right:12px;bottom:28px;z-index:800;max-width:45%;padding:7px 9px;border-radius:9px;background:#fffefaed;color:#6a7a6d;font-size:9px;text-align:right;line-height:1.35}
+.side-panel{min-width:0;display:flex;flex-direction:column;gap:12px;max-height:min(72vh,780px);overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+.detail-card,.list-card{border:1px solid #e0e6dc;border-radius:16px;background:var(--m-panel);box-shadow:var(--m-shadow)}
+.detail-card{padding:14px 15px}
+.detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.detail-kicker{color:var(--m-teal);font-size:9px;font-weight:850;letter-spacing:.1em}
+.detail-card h2{margin:4px 0 0;font-size:17px;line-height:1.25;letter-spacing:-.04em}
+.badge-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
+.badge{padding:4px 8px;border-radius:999px;background:#edf3ef;color:#55715d;font-size:9.5px;font-weight:800}
+.badge--er{background:#2f6b53;color:#fff}
+.badge--moon{background:#4d8177;color:#fff}
+.badge--moonlight{background:#4d8177;color:#fff}
+.badge--midnight{background:#8a6a2c;color:#fff}
+.badge--holiday{background:#f0e8d4;color:#7a6535}
+.detail-empty{margin:11px 0 0;padding:10px 11px;border-radius:11px;background:#f3f6f0;color:#647368;font-size:10px;line-height:1.55}
+.detail-empty b{color:#49604f}
+.hours-box{margin-top:11px;padding:10px 11px;border:1px solid #dbe7d9;border-radius:12px;background:#f3f7f1}
+.hours-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hours-head h3{margin:0;color:#3f5948;font-size:11.5px;font-weight:850}
+.hours-state{padding:3px 7px;border-radius:999px;background:#e4eee2;color:#45694f;font-size:9px;font-weight:800}
+.hours-state.is-unknown{background:#f7f0df;color:#806a3f}
+.hours-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.hours-list li{display:flex;gap:7px;align-items:baseline;color:#43584a;font-size:11px;font-weight:750;line-height:1.45}
+.hours-list li::before{content:"";flex:0 0 auto;width:5px;height:5px;margin-top:5px;border-radius:50%;background:#7fa287}
+.hours-note{margin:8px 1px 0;color:#68766b;font-size:9.5px;line-height:1.5}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.detail-field{min-width:0;padding:8px 9px;border:1px solid #edf0e9;border-radius:10px;background:#fffefa}
+.detail-field.wide{grid-column:1/-1}
+.detail-label{display:block;margin-bottom:4px;color:#87948a;font-size:9px;font-weight:750}
+.detail-value{display:block;color:#526459;font-size:11px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+.detail-value a{color:#416b5c;font-weight:800;text-decoration:underline}
+.detail-note{margin:10px 1px 0;color:#859087;font-size:9px;line-height:1.45}
+.detail-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.detail-action{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:6px 6px;border:1px solid #dce5da;border-radius:9px;background:#f8faf6;color:#45604d;font-size:10.5px;font-weight:800;text-decoration:none;text-align:center}
+.detail-action:hover{background:#edf4ec}
+.detail-action--tel{border-color:#cfe0cf;background:#e9f1e7;color:#2f5a42}
+.list-card{display:flex;flex:1;min-height:0;flex-direction:column;overflow:hidden}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px 9px;border-bottom:1px solid #edf0e9}
+.list-head strong{font-size:12px;font-weight:850}
+.list-head span{color:#829087;font-size:9px}
+.result-list{min-height:150px;overflow-y:auto;padding:4px 8px 8px;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+.result-item{box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px;border:0;border-bottom:1px solid #eef1eb;background:transparent;text-align:left;color:var(--m-ink);cursor:pointer}
+.result-item:last-child{border-bottom:0}
+.result-item:hover,.result-item.is-selected{border-radius:9px;background:#f1f6ef}
+.result-name{display:flex;align-items:center;gap:5px;overflow:hidden;font-size:12.5px;font-weight:800}
+.result-name em{flex:0 0 auto;padding:2px 5px;border-radius:5px;background:#edf3ef;color:#55715d;font-size:8.5px;font-style:normal;font-weight:800}
+.result-name em.er{background:#2f6b53;color:#fff}
+.result-name em.moonlight{background:#4d8177;color:#fff}
+.result-name em.midnight{background:#8a6a2c;color:#fff}
+.result-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.result-address{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7d8a81;font-size:10.5px}
+.result-hours{display:block;margin-top:2px;color:#4f6b57;font-size:9.5px;font-weight:750;line-height:1.4}
+.result-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}
+.result-dist{font-size:10px;color:#7d8a81}
+.empty-results{padding:20px 12px;text-align:center;color:#829087;font-size:11px;line-height:1.5}
+.data-notes{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin-top:14px}
+.data-note-card{padding:12px 14px;border:1px solid #dfe6dc;border-radius:14px;background:#edf1e9;color:#67766b}
+.data-note-title{margin:0 0 7px;color:#526356;font-size:11px;font-weight:850}
+.data-note-card p{margin:5px 0;font-size:9.5px;line-height:1.55}
+.data-note-card a{color:#416b5c;font-weight:800;text-decoration:none}
+.data-note-card a:hover{text-decoration:underline}
+.med-footer{max-width:1360px;margin:0 auto;padding:0 18px 20px;color:#909a90;font-size:9px;line-height:1.5;text-align:center}
+.med-marker{position:relative;display:grid;place-items:center;width:32px;height:39px;filter:drop-shadow(0 3px 3px rgba(39,57,44,.2))}
+.med-marker::before{content:"";position:absolute;width:27px;height:27px;margin-top:-5px;border:2px solid #fff;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);background:#4d8177}
+.med-marker.er::before{background:#2f6b53}
+.med-marker.pharmacy::before{background:#c9a25a}
+.med-marker span{position:relative;z-index:2;margin-top:-8px;color:#fff;font-size:11px;font-weight:900}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(83,119,91,.22)!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#55795f!important;color:#fff!important;font-family:inherit!important;font-weight:800!important}
+.medical-popup .leaflet-popup-content-wrapper{border:1px solid #dce5da;border-radius:13px;background:#fffefa;color:#2d3c31;box-shadow:0 8px 22px rgba(45,63,47,.15)}
+.medical-popup .leaflet-popup-content{margin:11px 13px;min-width:190px}
+.popup-title{margin:0 0 5px;font-size:12px;font-weight:850}
+.popup-sub{color:#748176;font-size:9px;line-height:1.4}
+.popup-hours{color:#4f6b57;font-size:9.5px;font-weight:750;line-height:1.4;margin-top:3px}
+.popup-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.popup-badge{padding:4px 6px;border-radius:999px;background:#edf4ec;color:#506951;font-size:9px;font-weight:750}
+.popup-link{display:inline-block;margin-top:7px;color:#2f6b53;font-size:9.5px;font-weight:800;text-decoration:none}
+.leaflet-control-zoom a{color:#405b49!important}
+@media(max-width:900px){
+  .med-hero{padding-top:10px}
+  .med-stats{justify-content:flex-start}
+  .med-layout{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .map-card{order:-1;width:100%}
+  .map-card,.side-panel{height:auto;max-height:none;min-height:0}
+}
+@media(max-width:640px){
+  .med-hero{gap:9px;padding:9px 12px 11px}
+  .med-hero .sub{font-size:11.5px}
+  .med-srcbar{font-size:10.5px;gap:5px}
+  .med-stats{gap:5px}
+  .med-stat{padding:4px 9px;font-size:10.5px}
+  .med-notice-in{padding:8px 12px;font-size:11px}
+  .med-notice small{font-size:10px}
+  .filters-in{padding:8px 12px 6px}
+  .filter-row{gap:6px}
+  .search-box{flex:1 1 100%;max-width:none;height:36px}
+  .filter-grid{gap:6px}
+  .chip{min-height:32px;padding:6px 10px;font-size:11.5px}
+  .seg-b{padding:4px 10px;font-size:11.5px}
+  .locate-button{min-height:32px;font-size:11.5px}
+  .data-availability{font-size:10px}
+  .med-main{padding:9px 10px 24px}
+  .results-heading{margin:0 2px 8px}
+  .results-summary{font-size:10px}
+  .map-card{height:44vh;min-height:300px;max-height:440px;border-radius:15px}
+  .detail-card{padding:12px}
+  .detail-card h2{font-size:16px}
+  .result-list{max-height:360px;min-height:140px}
+  .detail-actions{gap:5px}
+  .detail-action{font-size:10px}
+  .data-notes{grid-template-columns:1fr;gap:8px;margin-top:10px}
+  .map-status{right:9px;bottom:62px;max-width:52%;font-size:8px}
+  .map-toolbar{top:9px;left:50px;right:9px}
+  .map-legend{left:9px;bottom:28px;font-size:8.5px}
+  .med-footer{padding:0 12px 18px}
+}
+@media(max-width:360px){
+  .chip{padding:6px 9px;font-size:11px}
+  .map-status{display:none}
+}
+@media(min-width:641px){
+  .side-panel{display:grid;grid-template-rows:minmax(0,auto) minmax(190px,1fr);height:min(72vh,780px);max-height:min(72vh,780px);overflow:hidden}
+  .detail-card{min-height:0;overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+  .list-card{min-height:0}
+}

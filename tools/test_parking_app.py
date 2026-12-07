@@ -73,8 +73,8 @@ def main():
             labels = page.locator('.modes .mode-t').evaluate_all("els => els.map(x => x.innerText.replace(/\\s+/g,' ').trim())")
             tops = page.locator('.modes .mode').evaluate_all("els => els.map(x => Math.round(x.getBoundingClientRect().top))")
             widths = page.evaluate('() => ({scroll:document.documentElement.scrollWidth, client:document.documentElement.clientWidth})')
-            check('상단 지도 탭 5개 및 순서', labels == ['할인', '맛집', '학원', '주차', '혜택'], str(labels))
-            check('상단 다섯 탭 한 줄·화면 넘침 없음', len(set(tops)) == 1 and widths['scroll'] <= widths['client'] + 1, f'top={tops}, width={widths}')
+            check('상단 지도 탭 6개 및 순서', labels == ['할인', '맛집', '학원', '주차', '병원·약국', '혜택'], str(labels))
+            check('상단 여섯 탭 한 줄·화면 넘침 없음', len(set(tops)) == 1 and widths['scroll'] <= widths['client'] + 1, f'top={tops}, width={widths}')
             check('공통 제목·부제 표시', page.locator('.unified-brand-title').inner_text().strip() == '천안ㆍ아산 우리동네 한곳에'
                   and page.locator('.unified-brand-meta').inner_text().strip() == '2026.12')
             check('전체 레코드 렌더링(천안 55 + 아산 26 + 운영자 확인 1)', TOTAL == 82 and page.locator('#result-list .result-item').count() == TOTAL)
@@ -217,8 +217,8 @@ def main():
                 pins:document.querySelectorAll('.leaflet-marker-icon').length,
                 filters:document.querySelector('.filters').getBoundingClientRect().height};
             }""")
-            check('모바일 390px 5탭 한 줄·가로 넘침 없음',
-                  len(mobile_state['labels']) == 5 and len(set(mobile_state['tops'])) == 1
+            check('모바일 390px 6탭 한 줄·가로 넘침 없음',
+                  len(mobile_state['labels']) == 6 and len(set(mobile_state['tops'])) == 1
                   and max(mobile_state['trunc']) <= 1 and mobile_state['scroll'] <= mobile_state['client'] + 1, str(mobile_state))
             check('모바일 지도·필터·핀 표시', mobile_state['map'] >= 300 and mobile_state['filters'] > 100 and mobile_state['pins'] > 0, str(mobile_state))
             mobile.locator('#result-list .result-item[data-id="cheon-an-001"]').click()
@@ -250,8 +250,8 @@ def main():
                 trunc:els.map(x=>x.querySelector('.mode-t').scrollWidth-x.querySelector('.mode-t').clientWidth),
                 scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth};
             }""")
-            check('좁은 모바일 320px 다섯 탭 라벨·가로 넘침 없음',
-                  len(narrow_state['labels']) == 5 and len(set(narrow_state['tops'])) == 1
+            check('좁은 모바일 320px 여섯 탭 라벨·가로 넘침 없음',
+                  len(narrow_state['labels']) == 6 and len(set(narrow_state['tops'])) == 1
                   and max(narrow_state['trunc']) <= 1 and narrow_state['scroll'] <= narrow_state['client'] + 1, str(narrow_state))
             narrow_ctx.close()
             browser.close()
