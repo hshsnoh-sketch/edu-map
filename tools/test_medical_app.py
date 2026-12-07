@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""병원·약국 탭 기능 점검 — 필터·검색·상세·핀 팝업·모바일 배치 (good-price-map)."""
+"""병원·약국 탭 기능 점검 — 필터·검색·상세·핀 팝업·모바일 배치 (good-price-map v3.14)."""
 import functools
 import http.server
 import os
@@ -51,10 +51,10 @@ def main():
             notice = page.locator('.med-notice').first.inner_text()
             check('전화' in notice and '119' in notice, '방문 전 전화·119 안내 문구')
             stats = page.locator('#medStats').inner_text().replace('\n', ' ')
-            check('응급실 7' in stats and '달빛어린이 4' in stats and '97' in stats, f'요약 칩 {stats}')
+            check('응급실 7' in stats and '달빛어린이 4' in stats and '휴일·야간 병·의원 411' in stats and '97' in stats, f'요약 칩 {stats}')
 
             total = page.locator('.result-item').count()
-            check(total == 107, f'전체 목록 {total}곳')
+            check(total == 518, f'전체 목록 {total}곳')
             first = page.locator('.result-item').first.inner_text().replace('\n', ' | ')
             check('단국대학교병원' in first, f'응급실 우선 정렬: {first[:50]}')
 
@@ -85,7 +85,35 @@ def main():
             row_text = page.locator('.result-item').first.inner_text()
             check(found == 1 and '심야 22:00' in row_text, f'공공심야약국 검색 {found}건 · {row_text.replace(chr(10), " | ")[:60]}')
 
-            # 상세 카드
+            # 휴일·야간 병·의원 필터 (v3.14)
+            page.fill('#medical-search', '')
+            page.locator('.chip[data-kind="night"]').click()
+            page.wait_for_timeout(900)
+            night_rows = page.locator('.result-item').count()
+            check(night_rows == 411, f'휴일·야간 병·의원 필터 {night_rows}곳')
+            night_first = page.locator('.result-item').first.inner_text().replace('\n', ' | ')
+            check('일요일' in night_first or '공휴일' in night_first or '~' in night_first, f'휴일·야간 목록 첫 항목 시간: {night_first[:70]}')
+
+            # 진료과목 필터
+            options = page.eval_on_selector_all('#medical-specialty option', 'els => els.map(e => e.value)')
+            check('소아청소년과' in options and '내과' in options and 'all' in options, f'진료과목 선택지 {len(options)}개')
+            page.select_option('#medical-specialty', '소아청소년과')
+            page.wait_for_timeout(800)
+            peds = page.locator('.result-item').count()
+            ped_names = page.locator('.result-name span').evaluate_all('els => els.map(x => x.innerText)')
+            check(peds == 14 and all('소아청소년과' in n for n in ped_names), f'소아청소년과 필터 {peds}곳 {ped_names[:3]}')
+            page.locator('.result-item').first.click()
+            page.wait_for_timeout(1000)
+            ped_detail = page.inner_text('#medical-detail')
+            check('진료과목' in ped_detail and '소아청소년과' in ped_detail, '휴일·야간 상세에 진료과목 표시')
+            check('일요일' in ped_detail or '공휴일' in ped_detail, '휴일·야간 상세에 휴일 진료시간 표시')
+            page.select_option('#medical-specialty', 'all')
+            page.wait_for_timeout(500)
+
+            # 상세 카드 (공공심야약국으로 되돌려 확인)
+            page.locator('.chip[data-kind="pharmacy"]').click()
+            page.fill('#medical-search', '천안제일약국')
+            page.wait_for_timeout(900)
             page.locator('.result-item').first.click()
             page.wait_for_timeout(1200)
             detail = page.inner_text('#medical-detail')
@@ -105,9 +133,9 @@ def main():
             page.locator('.chip[data-kind="all"]').click()
             page.wait_for_timeout(400)
             page.locator('.seg-b[data-city="아산시"]').click()
-            page.wait_for_timeout(800)
+            page.wait_for_timeout(900)
             asan = page.locator('.result-item').count()
-            check(asan == 40, f'아산 필터 {asan}곳')
+            check(asan == 151, f'아산 필터 {asan}곳')
 
             # 콘솔 오류
             check(not errors, f'콘솔 오류 {len(errors)}건 {errors[:2]}')

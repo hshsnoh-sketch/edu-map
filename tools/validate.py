@@ -248,15 +248,23 @@ def check_copy():
             err('병원·약국 전체 수 집계 불일치')
         if _mc.get('er', 0) < 7 or _mc.get('moonlight', 0) < 4 or _mc.get('pharmacy', 0) < 7:
             err(f'병원·약국 데이터 부족: {_mc}')
+        if _mc.get('night', 0) < 300 or _mc.get('night', 0) != sum(1 for r in _md.get('items') or [] if 'night' in (r.get('kinds') or [])):
+            err(f"병원·약국 휴일·야간 병·의원 집계 오류: {_mc.get('night')}")
         for _row in _md.get('items') or []:
             if _row.get('city') not in ('천안시', '아산시'):
                 err('병원·약국 지역 값 오류: ' + str(_row.get('name')))
             if _row.get('lat') is not None and not (36.6 <= _row['lat'] <= 37.0 and 126.8 <= _row['lng'] <= 127.45):
                 err('병원·약국 좌표 범위 밖: ' + str(_row.get('name')))
+            if _row.get('source') == 'egen':
+                _hours = _row.get('hours') or []
+                if not any(h.startswith('일요일') or h.startswith('공휴일') for h in _hours):
+                    _ends = [re.match(r'^(?:월|화|수|목|금)(?:[~·](?:월|화|수|목|금))*\s+\d{2}:\d{2}~(\d{2}):(\d{2})', h) for h in _hours]
+                    if not any(m and int(m.group(1)) * 60 + int(m.group(2)) >= 20 * 60 for m in _ends):
+                        err('휴일·야간 근거 없는 기관: ' + str(_row.get('name')))
     _mh = os.path.join(ROOT, 'medical.html')
     if os.path.exists(_mh):
         _mhtml = open(_mh, encoding='utf-8').read()
-        for need in ('천안·아산 병원·약국 지도', '휴일·야간 전용', '방문 전 꼭 전화하세요', 'medical.js?v='):
+        for need in ('천안·아산 병원·약국 지도', '휴일·야간 전용', '방문 전 꼭 전화하세요', 'data-kind="night"', 'id="medical-specialty"', 'medical.js?v='):
             if need not in _mhtml:
                 err('병원·약국 화면 필수 항목 없음: ' + need)
     parking_html_path = os.path.join(ROOT, 'parking.html')

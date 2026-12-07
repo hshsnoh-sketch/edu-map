@@ -26,6 +26,7 @@ button{cursor:pointer}
 .med-stat::before{content:"";width:6px;height:6px;border-radius:50%;background:#7d9a86}
 .med-stat--er::before{background:#2f6b53}
 .med-stat--moon::before{background:#4d8177}
+.med-stat--night::before{background:#5f7fa3}
 .med-stat--pharm::before{background:#c9a25a}
 /* 방문 전 전화 확인 — 휴일·야간 지도에서 가장 중요한 안내라 히어로 바로 아래에 띠로 둔다 */
 .med-notice{border-bottom:1px solid #e4dcc6;background:#fbf6e8}
@@ -55,6 +56,7 @@ button{cursor:pointer}
 .seg-b[aria-pressed="true"],.seg-b.is-on{background:#fffefa;color:var(--m-sage-dark);box-shadow:0 1px 4px rgba(47,80,60,.12)}
 .locate-button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 11px;border:1px solid #dbe3d8;border-radius:999px;background:#fffefa;color:var(--m-sage);font-size:12px;font-weight:800}
 .locate-button:hover{background:#f2f7f1}
+.specialty-select{min-height:38px;padding:0 9px;border:1px solid #dde4da;border-radius:11px;background:#fffefa;color:#4c6253;font:inherit;font-size:12.5px;font-weight:750}
 .data-availability{margin:1px 0 0;color:#7c897f;font-size:10.5px;line-height:1.45}
 .results-heading{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:0 2px 9px}
 .results-summary{color:#7b887f;font-size:11px;text-align:left}
@@ -72,7 +74,7 @@ button{cursor:pointer}
 .map-legend{position:absolute;left:12px;bottom:28px;z-index:800;display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;border:1px solid #ffffffd6;border-radius:11px;background:#fffefaed;box-shadow:0 2px 8px #425a4b10;color:#53685a;font-size:9px;font-weight:750}
 .legend-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .legend-dot{width:9px;height:9px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #8ca395;background:#4d8177}
-.legend-dot.er{background:#2f6b53}.legend-dot.moonlight{background:#4d8177}.legend-dot.pharmacy{background:#c9a25a}
+.legend-dot.er{background:#2f6b53}.legend-dot.moonlight{background:#4d8177}.legend-dot.night{background:#5f7fa3}.legend-dot.pharmacy{background:#c9a25a}
 .map-status{position:absolute;right:12px;bottom:28px;z-index:800;max-width:45%;padding:7px 9px;border-radius:9px;background:#fffefaed;color:#6a7a6d;font-size:9px;text-align:right;line-height:1.35}
 .side-panel{min-width:0;display:flex;flex-direction:column;gap:12px;max-height:min(72vh,780px);overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
 .detail-card,.list-card{border:1px solid #e0e6dc;border-radius:16px;background:var(--m-panel);box-shadow:var(--m-shadow)}
@@ -85,6 +87,7 @@ button{cursor:pointer}
 .badge--er{background:#2f6b53;color:#fff}
 .badge--moon{background:#4d8177;color:#fff}
 .badge--moonlight{background:#4d8177;color:#fff}
+.badge--night{background:#5f7fa3;color:#fff}
 .badge--midnight{background:#8a6a2c;color:#fff}
 .badge--holiday{background:#f0e8d4;color:#7a6535}
 .detail-empty{margin:11px 0 0;padding:10px 11px;border-radius:11px;background:#f3f6f0;color:#647368;font-size:10px;line-height:1.55}
@@ -121,6 +124,7 @@ button{cursor:pointer}
 .result-name em{flex:0 0 auto;padding:2px 5px;border-radius:5px;background:#edf3ef;color:#55715d;font-size:8.5px;font-style:normal;font-weight:800}
 .result-name em.er{background:#2f6b53;color:#fff}
 .result-name em.moonlight{background:#4d8177;color:#fff}
+.result-name em.night{background:#5f7fa3;color:#fff}
 .result-name em.midnight{background:#8a6a2c;color:#fff}
 .result-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .result-address{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#7d8a81;font-size:10.5px}
@@ -138,6 +142,7 @@ button{cursor:pointer}
 .med-marker{position:relative;display:grid;place-items:center;width:32px;height:39px;filter:drop-shadow(0 3px 3px rgba(39,57,44,.2))}
 .med-marker::before{content:"";position:absolute;width:27px;height:27px;margin-top:-5px;border:2px solid #fff;border-radius:50% 50% 50% 5px;transform:rotate(-45deg);background:#4d8177}
 .med-marker.er::before{background:#2f6b53}
+.med-marker.night::before{background:#5f7fa3}
 .med-marker.pharmacy::before{background:#c9a25a}
 .med-marker span{position:relative;z-index:2;margin-top:-8px;color:#fff;font-size:11px;font-weight:900}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(83,119,91,.22)!important}
