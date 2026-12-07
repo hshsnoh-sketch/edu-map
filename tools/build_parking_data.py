@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# NOTE(v3.11): 이 스크립트는 천안 CSV 55행 기준본만 만듭니다. 지금 배포본(82행)은
+#   tools/build_parking_union.py 로 재생성하세요. (이 파일을 그대로 실행하면 아산·운영자 확인분이 빠집니다.)
 # -*- coding: utf-8 -*-
 """Build normalized parking data from the official Cheonan City Corporation CSV."""
 from __future__ import annotations

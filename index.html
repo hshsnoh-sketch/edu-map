@@ -11,36 +11,33 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=20261206-1">
+<link rel="stylesheet" href="style.css?v=20261207-2">
+<link rel="stylesheet" href="site.css?v=20261207-4">
 </head>
 <body>
 
 <header class="banner">
-  <div class="banner-stamp"><p class="era">2026년 12월 · 천안·아산</p></div>
+  <div class="banner-stamp unified-brand">
+  <span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>
+  <span class="unified-brand-meta">2026.12</span>
+</div>
   <nav class="modes" aria-label="지도 선택">
     <div class="modes-in">
-      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/" title="천안·아산 우리동네 할인 지도로 이동">
-        <span class="mode-e">💸</span><span class="mode-t">우리동네 할인 지도</span>
-      </a>
-      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/?mode=tasty" title="천안·아산 맛있는 지도로 이동">
-        <span class="mode-e">🍴</span><span class="mode-t">맛있는 지도</span>
-      </a>
-      <a class="mode is-on" href="./" aria-current="page">
-        <span class="mode-e">🎓</span><span class="mode-t">내 아이 교육지도</span>
-      </a>
-      <a class="mode" href="./parking.html" title="천안시 편한 주차지도로 이동">
-        <span class="mode-e">🅿️</span><span class="mode-t">편한 주차지도</span>
-      </a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/" title="할인 지도"><span class="mode-t">할인</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/?mode=tasty" title="맛집 지도"><span class="mode-t">맛집</span></a>
+      <a class="mode is-on" href="./" title="학원 지도" aria-current="page"><span class="mode-t">학원</span></a>
+      <a class="mode" href="./parking.html" title="주차 지도"><span class="mode-t">주차</span></a>
+      <a class="mode" href="https://hshsnoh-sketch.github.io/good---price---map/benefits/" title="지역 혜택 안내"><span class="mode-t">혜택</span></a>
     </div>
   </nav>
   <div class="banner-in">
+    <h1 class="unified-page-title">천안·아산 내 아이 교육지도</h1>
     <nav class="tabs" id="tabs" aria-label="분류 선택">
       <button class="tab is-on" data-tab="전체" type="button">전체 <b id="nAll">0</b></button>
       <button class="tab tab--study" data-tab="학습" type="button">📚 학습 <b id="nStudy">0</b></button>
       <button class="tab tab--sport" data-tab="운동" type="button">⚽ 운동 <b id="nSport">0</b></button>
       <button class="tab tab--art" data-tab="예술" type="button">🎨 예술 <b id="nArt">0</b></button>
     </nav>
-    <h1>천안·아산 <b>내 아이 교육지도</b></h1>
     <p class="sub">📚 학습 · ⚽ 운동 · 🎨 예술 | 교육청 공식 정보 + 학부모 성향 태그</p>
     <p class="srcbar">
       <span class="srcbar-k">기준</span>
@@ -136,6 +133,6 @@
 
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script type="module" src="app.js?v=20261206-1"></script>
+<script type="module" src="app.js?v=20261207-1"></script>
 </body>
 </html>

@@ -124,11 +124,14 @@ def check_copy():
     blob = html + '\n' + app
 
     # 제목·배지·부제
-    if '천안·아산 <b>내 아이 교육지도</b>' not in html:
-        err('히어로 제목 마크업이 지시와 다름')
+    if '<h1 class="unified-page-title">천안·아산 내 아이 교육지도</h1>' not in html:
+        err('공통 제목 마크업이 지시와 다름')
+    if '<span class="unified-brand-title">천안ㆍ아산 우리동네 한곳에</span>' not in html \
+            or '<span class="unified-brand-meta">2026.12</span>' not in html:
+        err('공통 제목(천안ㆍ아산 우리동네 한곳에 · 2026.12) 없음')
     if '<title>천안·아산 내 아이 교육지도' not in html:
         err('문서 제목이 지시와 다름')
-    if '2026년 12월' not in html or '천안·아산' not in html:
+    if '2026.12' not in html or '천안·아산' not in html:
         err('기간·지역 배지 없음')
     if '📚 학습 · ⚽ 운동 · 🎨 예술 | 교육청 공식 정보 + 학부모 성향 태그' not in html:
         err('부제 문구가 지시와 다름')
@@ -153,11 +156,11 @@ def check_copy():
     if 'spiderfyOnMaxZoom: true' not in app or '같은 건물의 숫자 표식을 누르면 개별 교육기관이 펼쳐집니다' not in app:
         err('중복 좌표 클러스터 펼침 동작 또는 안내 없음')
 
-    # 탭이 히어로 최상단(제목 위)에 있는지
+    # 공통 제목 다음에 분류 탭이 오는지
     i_tabs = html.find('id="tabs"')
-    i_h1 = html.find('<h1>')
-    if i_tabs < 0 or i_h1 < 0 or i_tabs > i_h1:
-        err('분류 탭이 제목보다 위에 있지 않음')
+    i_h1 = html.find('<h1 class="unified-page-title">')
+    if i_tabs < 0 or i_h1 < 0 or i_h1 > i_tabs:
+        err('공통 제목과 분류 탭 순서가 다름')
 
     # 성향 태그 세트 (맞춤법·띄어쓰기 확정본)
     for cat, tags in TAGS.items():
@@ -200,57 +203,76 @@ def check_copy():
             continue
         err('외부 자산 참조: ' + url)
 
-    # 상단 4개 지도 탭: good-price-map과 같은 순서·디자인, 분류 탭보다 위
+    # 상단 5개 지도 탭: 네 지도와 같은 순서·디자인, 공통 제목 아래
     i_modes = html.find('class="modes"')
     if i_modes < 0:
-        err('최상단 4개 지도 탭 없음(.modes)')
+        err('최상단 5개 지도 탭 없음(.modes)')
     elif i_tabs >= 0 and i_modes > i_tabs:
-        err('4개 지도 탭이 분류 탭보다 아래에 있음')
-    for lab, href in (('💸', SIBLING), ('🍴', SIBLING + '?mode=tasty'), ('🎓', './'), ('🅿️', './parking.html')):
-        if ('%s</span><span class="mode-t">' % lab) not in html:
-            err('4개 지도 탭 아이콘 누락: ' + lab)
+        err('5개 지도 탭이 분류 탭보다 아래에 있음')
+    for href in (SIBLING, SIBLING + '?mode=tasty', './', './parking.html', SIBLING + 'benefits/'):
         if 'href="%s"' % href not in html:
-            err('4개 지도 탭 링크 누락: ' + href)
-    for lab in ('<span class="mode-t">우리동네 할인 지도</span>',
-                '<span class="mode-t">맛있는 지도</span>',
-                '<span class="mode-t">내 아이 교육지도</span>',
-                '<span class="mode-t">편한 주차지도</span>'):
+            err('5개 지도 탭 링크 누락: ' + href)
+    for lab in ('<span class="mode-t">할인</span>', '<span class="mode-t">맛집</span>',
+                '<span class="mode-t">학원</span>', '<span class="mode-t">주차</span>',
+                '<span class="mode-t">혜택</span>'):
         if lab not in html:
-            err('4개 지도 탭 라벨 누락: ' + lab)
+            err('5개 지도 탭 라벨 누락: ' + lab)
     if 'class="mode is-on"' not in html or 'aria-current="page"' not in html:
-        err('교육지도 탭이 active(aria-current)로 표시되지 않음')
-    _e = html.find('우리동네 할인 지도</span>')
-    _t = html.find('맛있는 지도</span>')
-    _s = html.find('내 아이 교육지도</span>')
-    _p = html.find('편한 주차지도</span>')
-    if not (_e < _t < _s < _p):
-        err('4개 지도 탭 순서가 우리동네 할인 → 맛있는 → 교육 → 주차가 아님')
+        err('학원 지도 탭이 active(aria-current)로 표시되지 않음')
+    _e = html.find('>할인</span>')
+    _t = html.find('>맛집</span>')
+    _s = html.find('>학원</span>')
+    _p = html.find('>주차</span>')
+    _b = html.find('>혜택</span>')
+    if not (0 <= _e < _t < _s < _p < _b):
+        err('5개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 혜택이 아님')
     for cls in ('.modes{', '.modes-in{', '.mode{', '.mode.is-on{'):
         if cls not in css:
-            err('4개 지도 탭 스타일 누락: ' + cls)
+            err('지도 탭 기본 스타일 누락: ' + cls)
+    if 'site.css?v=' not in html:
+        err('공통 탭 스타일(site.css) 링크 없음')
     if 'href="./parking.html"' not in html:
-        err('교육 홈에 편한 주차지도 로컬 링크 없음')
+        err('교육 홈에 주차지도 로컬 링크 없음')
     parking_html_path = os.path.join(ROOT, 'parking.html')
     parking_js_path = os.path.join(ROOT, 'parking.js')
     parking_css_path = os.path.join(ROOT, 'parking.css')
     parking_data_path = os.path.join(ROOT, 'data', 'parking_cheonansi.json')
-    for required in ('parking.html', 'parking.css', 'parking.js', 'tools/build_parking_data.py',
-                     'data/parking_cheonansi.json', 'data/source/cheonan-city-corporation-parking-20250716.csv'):
+    for required in ('parking.html', 'parking.css', 'parking.js', 'tools/build_parking_union.py',
+                     'data/parking_cheonansi.json', 'data/source/cheonan-city-corporation-parking-20250716.csv',
+                     'data/source/asan-facilities-public-parking-20251231.csv',
+                     'data/source/cheonan-parking-20250716-v310.json', 'site.css'):
         if not os.path.exists(os.path.join(ROOT, required)):
             err('주차지도 필수 파일 없음: ' + required)
     if os.path.exists(parking_data_path):
         pdata = json.load(open(parking_data_path, encoding='utf-8'))
         pitems = pdata.get('items') or []
         psummary = (pdata.get('meta') or {}).get('csvSummary') or {}
-        if not pitems or psummary.get('rowCount') != len(pitems):
-            err('주차 CSV 행 수와 JSON 레코드 수 불일치')
+        cheonan = [x for x in pitems if str(x.get('id', '')).startswith('cheon-an-')]
+        asan = [x for x in pitems if str(x.get('id', '')).startswith('asan-public-')]
+        operator = [x for x in pitems if x not in cheonan and x not in asan]
+        if len(pitems) != 82 or len(cheonan) != 55 or len(asan) != 26 or len(operator) != 1:
+            err(f'주차 데이터 구성 오류: 전체 {len(pitems)} · 천안 {len(cheonan)} · 아산 {len(asan)} · 운영자 {len(operator)}')
+        if psummary.get('rowCount') != 55:
+            err('천안 CSV 기준 행 수(55) 누락')
         if (pdata.get('meta') or {}).get('sourceUrl') != 'https://www.data.go.kr/data/15110970/fileData.do':
             err('주차 데이터 공식 출처 URL 오류')
-        if psummary.get('totalSpaces') != sum(x.get('totalSpaces', 0) for x in pitems):
-            err('주차 총 면수 집계 불일치')
+        if psummary.get('totalSpaces') != sum(x.get('totalSpaces', 0) for x in cheonan):
+            err('천안 주차 총 면수 집계 불일치')
+        summary = (pdata.get('meta') or {}).get('datasetSummary') or {}
+        if summary.get('total') != 82 or summary.get('asanPublic') != 26 or summary.get('evStationConfirmed') != 12:
+            err('주차 datasetSummary 불일치: ' + str(summary))
         for row in pitems:
-            if not row.get('name') or not row.get('address') or not (36.6 <= row.get('lat', 0) <= 37.0 and 126.8 <= row.get('lng', 0) <= 127.45):
-                err('주차 필수값·천안 좌표 확인 실패: ' + str(row.get('name')))
+            if not row.get('name') or not row.get('address'):
+                err('주차 필수값 없음: ' + str(row.get('name')))
+                break
+            if row.get('lat') is None and row.get('lng') is None:
+                continue
+            if not (36.6 <= row.get('lat', 0) <= 37.0 and 126.8 <= row.get('lng', 0) <= 127.45):
+                err('주차 좌표 범위 밖: ' + str(row.get('name')))
+                break
+        for row in asan:
+            if row.get('lat') is not None or row.get('lng') is not None:
+                err('아산 미확인 좌표를 지어냄: ' + str(row.get('name')))
                 break
         # ── 공식 주차요금 보강 검증 (v3.8) ──
         FEE_UNLISTED = '공식 자료에 미기재'
@@ -258,8 +280,8 @@ def check_copy():
         FEE_UNMATCHED = {'cheon-an-002', 'cheon-an-007', 'cheon-an-008', 'cheon-an-010'}
         FEE_SOURCES = {'https://www.cauc.or.kr/_parking/main.asp?no=2', 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html'}
         pmeta = pdata.get('meta') or {}
-        paid_rows = [x for x in pitems if x.get('priceType') == '유료']
-        free_rows = [x for x in pitems if x.get('priceType') == '무료']
+        paid_rows = [x for x in cheonan if x.get('priceType') == '유료']
+        free_rows = [x for x in cheonan if x.get('priceType') == '무료']
         if len(paid_rows) != 11 or len(free_rows) != 44:
             err(f'주차 CSV 무료·유료 구분이 원자료(무료 44·유료 11)와 다름: {len(free_rows)}/{len(paid_rows)}')
         if any('feeInfo' in x for x in free_rows):
@@ -289,8 +311,9 @@ def check_copy():
         phtml = open(parking_html_path, encoding='utf-8').read()
         pjs = open(parking_js_path, encoding='utf-8').read()
         pc = open(parking_css_path, encoding='utf-8').read()
-        for need in ('편한 주차지도', 'data-filter="ev"', 'charger-subfilters', 'AC 계열 · 미연동', 'DC 계열 · 미연동',
-                     'data-filter="weekend"', 'data-filter="24h"', 'href="parking.css?v=', 'src="parking.js?v='):
+        for need in ('편한 주차지도', 'data-filter="ev"', 'data-filter="free"', 'data-filter="paid"',
+                     'charger-subfilters', 'charger-filter-options', 'href="parking.css?v=', 'src="parking.js?v=',
+                     'href="site.css?v='):
             if need not in phtml:
                 err('주차지도 화면 UI·캐시 항목 없음: ' + need)
         if 'data/parking_cheonansi.json?v=' not in pjs or 'L.popup(' not in pjs:
@@ -299,12 +322,13 @@ def check_copy():
             err('주차지도 700ms 고스트 탭 가드 또는 다중 선택 로직 누락')
         if '.park-marker{position:relative' not in pc:
             err('주차 핀 위치 기준 CSS 누락')
-        for marker in ('renderFeePanel(row)', 'feeShortLabel(row)', 'const CSV_URL =', 'const FEE_GUIDE_URL =', 'const FEE_LIST_URL ='):
+        for marker in ('renderFeePanel(row)', 'feeShortLabel(row)', 'const CSV =', 'const GUIDE =', 'const LIST =',
+                       'hasCoordinates(row)', 'evChargerTypes(row)'):
             if marker not in pjs:
                 err('주차 요금 표시 코드 누락: ' + marker)
         if '있음 (원자료 값' not in pjs:
             err('이용 제한 원자료 값 표기(있음 (원자료 값 N)) 누락')
-        if 'fee-source-summary' not in phtml or '천안도시공사 요금·정기권 운영 목록' not in phtml:
+        if '요금·정기권 운영 목록' not in phtml or '아산시 주차포털' not in phtml:
             err('주차 요금 출처 안내 UI 누락')
         if any(url not in pjs and url not in phtml for url in FEE_SOURCES):
             err('주차 요금 공식 출처 링크가 화면·코드에 없음')

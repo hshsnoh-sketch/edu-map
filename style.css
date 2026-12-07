@@ -75,10 +75,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 .banner-in{max-width:1360px;margin:0 auto;padding:2px 16px 12px}
 
-/* 분류 탭 — 배지·3개 지도 탭 아래, 제목 위 */
+/* 분류 탭 — 공통 페이지 제목 아래 */
 .tabs{
   display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
-  padding:2px 0 8px;margin:0 0 2px;
+  padding:2px 0 8px;margin:8px 0 2px;
 }
 .tabs::-webkit-scrollbar{display:none}
 .tab{
@@ -159,6 +159,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip--my{border-color:#ddd3e6}
 .chip--my.is-on{background:var(--art);border-color:var(--art)}
 .chip-hint{font-size:11.5px;color:var(--ink-3);padding:5px 2px;white-space:nowrap}
+@media(max-width:640px){#tagFilter{overflow:visible}.chip-hint{white-space:normal;flex:1 1 100%;line-height:1.45}}
 
 /* ───────── 레이아웃 ───────── */
 .wrap{max-width:1360px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}

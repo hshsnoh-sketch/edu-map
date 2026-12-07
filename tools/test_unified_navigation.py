@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""5탭 통합 상단(제목·부제·탭·폰트) 회귀 점검 — edu-map."""
+import functools
+import http.server
+import os
+import socketserver
+import threading
+import time
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8262
+PAGES = ['index.html', 'parking.html']
+LABELS = ['할인', '맛집', '학원', '주차', '혜택']
+GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
+EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
+# 페이지별 기대 탭 링크 (할인·맛집은 모드 버튼이라 href 없음)
+LINKED = {'index.html': [GPM, GPM + '?mode=tasty', './', './parking.html', GPM + 'benefits/'],
+          'parking.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', GPM + 'benefits/']}
+
+
+def serve():
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
+    socketserver.TCPServer.allow_reuse_address = True
+    httpd = socketserver.TCPServer(('127.0.0.1', PORT), handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
+
+
+def main():
+    fails = []
+    httpd = serve()
+    time.sleep(.25)
+
+    def check(ok, message):
+        print(('  OK  ' if ok else ' FAIL ') + message)
+        if not ok:
+            fails.append(message)
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={'width': 1440, 'height': 900}, locale='ko-KR')
+            page.route('**/*', lambda route: route.continue_()
+                       if urlparse(route.request.url).hostname in ('127.0.0.1', 'localhost') else route.abort())
+            for rel in PAGES:
+                page.set_viewport_size({'width': 1440, 'height': 900})
+                page.goto(f'http://127.0.0.1:{PORT}/{rel}', wait_until='domcontentloaded')
+                page.wait_for_selector('.modes .mode-t')
+                labels = page.locator('.modes .mode-t').evaluate_all("els => els.map(x => x.innerText.replace(/\\s+/g,' ').trim())")
+                brand = page.locator('.unified-brand-title').first.inner_text().strip()
+                date = page.locator('.unified-brand-meta').first.inner_text().strip()
+                h1 = page.locator('h1.unified-page-title:visible').first
+                font = h1.evaluate("el => getComputedStyle(el).fontSize")
+                weight = h1.evaluate("el => getComputedStyle(el).fontWeight")
+                css = page.request.get(f'http://127.0.0.1:{PORT}/site.css').status
+                hrefs = page.locator('.modes .mode').evaluate_all(
+                    "els => els.map(x => x.getAttribute('href')).filter(Boolean)")
+                check(labels == LABELS, f'{rel}: 탭 라벨·순서 {labels}')
+                check(brand == '천안ㆍ아산 우리동네 한곳에' and date == '2026.12', f'{rel}: 공통 제목·부제 ({brand} / {date})')
+                check(font == '34px' and weight == '850', f'{rel}: PC 제목 글꼴 {font}/{weight}')
+                check(css == 200, f'{rel}: site.css 로드 (HTTP {css})')
+                check(hrefs == LINKED[rel], f'{rel}: 탭 링크 {hrefs}')
+                page.set_viewport_size({'width': 390, 'height': 844})
+                page.wait_for_timeout(120)
+                m = page.evaluate("""() => ({
+                  sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+                  tops: [...document.querySelectorAll('.modes .mode')].map(x => Math.round(x.getBoundingClientRect().top)),
+                  trunc: [...document.querySelectorAll('.modes .mode-t')].map(x => x.scrollWidth - x.clientWidth),
+                  brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth,
+                  h1: getComputedStyle(document.querySelector('h1.unified-page-title')).fontSize
+                })""")
+                check(m['sw'] <= m['cw'] + 1, f'{rel}: 390px 가로 넘침 없음 ({m["sw"]}/{m["cw"]})')
+                check(m['brandTrunc'] <= 1 and m['h1'] == '24px', f'{rel}: 390px 제목 잘림 없음·글꼴 ({m["h1"]})')
+                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 다섯 탭 한 줄·잘림 없음')
+                page.set_viewport_size({'width': 320, 'height': 740})
+                page.wait_for_timeout(120)
+                n = page.evaluate("""() => ({
+                  sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
+                  tops: [...document.querySelectorAll('.modes .mode')].map(x => Math.round(x.getBoundingClientRect().top)),
+                  trunc: [...document.querySelectorAll('.modes .mode-t')].map(x => x.scrollWidth - x.clientWidth),
+                  brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth
+                })""")
+                check(n['sw'] <= n['cw'] + 1 and n['brandTrunc'] <= 1, f'{rel}: 320px 가로 넘침·제목 잘림 없음')
+                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 다섯 탭 한 줄')
+            browser.close()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+
+    print('\\n' + ('✓ 전체 통과' if not fails else f'✗ 실패 {len(fails)}건'))
+    return 1 if fails else 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
