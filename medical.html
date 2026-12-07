@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="medical.css?v=20261208-2">
+<link rel="stylesheet" href="medical.css?v=20261208-3">
 <link rel="stylesheet" href="site.css?v=20261208-1">
 </head>
 <body>
@@ -74,14 +74,12 @@
         <button class="seg-b" data-city="천안시" type="button" aria-pressed="false">천안</button>
         <button class="seg-b" data-city="아산시" type="button" aria-pressed="false">아산</button>
       </div>
-      <button class="locate-button" id="locate-me" type="button">⌖ 현재 내 위치 · 거리순</button>
     </div>
     <div class="filter-row">
       <label class="search-box" for="medical-search"><span class="search-symbol" aria-hidden="true">⌕</span><input id="medical-search" type="search" placeholder="기관명·주소·진료과목 검색 (예: 두정동, 소아과)" autocomplete="off"></label>
       <select class="specialty-select" id="medical-specialty" aria-label="진료과목">
         <option value="all">진료과목 전체</option>
       </select>
-      <p class="data-availability">공식 자료에 있는 값만 표시합니다. 확인되지 않은 운영시간은 ‘별도 확인’으로 둡니다.</p>
     </div>
   </div>
 </section>
@@ -96,14 +94,14 @@
         <p class="detail-empty"><b>지도 핀이나 목록에서 기관을 선택해 보세요.</b><br>평일 낮에만 여는 병·의원은 담지 않았습니다. 응급실 · 달빛어린이병원 · 휴일·야간 병·의원 · 심야/휴일 약국만 표시합니다.</p>
       </section>
       <section class="list-card" aria-label="검색 결과 목록">
-        <div class="list-head"><strong>기관 목록</strong><span>응급실 → 달빛어린이 → 휴일·야간 → 약국</span></div>
+        <div class="list-head"><strong>기관 목록</strong><span id="medical-sort-label">응급실 → 달빛어린이 → 휴일·야간 → 약국</span></div>
         <div class="result-list" id="result-list"><div class="empty-results">의료기관 자료를 불러오는 중입니다.</div></div>
       </section>
     </aside>
 
     <section class="map-card" aria-label="천안·아산 응급실·달빛어린이병원·휴일야간 병의원·심야약국 지도">
       <div id="medical-map" role="application" aria-label="천안·아산 응급·야간·휴일 의료기관 지도"></div>
-      <div class="map-toolbar"><span class="map-tag">휴일·야간 운영 기관</span></div>
+      <div class="map-toolbar"><button class="locate-button" id="locate-me" type="button" aria-pressed="false" title="현재 위치로 이동하고 거리순으로 정렬">현재 내 위치</button></div>
       <div class="map-legend" aria-label="지도 범례">
         <span class="legend-item"><i class="legend-dot er"></i>응급실</span>
         <span class="legend-item"><i class="legend-dot moonlight"></i>달빛어린이</span>
@@ -134,6 +132,6 @@
 <footer class="med-footer">운영시간은 공식 자료 기준일(2026.12)의 값입니다. 명절·임시휴진으로 달라질 수 있으니 방문 전 전화로 확인해 주세요. · 급성·중증 응급은 119</footer>
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script type="module" src="medical.js?v=20261208-2"></script>
+<script type="module" src="medical.js?v=20261208-3"></script>
 </body>
 </html>

@@ -61,7 +61,7 @@ button{cursor:pointer}
 .map-toolbar{position:absolute;top:12px;left:54px;right:12px;z-index:800;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
 .map-tag,.locate-button{pointer-events:auto;border:1px solid #ffffffc9;border-radius:10px;background:#fffefaed;color:#4c6253;box-shadow:0 2px 8px #425a4b10;font-size:10px;font-weight:800}
 .map-tag{padding:8px 10px}
-.locate-button{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;color:var(--p-sage);cursor:pointer}
+.locate-button{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;color:var(--p-ink);font-size:12.5px;cursor:pointer}
 .locate-button:hover{background:#fff}
 .map-legend{position:absolute;left:12px;bottom:28px;z-index:800;display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;border:1px solid #ffffffd6;border-radius:11px;background:#fffefaed;box-shadow:0 2px 8px #425a4b10;color:#53685a;font-size:9px;font-weight:750}
 .legend-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}

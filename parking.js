@@ -6,7 +6,7 @@ const LIST = 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html';
 const STYLE_URL = 'map-style-warm-sage.json?v=20261204-4';
 const NUMBER = new Intl.NumberFormat('ko-KR');
 const FILTER_LABELS = { free: '무료', paid: '유료', ev: '전기차충전소' };
-const state = { rows: [], selected: new Set(), search: '', selectedId: null, markers: new Map(), cluster: null, map: null, lastPinTapAt: 0 };
+const state = { rows: [], selected: new Set(), search: '', selectedId: null, markers: new Map(), cluster: null, userLayer: null, map: null, lastPinTapAt: 0 };
 const $ = (selector) => document.querySelector(selector);
 
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]); }
@@ -136,8 +136,8 @@ function selectFacility(id) {
   const row = state.rows.find((item) => item.id === id); if (!row) return;
   state.selectedId = id; renderDetail(row); highlightSelectedRow();
   const marker = state.markers.get(id);
-  if (!marker || !hasCoordinates(row)) { $('#map-status').textContent = '선택한 시설은 지도 좌표 미확인입니다. 목록에서 상세 정보를 확인하세요.'; return; }
-  const show = () => { state.map.setView(marker.getLatLng(), Math.max(state.map.getZoom(),16), {animate:true}); openParkingPopup(row, marker); };
+  if (!marker || !hasCoordinates(row)) { $('#map-status').textContent = '선택한 시설은 지도 좌표 미확인입니다. 목록에서 시설의 상세 정보를 확인하세요.'; return; }
+  const show = () => { if (state.selectedId !== id) return; state.map.setView(marker.getLatLng(), Math.max(state.map.getZoom(),16), {animate:true}); openParkingPopup(row, marker); };
   state.cluster.zoomToShowLayer(marker, show);
 }
 function initMap(rows) {
@@ -145,6 +145,7 @@ function initMap(rows) {
   if (typeof window.maplibreGL === 'function') window.maplibreGL({style:STYLE_URL}).addTo(state.map); else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxNativeZoom:19,maxZoom:20,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(state.map);
   state.map.createPane('parkingPane'); state.map.getPane('parkingPane').style.zIndex = 640;
   state.cluster = L.markerClusterGroup({maxClusterRadius:44,disableClusteringAtZoom:17,spiderfyOnMaxZoom:true,chunkedLoading:true,showCoverageOnHover:false,clusterPane:'parkingPane'}); state.map.addLayer(state.cluster);
+  state.userLayer = L.layerGroup().addTo(state.map);
   const markers = rows.map(makeMarker).filter(Boolean); state.cluster.addLayers(markers);
   const coordinateRows = rows.filter(hasCoordinates); if (coordinateRows.length) state.map.fitBounds(L.latLngBounds(coordinateRows.map((row) => [Number(row.lat),Number(row.lng)])),{padding:[26,26],maxZoom:13});
   state.map.on('click', () => { if (Date.now() - state.lastPinTapAt < 700) return; state.map.closePopup(); }); window.setTimeout(() => state.map.invalidateSize(),280);
@@ -153,7 +154,7 @@ function wireControls() {
   $('#charger-filter-options').addEventListener('click',(event) => { const button = event.target.closest('.chip[data-filter]'); if (!button) return; const key=button.dataset.filter; if(state.selected.has(key)) state.selected.delete(key); else state.selected.add(key); applyFilters(); });
   document.querySelectorAll('.chip[data-filter]').forEach((button) => { if(button.closest('#charger-filter-options')) return; button.addEventListener('click',() => { const key=button.dataset.filter; if(key==='all') state.selected.clear(); else if(state.selected.has(key)) { state.selected.delete(key); if(key==='ev') [...state.selected].filter((x) => x.startsWith('charger:')).forEach((x) => state.selected.delete(x)); } else state.selected.add(key); applyFilters(); }); });
   $('#clear-filters').addEventListener('click',() => { state.selected.clear(); state.search=''; $('#parking-search').value=''; applyFilters(); }); $('#parking-search').addEventListener('input',(event) => { state.search=event.target.value; applyFilters(); });
-  $('#locate-me').addEventListener('click',() => { if(!navigator.geolocation){$('#map-status').textContent='이 브라우저는 현재 위치를 지원하지 않습니다.';return;} $('#map-status').textContent='현재 위치를 확인하고 있어요…'; navigator.geolocation.getCurrentPosition((p)=>{state.map.flyTo([p.coords.latitude,p.coords.longitude],15,{duration:.65});$('#map-status').textContent='내 위치로 이동했어요. 위치는 이 기기에서만 사용합니다.';},()=>{$('#map-status').textContent='위치 권한을 허용하면 현재 위치로 이동할 수 있어요.'},{enableHighAccuracy:false,timeout:8000,maximumAge:300000}); });
+  $('#locate-me').addEventListener('click',() => { if(!navigator.geolocation){$('#map-status').textContent='이 브라우저는 현재 위치를 지원하지 않습니다.';return;} $('#map-status').textContent='현재 위치를 확인하고 있어요…'; navigator.geolocation.getCurrentPosition((p)=>{const ll=[p.coords.latitude,p.coords.longitude]; state.userLayer.clearLayers(); if(Number.isFinite(p.coords.accuracy) && p.coords.accuracy>0) L.circle(ll,{radius:p.coords.accuracy,color:'#4d8177',weight:1,fillColor:'#4d8177',fillOpacity:.12}).addTo(state.userLayer); L.circleMarker(ll,{radius:7,color:'#fffefa',weight:2,fillColor:'#2f6b53',fillOpacity:1,title:'내 위치'}).addTo(state.userLayer); state.map.flyTo(ll,15,{duration:.65});$('#map-status').textContent='내 위치로 이동했어요. 위치는 이 기기에서만 사용합니다.';},()=>{$('#map-status').textContent='위치 권한을 허용하면 현재 위치로 이동할 수 있어요.'},{enableHighAccuracy:false,timeout:8000,maximumAge:300000}); });
 }
 async function start() {
   wireControls(); try { const response=await fetch(DATA_URL,{cache:'no-store'}); if(!response.ok) throw new Error(`주차장 데이터 응답 ${response.status}`); const data=await response.json(); state.rows=data.items || []; initMap(state.rows); applyFilters(); } catch(error) { console.error('주차장 자료를 불러오지 못했습니다.',error); $('#result-list').innerHTML='<div class="empty-results">공식 주차장 자료를 불러오지 못했어요.<br>페이지를 새로고침해 주세요.</div>'; $('#results-summary').textContent='공식 주차장 자료를 불러오지 못했습니다.'; $('#map-status').textContent='주차장 데이터 연결을 확인해 주세요.'; }

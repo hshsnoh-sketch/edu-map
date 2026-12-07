@@ -9,7 +9,7 @@ const KIND = {
 };
 const state = {
   rows: [], kind: 'all', city: 'all', search: '', specialty: 'all', selectedId: null,
-  markers: new Map(), cluster: null, map: null, lastPinTapAt: 0, origin: null, fitOnFilter: false,
+  markers: new Map(), cluster: null, map: null, userLayer: null, lastPinTapAt: 0, origin: null, fitOnFilter: false,
 };
 const $ = (selector) => document.querySelector(selector);
 
@@ -54,14 +54,16 @@ function matches(row) {
 function sortedRows(rows) {
   const order = { er: 0, moonlight: 1, night: 2, pharmacy: 3 };
   return [...rows].sort((a, b) => {
+    if (state.origin) {
+      const da = distanceKm(a), db = distanceKm(b);
+      if (da != null && db == null) return -1;
+      if (da == null && db != null) return 1;
+      if (da != null && db != null && da !== db) return da - db;
+    }
     const d = order[primaryKind(a)] - order[primaryKind(b)];
     if (d) return d;
     const r = (a.rank ?? 9) - (b.rank ?? 9);
     if (r) return r;
-    if (state.origin) {
-      const da = distanceKm(a), db = distanceKm(b);
-      if (da != null && db != null && Math.abs(da - db) > 0.05) return da - db;
-    }
     return a.name.localeCompare(b.name, 'ko');
   });
 }
@@ -205,6 +207,8 @@ function applyFilters() {
   const extra = state.search.trim() ? ` · 검색 “${state.search.trim()}”` : '';
   const spec = state.specialty === 'all' ? '' : ` · ${state.specialty === '' ? '진료과목 미표시' : state.specialty}`;
   $('#results-summary').textContent = `${region} ${label} ${rows.length}곳${spec}${extra} · 좌표 미확인 기관은 목록에만 표시`;
+  const sortLabel = $('#medical-sort-label');
+  if (sortLabel) sortLabel.textContent = state.origin ? '내 위치에서 가까운 순' : '응급실 → 달빛어린이 → 휴일·야간 → 약국';
   renderRows(rows);
   updateChips();
 }
@@ -257,6 +261,7 @@ function initMap(rows) {
   state.map.getPane('medicalPane').style.zIndex = 640;
   state.cluster = L.markerClusterGroup({ maxClusterRadius: 42, disableClusteringAtZoom: 17, spiderfyOnMaxZoom: true, chunkedLoading: true, showCoverageOnHover: false, clusterPane: 'medicalPane' });
   state.map.addLayer(state.cluster);
+  state.userLayer = L.layerGroup().addTo(state.map);
   state.cluster.addLayers(rows.map(makeMarker).filter(Boolean));
   const withCoords = rows.filter(hasCoordinates);
   if (withCoords.length) {
@@ -267,18 +272,42 @@ function initMap(rows) {
 }
 
 function locate() {
+  const button = $('#locate-me');
+  if (state.origin) {
+    state.origin = null;
+    state.userLayer?.clearLayers();
+    if (button) {
+      button.textContent = '현재 내 위치';
+      button.title = '현재 위치로 이동하고 거리순으로 정렬';
+      button.setAttribute('aria-pressed', 'false');
+    }
+    applyFilters();
+    $('#map-status').textContent = '거리순 정렬을 해제했어요.';
+    return;
+  }
   if (!navigator.geolocation) {
     $('#map-status').textContent = '이 브라우저는 현재 위치를 지원하지 않습니다.';
     return;
   }
+  if (button?.disabled) return;
+  if (button) {
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+  }
   $('#map-status').textContent = '현재 위치를 확인하고 있어요…';
   navigator.geolocation.getCurrentPosition((pos) => {
     state.origin = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    state.userLayer?.clearLayers();
+    const accuracy = Number(pos.coords.accuracy);
+    if (Number.isFinite(accuracy) && accuracy > 0) L.circle([state.origin.lat, state.origin.lng], { radius: accuracy, color: '#2f6b53', weight: 1, fillColor: '#4d8177', fillOpacity: .14 }).addTo(state.userLayer);
+    L.circleMarker([state.origin.lat, state.origin.lng], { radius: 7, color: '#fffefa', weight: 2, fillColor: '#2f6b53', fillOpacity: 1 }).addTo(state.userLayer);
     state.map.flyTo([state.origin.lat, state.origin.lng], 14, { duration: 0.65 });
     applyFilters();
     $('#map-status').textContent = '내 위치에서 가까운 순으로 정렬했어요. 위치는 이 기기에서만 사용합니다.';
+    if (button) { button.disabled = false; button.removeAttribute('aria-busy'); button.textContent = '거리순 해제'; button.title = '현재 위치와 거리순 정렬 해제'; button.setAttribute('aria-pressed', 'true'); }
   }, () => {
     $('#map-status').textContent = '위치 권한을 허용하면 현재 위치에서 가까운 순으로 볼 수 있어요.';
+    if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
   }, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
 }
 
