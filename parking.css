@@ -12,53 +12,48 @@ a{color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
 .park-banner{background:linear-gradient(120deg,#f1f2e9 0%,#f5f4ec 58%,#e9eee4 100%);border-bottom:1px solid var(--p-line)}
-.modes{padding:6px 0 7px;background:rgba(255,255,255,.52);border-bottom:1px solid rgba(173,199,215,.42)}
-.modes-in{display:flex;align-items:center;gap:6px;max-width:1360px;margin:0 auto;padding:0 18px}
-.mode{flex:1 1 0;min-width:0;max-width:330px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--p-ink-2);min-height:40px;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .12s}
-.mode:hover{background:rgba(255,255,255,.72);color:var(--p-ink)}
-.mode:active{transform:scale(.99)}
-.mode:focus-visible{outline:2px solid var(--p-sage);outline-offset:2px}
-.mode.is-on{background:#fff;border-color:#d9e4d6;color:var(--p-sage);box-shadow:0 2px 9px rgba(38,91,122,.08)}
-.mode-e{display:grid;place-items:center;flex:0 0 auto;width:20px;height:20px;border-radius:7px;background:#e4eee2;color:var(--p-sage);font-size:12px;line-height:1;font-weight:900}
-.mode-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.park-hero{max-width:1360px;margin:0 auto;padding:19px 18px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
-.park-eyebrow{margin:0 0 4px;color:var(--p-teal);font-size:10px;font-weight:850;letter-spacing:.12em}
-.park-hero h1{margin:0;font-size:clamp(25px,3vw,36px);line-height:1.15;letter-spacing:-.055em;font-weight:850}
-.park-hero .sub{max-width:780px;margin:8px 0 0;color:var(--p-ink-2);font-size:13px;line-height:1.5}
-.coverage-pill{display:inline-flex;align-items:center;gap:7px;justify-self:end;padding:9px 12px;border:1px solid #dce5da;border-radius:999px;background:#fffefa;color:#45604d;font-size:12px;font-weight:750;white-space:nowrap}
-.coverage-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#628a6a}
+/* 상단 히어로 — 할인·맛집과 같은 한 줄 제목 + 설명 + 기준 + 우측 요약 칩 */
+.park-hero{max-width:1360px;margin:0 auto;padding:11px 18px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+.park-lead{min-width:0}
+.park-hero h1{margin:0}
+.park-hero .sub{margin:6px 0 0;color:var(--p-ink-2);font-size:12px;line-height:1.5}
+.park-srcbar{margin:8px 0 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:#748579}
+.park-srcbar-k{font-weight:800;color:#49604f;letter-spacing:.02em}
+.park-srcbar-i{white-space:nowrap}
+.park-srcbar-i:has(+ .park-srcbar-i)::after{content:"·";color:#a6b1a2;margin-left:6px}
+.park-stats{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.park-stat{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid #d9e2d7;border-radius:999px;background:#fbfcf8;color:#4c6253;font-size:11.5px;font-weight:750;white-space:nowrap}
+.park-stat::before{content:"";width:6px;height:6px;border-radius:50%;background:#7d9a86}
+.park-stat--note::before{background:#c9a25a}
 .parking-main{max-width:1360px;margin:0 auto;padding:16px 18px 34px}
-.filters{padding:13px 15px 12px;border:1px solid #e0e6dc;border-radius:16px;background:var(--p-panel);box-shadow:var(--p-shadow)}
-.filters-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-.filters-title{font-size:14px;font-weight:850}
-.filters-hint{margin-left:6px;color:var(--p-ink-3);font-size:11px;font-weight:600}
-.filter-reset{border:0;background:transparent;color:#64766a;font-size:11px;font-weight:750;padding:5px 2px}
-.filter-reset:hover{text-decoration:underline}
-.filter-controls{display:grid;grid-template-columns:minmax(220px,1.1fr) minmax(0,2fr);gap:12px;align-items:start}
-.search-box{display:flex;align-items:center;gap:8px;height:39px;padding:0 11px;border:1px solid #e0e6dc;border-radius:11px;background:#fbfcf8;color:var(--p-ink-3)}
-.search-box .search-symbol{font-size:17px;color:var(--p-sage)}
-.search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--p-ink);font-size:12px}
+/* 검색·필터 — 카드 박스 없이 할인·맛집과 같은 칩·검색바 톤 */
+.filters{background:#f8f9f3;border-bottom:1px solid var(--p-line)}
+.filters-in{max-width:1360px;margin:0 auto;padding:9px 18px 7px;display:flex;flex-direction:column;gap:7px}
+.filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-box{flex:1 1 260px;min-width:0;max-width:430px;display:flex;align-items:center;gap:8px;height:38px;padding:0 11px;border:1px solid #dde4da;border-radius:11px;background:#fffefa;color:var(--p-ink-3)}
+.search-box .search-symbol{font-size:16px;color:var(--p-sage)}
+.search-box input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--p-ink);font-size:12.5px}
 .search-box input::placeholder{color:#99a399}
-.filter-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:7px}
-.filter-group{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
-.chip{min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 11px;border:1px solid #d9e2d7;border-radius:999px;background:#fbfcf8;color:#526559;font-size:11px;font-weight:750;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .12s}
+.filter-grid{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.chip{min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:6px 12px;border:1px solid #dbe3d8;border-radius:999px;background:#fffefa;color:#526559;font-size:12.5px;font-weight:750;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,transform .12s}
 .chip:hover:not(:disabled){border-color:#8da997;background:#f2f7f1}
 .chip:active:not(:disabled){transform:scale(.98)}
 .chip[aria-pressed="true"]{border-color:var(--p-sage-dark);background:var(--p-sage-dark);color:#fff}
-.chip.chip-all[aria-pressed="true"]{background:#edf3eb;color:var(--p-sage-dark);border-color:#cbd9c9}
 .chip:disabled{cursor:not-allowed;color:#9aa39a;border-style:dashed;background:#f6f7f3}
 .chip .chip-mark{font-size:12px;font-weight:900}
-.filter-subfilters{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:8px 9px;border:1px solid #dce8df;border-radius:12px;background:#edf4ef}
+.filter-reset{margin-left:auto;border:1px solid transparent;border-radius:9px;background:transparent;color:#5f7263;font-size:11.5px;font-weight:750;padding:6px 9px}
+.filter-reset:hover{background:#eef2e9}
+.filter-subfilters{width:100%;display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;border:1px solid #dfe8db;border-radius:11px;background:#f1f5ec}
 .filter-subfilters[hidden]{display:none}
 .filter-sub-label{flex:0 0 100%;display:flex;justify-content:space-between;gap:10px;color:#4f6657;font-size:10px;font-weight:800}
 .filter-sub-label small{color:#85938a;font-weight:600}
-.filter-subfilters .chip{min-height:29px;padding:5px 9px;font-size:10px}
+.filter-subfilters .chip{min-height:29px;padding:5px 10px;font-size:11px}
 .charger-filter-options{display:flex;flex-wrap:wrap;gap:6px}.charger-unknown{padding:6px 8px;color:#7f8b81;font-size:10px;font-weight:700}
-.data-availability{margin:8px 1px 0;color:#7c897f;font-size:10px;line-height:1.45}
-.results-heading{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:15px 2px 10px}
-.results-summary{color:#7b887f;font-size:10px;text-align:left}
-.parking-layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(330px,.88fr);gap:14px;align-items:stretch}
-.map-card{position:relative;min-width:0;height:min(70vh,760px);min-height:470px;overflow:hidden;border:1px solid #d9e4da;border-radius:18px;background:#e7efe7;box-shadow:var(--p-shadow)}
+.data-availability{margin:1px 0 0;color:#7c897f;font-size:10.5px;line-height:1.45}
+.results-heading{display:flex;justify-content:flex-start;align-items:center;gap:10px;margin:0 2px 9px}
+.results-summary{color:#7b887f;font-size:11px;text-align:left}
+.parking-layout{display:grid;grid-template-columns:minmax(340px,420px) minmax(0,1fr);gap:14px;align-items:start}
+.map-card{position:relative;min-width:0;height:min(72vh,780px);min-height:470px;overflow:hidden;border:1px solid #d9e4da;border-radius:18px;background:#e7efe7;box-shadow:var(--p-shadow)}
 #parking-map{position:absolute;inset:0;width:100%;height:100%;background:#edf1e8}
 #parking-map .maplibregl-canvas{outline:none}
 #parking-map .maplibregl-ctrl-attrib{font-size:9px;color:#40594b;background:rgba(255,254,250,.85)}
@@ -73,7 +68,7 @@ button{cursor:pointer}
 .legend-dot{width:9px;height:9px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #8ca395;background:#4d8177}
 .legend-dot.free{background:#668b67}.legend-dot.paid{background:#4d8177}.legend-dot.ev{background:#d0a454}
 .map-status{position:absolute;right:12px;bottom:28px;z-index:800;max-width:45%;padding:7px 9px;border-radius:9px;background:#fffefaed;color:#6a7a6d;font-size:9px;text-align:right;line-height:1.35}
-.side-panel{min-width:0;display:flex;flex-direction:column;gap:12px;max-height:min(70vh,760px);overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
+.side-panel{min-width:0;display:flex;flex-direction:column;gap:12px;max-height:min(72vh,780px);overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
 .detail-card,.list-card{border:1px solid #e0e6dc;border-radius:16px;background:var(--p-panel);box-shadow:var(--p-shadow)}
 .detail-card{padding:14px 15px}
 .detail-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
@@ -128,60 +123,43 @@ button{cursor:pointer}
 .popup-badge{padding:4px 6px;border-radius:999px;background:#edf4ec;color:#506951;font-size:9px;font-weight:750}
 .leaflet-control-zoom a{color:#405b49!important}
 @media(max-width:900px){
-  .modes-in{gap:4px;padding:0 12px}
-  .mode{padding:7px 7px;gap:4px;font-size:12px}
-  .mode-e{width:18px;height:18px;font-size:11px}
-  .park-hero{padding-top:16px}
-  .filter-controls{grid-template-columns:1fr;gap:8px}
-  .parking-layout{grid-template-columns:minmax(0,1.3fr) minmax(285px,.9fr)}
-  .map-card,.side-panel{height:68vh;max-height:720px;min-height:430px}
+  .park-hero{padding-top:10px}
+  .park-stats{justify-content:flex-start}
+  .parking-layout{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .map-card{order:-1;width:100%}
+  .map-card,.side-panel{height:auto;max-height:none;min-height:0}
 }
+
 @media(max-width:640px){
-  .park-stamp{padding:6px 10px 0}
-  .modes{padding:5px 0 6px}
-  .modes-in{gap:3px;padding:0 8px}
-  .mode{min-height:38px;padding:6px 3px;gap:3px;font-size:10.5px}
-  .mode-e{width:16px;height:16px;border-radius:6px;font-size:10px}
-  .park-hero{grid-template-columns:1fr;align-items:start;gap:8px;padding:14px 12px 13px}
-  .park-hero h1{font-size:26px}
-  .park-hero .sub{font-size:11px}
-  .coverage-pill{justify-self:start;padding:7px 9px;font-size:10px}
-  .parking-main{padding:10px 10px 24px}
-  .filters{padding:11px 10px}
-  .filters-head{margin-bottom:7px}
-  .filters-hint{display:block;margin:2px 0 0;font-size:9px}
-  .filters-title-wrap{display:flex;flex-direction:column;align-items:flex-start}
+  .park-hero{gap:9px;padding:9px 12px 11px}
+  .park-hero .sub{font-size:11.5px}
+  .park-srcbar{font-size:10.5px;gap:5px}
+  .park-stats{gap:5px}
+  .park-stat{padding:4px 9px;font-size:10.5px}
+  .filters-in{padding:8px 12px 6px}
+  .filter-row{gap:6px}
+  .search-box{flex:1 1 100%;max-width:none;height:36px}
   .filter-grid{gap:6px}
-  .chip{min-height:31px;padding:6px 9px;font-size:10px}
-  .filter-subfilters .chip{min-height:27px;padding:4px 8px;font-size:9px}
-  .data-availability{font-size:9px}
-  .results-heading{margin:11px 2px 7px}
-  .results-summary{font-size:9px}
-  .parking-layout{grid-template-columns:1fr;gap:10px}
-  .map-card{height:44vh;min-height:315px;max-height:440px;border-radius:15px}
-  .side-panel{height:auto;max-height:none;overflow:visible;gap:10px}
+  .chip{min-height:32px;padding:6px 10px;font-size:11.5px}
+  .filter-subfilters .chip{min-height:27px;padding:4px 8px;font-size:10.5px}
+  .filter-reset{margin-left:0;padding:5px 2px}
+  .data-availability{font-size:10px}
+  .parking-main{padding:9px 10px 24px}
+  .results-heading{margin:0 2px 8px}
+  .results-summary{font-size:10px}
+  .map-card{height:44vh;min-height:300px;max-height:440px;border-radius:15px}
   .detail-card{padding:12px}
   .detail-card h2{font-size:16px}
   .result-list{max-height:360px;min-height:140px}
   .data-notes{grid-template-columns:1fr;gap:8px;margin-top:10px}
-  .map-status{right:9px;bottom:64px;max-width:52%;font-size:8px}
+  .map-status{right:9px;bottom:62px;max-width:52%;font-size:8px}
   .map-toolbar{top:9px;left:50px;right:9px}
-  .map-legend{left:9px;bottom:26px;font-size:8.5px}
+  .map-legend{left:9px;bottom:28px;font-size:8.5px}
   .park-footer{padding:0 12px 18px}
 }
 @media(max-width:360px){
-  .modes-in{gap:2px;padding:0 6px}
-  .mode{padding:6px 2px;gap:2px;font-size:9.5px}
-  .mode-e{width:15px;height:15px;font-size:9px}
-  .park-hero h1{font-size:24px}
-  .chip{padding:6px 7px;font-size:9.5px}
+  .chip{padding:6px 9px;font-size:11px}
   .map-status{display:none}
-}
-
-/* 작은 화면에서도 네 지도 탭 이름을 줄이지 않고 두 줄로 표시 */
-@media(max-width:640px){
-  .mode{white-space:normal}
-  .mode-t{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;text-align:center}
 }
 
 
@@ -214,7 +192,7 @@ button{cursor:pointer}
   .result-fee{font-size:9px}
 }
 @media(min-width:641px){
-  .side-panel{display:grid;grid-template-rows:minmax(0,1.55fr) minmax(180px,.85fr);height:min(70vh,760px);max-height:min(70vh,760px);overflow:hidden}
+  .side-panel{display:grid;grid-template-rows:minmax(0,auto) minmax(190px,1fr);height:min(72vh,780px);max-height:min(72vh,780px);overflow:hidden}
   .detail-card{min-height:0;overflow-y:auto;scrollbar-color:#bdcbbd transparent;scrollbar-width:thin}
   .list-card{min-height:0}
 }

@@ -15,7 +15,7 @@
 /* Keep all page-title text at the same visual scale below the shared navigation. */
 .banner h1.unified-page-title,
 .park-hero h1.unified-page-title,
-.hero h1.unified-page-title {
+.benefit-banner h1.unified-page-title {
   color: #31483a; font-family: inherit; font-size: clamp(23px, 2.8vw, 34px);
   line-height: 1.22; font-weight: 850; letter-spacing: -.045em;
   word-break: keep-all;
@@ -47,7 +47,7 @@
   .mode-t { white-space: nowrap; line-height: 1.1; }
   .banner h1.unified-page-title,
   .park-hero h1.unified-page-title,
-  .hero h1.unified-page-title { font-size: 24px; line-height: 1.24; }
+  .benefit-banner h1.unified-page-title { font-size: 24px; line-height: 1.24; }
 }
 @media (max-width: 360px) {
   .unified-brand { padding-right: 10px; padding-left: 10px; gap: 6px; }

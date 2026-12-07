@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=20261207-2">
-<link rel="stylesheet" href="site.css?v=20261207-4">
+<link rel="stylesheet" href="style.css?v=20261207-3">
+<link rel="stylesheet" href="site.css?v=20261207-5">
 </head>
 <body>
 
@@ -78,6 +78,15 @@
 </section>
 
 <main class="wrap">
+  <section class="list-panel">
+    <div class="resultline">
+      <p id="resultLine" aria-live="polite">불러오는 중…</p>
+    </div>
+    <div id="list" class="list"></div>
+    <div class="more"><button id="more" type="button" hidden>더 보기</button></div>
+    <p class="foot">교육청 공개 학원·교습소 정보와 행안부 체육시설업 인허가 자료를 바탕으로 한 교육기관 지도입니다.</p>
+  </section>
+
   <section class="map-panel">
     <div id="map" role="application" aria-label="교육기관 지도"></div>
     <button id="btnLocate" class="locate map-locate" type="button" title="현재 내 위치로 이동">현재 내 위치</button>
@@ -87,15 +96,6 @@
       <span><i class="dot dot--art"></i>예술</span>
     </div>
     <div class="map-hint" id="mapHint" aria-live="polite" hidden></div>
-  </section>
-
-  <section class="list-panel">
-    <div class="resultline">
-      <p id="resultLine" aria-live="polite">불러오는 중…</p>
-    </div>
-    <div id="list" class="list"></div>
-    <div class="more"><button id="more" type="button" hidden>더 보기</button></div>
-    <p class="foot">교육청 공개 학원·교습소 정보와 행안부 체육시설업 인허가 자료를 바탕으로 한 교육기관 지도입니다.</p>
   </section>
 </main>
 
