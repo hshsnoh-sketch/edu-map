@@ -1,6 +1,35 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ8F4ZRRYD"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WZ8F4ZRRYD');
+</script>
+<!-- GA4 이벤트: 전화(tel:)·길찾기(네이버·카카오 지도) 클릭. 실패해도 화면 동작에는 영향 없음 -->
+<script>
+  (function () {
+    try {
+      document.addEventListener('click', function (e) {
+        var el = e.target;
+        if (!el || !el.closest || typeof gtag !== 'function') return;
+        var a = el.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('tel:') === 0) {
+          gtag('event', 'tel_click');
+        } else if (href.indexOf('map.naver.com') > -1 || href.indexOf('map.kakao.com') > -1) {
+          gtag('event', 'directions_click', {
+            target: href.indexOf('map.naver.com') > -1 ? 'naver' : 'kakao'
+          });
+        }
+      }, true);
+    } catch (err) {}
+  })();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2e9">

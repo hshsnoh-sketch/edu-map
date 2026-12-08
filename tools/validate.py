@@ -194,12 +194,16 @@ def check_copy():
         err('localStorage 저장 없음')
 
     # 외부 CDN 금지 (로컬 자산만). 단, 상단 지도 탭은 자산이 아니라 다른 지도로 가는 링크다.
+    # 예외: GA4 측정 태그(G-WZ8F4ZRRYD) — 화면 모양에 쓰이지 않는 분석 스크립트라 CDN이 죽어도 지도는 그대로 뜬다.
     SIBLING = 'https://hshsnoh-sketch.github.io/good---price---map/'
+    GA_TAG = 'https://www.googletagmanager.com/gtag/js?id=G-WZ8F4ZRRYD'
     for m in re.finditer(r'(?:src|href)="(https?://[^"]+)"', html):
         url = m.group(1)
         if 'openstreetmap.org' in url or url.startswith('data:'):
             continue
         if url.startswith(SIBLING):
+            continue
+        if url == GA_TAG:
             continue
         err('외부 자산 참조: ' + url)
 

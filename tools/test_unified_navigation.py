@@ -29,6 +29,22 @@ LINKED = {'index.html': [GPM, GPM + '?mode=tasty', './', './parking.html', './me
           'parking.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', './medical.html', GPM + 'benefits/', ENTRIES],
           'medical.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', './medical.html', GPM + 'benefits/', ENTRIES]}
 
+ANALYTICS_HOSTS = ('www.googletagmanager.com', 'www.google-analytics.com',
+                   'region1.google-analytics.com', 'analytics.google.com')
+
+
+def route_request(route):
+    """로컬 파일만 실제로 받고, GA4 측정 요청은 빈 응답으로 대신한다.
+
+    외부 요청을 abort하면 브라우저가 net::ERR_FAILED를 콘솔 오류로 남긴다.
+    """
+    host = urlparse(route.request.url).hostname or ''
+    if host in ('127.0.0.1', 'localhost'):
+        return route.continue_()
+    if host in ANALYTICS_HOSTS:
+        return route.fulfill(status=204, body='')
+    return route.abort()
+
 
 def serve():
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=ROOT)
@@ -52,8 +68,7 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={'width': 1440, 'height': 900}, locale='ko-KR')
-            page.route('**/*', lambda route: route.continue_()
-                       if urlparse(route.request.url).hostname in ('127.0.0.1', 'localhost') else route.abort())
+            page.route('**/*', route_request)
             for rel in PAGES:
                 page.set_viewport_size({'width': 1440, 'height': 900})
                 page.goto(f'http://127.0.0.1:{PORT}/{rel}', wait_until='domcontentloaded')
