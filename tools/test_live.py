@@ -49,10 +49,14 @@ def main():
         st = page.evaluate("""() => {
           const t = document.querySelector('#tabs').getBoundingClientRect();
           const h = document.querySelector('h1').getBoundingClientRect();
+          const sub = document.querySelector('.sub').getBoundingClientRect();
+          const src = document.querySelector('.srcbar').getBoundingClientRect();
           return {
             title: document.title,
             h1: document.querySelector('h1').innerText,
             tabsTop: t.top, h1Top: h.top, tabsBottom: t.bottom,
+            subTop: sub.top, srcbarTop: src.top, srcbarBottom: src.bottom,
+            controlsTop: document.querySelector('.controls').getBoundingClientRect().top,
             modesBottom: document.querySelector('.modes').getBoundingClientRect().bottom,
             nAll: document.querySelector('#nAll').innerText,
             nStudy: document.querySelector('#nStudy').innerText,
@@ -73,6 +77,13 @@ def main():
         check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
         # 2026-12-11 v3.20부터 지도 탭 → 공통 제목 → 분류 탭 순서 (test_app.py와 같은 기준)
         check(st['modesBottom'] <= st['h1Top'] + 1 and st['h1Top'] <= st['tabsTop'] + 1, '지도 탭 → 제목 → 분류 탭 순서')
+        # 2026-12-11 v3.22: 분류 탭은 '기준' 줄 아래(필터바 바로 위)
+        check(st['h1Top'] < st['subTop'] < st['srcbarTop'] < st['tabsTop']
+              and st['tabsBottom'] <= st['controlsTop'] + 1,
+              f"제목 → 설명 → 기준 → 분류 탭 → 필터바 순서 "
+              f"({st['h1Top']:.0f}/{st['subTop']:.0f}/{st['srcbarTop']:.0f}/{st['tabsTop']:.0f}/{st['controlsTop']:.0f})")
+        check(6 <= st['tabsTop'] - st['srcbarBottom'] <= 16 and 6 <= st['controlsTop'] - st['tabsBottom'] <= 16,
+              f"기준·칩·필터바 사이 간격 ({st['tabsTop'] - st['srcbarBottom']:.0f}px / {st['controlsTop'] - st['tabsBottom']:.0f}px)")
         check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '탭 건수 3,009/1,900/410/699')
         check('3,009곳' in st['result'], f"결과 줄: {st['result']}")
         check(st['sw'] <= st['cw'] + 1, f"가로 넘침 없음 ({st['sw']}/{st['cw']})")
@@ -117,8 +128,12 @@ def main():
         ms = m.evaluate("""() => {
           const t = document.querySelector('#tabs').getBoundingClientRect();
           const h = document.querySelector('h1').getBoundingClientRect();
+          const sub = document.querySelector('.sub').getBoundingClientRect();
+          const src = document.querySelector('.srcbar').getBoundingClientRect();
           const mp = document.querySelector('#map').getBoundingClientRect();
           return {tabsBottom: t.bottom, h1Top: h.top, tabsTop: t.top, mapTop: mp.top, mapH: mp.height,
+                  subTop: sub.top, srcbarTop: src.top, srcbarBottom: src.bottom,
+                  controlsTop: document.querySelector('.controls').getBoundingClientRect().top,
                   modesBottom: document.querySelector('.modes').getBoundingClientRect().bottom,
                   sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
                   pins: document.querySelectorAll('.leaflet-marker-icon').length,
@@ -129,6 +144,12 @@ def main():
         }""")
         print('2 모바일:', json.dumps(ms, ensure_ascii=False))
         check(ms['modesBottom'] <= ms['h1Top'] + 1 and ms['h1Top'] <= ms['tabsTop'] + 1, '모바일: 지도 탭 → 제목 → 분류 탭 순서')
+        check(ms['h1Top'] < ms['subTop'] < ms['srcbarTop'] < ms['tabsTop']
+              and ms['tabsBottom'] <= ms['controlsTop'] + 1,
+              f"모바일: 제목 → 설명 → 기준 → 분류 탭 → 필터바 순서 "
+              f"({ms['h1Top']:.0f}/{ms['subTop']:.0f}/{ms['srcbarTop']:.0f}/{ms['tabsTop']:.0f}/{ms['controlsTop']:.0f})")
+        check(6 <= ms['tabsTop'] - ms['srcbarBottom'] <= 16 and 6 <= ms['controlsTop'] - ms['tabsBottom'] <= 16,
+              f"모바일: 기준·칩·필터바 사이 간격 ({ms['tabsTop'] - ms['srcbarBottom']:.0f}px / {ms['controlsTop'] - ms['tabsBottom']:.0f}px)")
         check(ms['sw'] <= ms['cw'] + 1, f"모바일: 가로 넘침 없음 ({ms['sw']}/{ms['cw']})")
         check(ms['pins'] > 0, f"모바일 핀 {ms['pins']}")
         check(ms['segRows'] == 1 and ms['segFits'], '모바일 지역 세그먼트 한 줄·글자 잘림 없음')

@@ -81,6 +81,9 @@ def main():
             st = page.evaluate("""() => {
               const tabs = document.querySelector('#tabs').getBoundingClientRect();
               const h1 = document.querySelector('h1').getBoundingClientRect();
+              const sub = document.querySelector('.sub').getBoundingClientRect();
+              const src = document.querySelector('.srcbar').getBoundingClientRect();
+              const ctr = document.querySelector('.controls').getBoundingClientRect();
               const modes = [...document.querySelectorAll('.modes .mode')];
               const map = document.querySelector('#map').getBoundingClientRect();
               const loc = document.querySelector('#btnLocate').getBoundingClientRect();
@@ -91,6 +94,8 @@ def main():
               return {
                 title: document.title, h1: document.querySelector('h1').innerText,
                 tabsTop: tabs.top, tabsBottom: tabs.bottom, h1Top: h1.top,
+                h1Bottom: h1.bottom, subTop: sub.top, srcbarTop: src.top, srcbarBottom: src.bottom,
+                controlsTop: ctr.top,
                 nAll: document.querySelector('#nAll').innerText,
                 nStudy: document.querySelector('#nStudy').innerText,
                 nSport: document.querySelector('#nSport').innerText,
@@ -138,6 +143,14 @@ def main():
             check(st['title'].startswith('천안·아산 내 아이 교육지도'), '문서 제목')
             check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
             check(st['modesBottom'] <= st['h1Top'] + 1 and st['h1Top'] <= st['tabsTop'] + 1, '상단 지도 탭 → 공통 제목 → 분류 탭 순서로 표시')
+            # 2026-12-11 v3.22: 분류 탭을 제목 바로 아래에서 '기준' 줄 아래(필터바 바로 위)로 이동
+            check(st['h1Bottom'] <= st['subTop'] + 1 and st['subTop'] < st['srcbarTop']
+                  and st['srcbarTop'] < st['tabsTop'] and st['tabsBottom'] <= st['controlsTop'] + 1,
+                  f"PC 제목 → 설명 → 기준 → 분류 탭 → 필터바 순서 "
+                  f"({st['h1Top']:.0f}/{st['subTop']:.0f}/{st['srcbarTop']:.0f}/{st['tabsTop']:.0f}/{st['controlsTop']:.0f})")
+            # 위아래 간격이 한쪽으로 몰리지 않게 (기준↔칩 6~16px, 칩↔필터바 6~16px)
+            check(6 <= st['tabsTop'] - st['srcbarBottom'] <= 16 and 6 <= st['controlsTop'] - st['tabsBottom'] <= 16,
+                  f"PC 기준·칩·필터바 사이 간격 ({st['tabsTop'] - st['srcbarBottom']:.0f}px / {st['controlsTop'] - st['tabsBottom']:.0f}px)")
             GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
             check(st['modes'] == ['할인', '맛집', '학원', '주차', '병원·약국', '혜택', '응모'], f"지도 탭 순서·라벨: {st['modes']}")
             check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './', GPM + 'parking.html', GPM + 'medical.html', GPM + 'benefits/', GPM + 'entries/'], f"지도 탭 링크: {st['modeHrefs']}")
@@ -307,6 +320,10 @@ def main():
               const loc=document.querySelector('#btnLocate').getBoundingClientRect();
               const modes=[...document.querySelectorAll('.modes .mode')];
               const card=document.querySelector('#list .card').getBoundingClientRect();
+              const h1=document.querySelector('h1').getBoundingClientRect();
+              const sub=document.querySelector('.sub').getBoundingClientRect();
+              const src=document.querySelector('.srcbar').getBoundingClientRect();
+              const tabs=document.querySelector('#tabs').getBoundingClientRect();
               return {sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,
                 mapH:map.height,pins:document.querySelectorAll('.leaflet-marker-icon').length,
                 firstCardTop:card.top, listVisible:card.top < window.innerHeight,
@@ -315,6 +332,10 @@ def main():
                 modeTops:modes.map(x=>Math.round(x.getBoundingClientRect().top)),
                 modeTrunc:modes.map(x=>x.querySelector('.mode-t').scrollWidth-x.querySelector('.mode-t').clientWidth),
                 basis:document.querySelector('.srcbar').innerText.replace(/\\s+/g,' ').trim(),
+                order:[h1.bottom,sub.top,sub.bottom,src.top,src.bottom,tabs.top,tabs.bottom,
+                       document.querySelector('.controls').getBoundingClientRect().top],
+                tabRows:new Set([...document.querySelectorAll('#tabs .tab')].map(x=>Math.round(x.getBoundingClientRect().top))).size,
+                tabFits:[...document.querySelectorAll('#tabs .tab')].every(x=>x.scrollWidth<=x.clientWidth+1),
                 noSort:!document.querySelector('#sort')&&!document.querySelector('#nearNote'),
                 dong:!!document.querySelector('#dongSelect'),
                 seg:(() => {
@@ -340,6 +361,12 @@ def main():
             check(ms['listVisible'], f"모바일 첫 화면에 학원 목록 노출 (첫 카드 y={ms['firstCardTop']:.0f} / 화면 높이 844)")
             check(ms['locateInMap'] and ms['locateRight'] and ms['locateTop'], '모바일 현재 위치 버튼이 지도 우측 상단')
             check(len(set(ms['modeTops'])) == 1 and max(ms['modeTrunc']) <= 1, '모바일 지도 탭 한 줄·글자 잘림 없음')
+            o = ms['order']
+            check(o[0] <= o[1] + 1 and o[2] < o[3] and o[4] < o[5] and o[6] <= o[7] + 1,
+                  f"모바일 제목 → 설명 → 기준 → 분류 탭 → 필터바 순서 ({[round(x) for x in o]})")
+            check(6 <= o[5] - o[4] <= 16 and 6 <= o[7] - o[6] <= 16,
+                  f"모바일 기준·칩·필터바 사이 간격 ({o[5] - o[4]:.0f}px / {o[7] - o[6]:.0f}px)")
+            check(ms['tabRows'] == 1 and ms['tabFits'], '모바일 분류 탭 한 줄·글자 잘림 없음')
             check(ms['basis'] == '기준 나이스 학원교습소 2026.12' and ms['noSort'] and ms['dong'], '모바일 기준 문구·정렬 제거·동별 선택 확인')
             # 2026-12-11: 혜택 탭과 같은 세그먼트 + 라벨·칩 줄 (페이드 잘림 없이)
             check(ms['seg']['n'] == 4 and ms['seg']['labels'] == ['전체', '천안 서북구', '천안 동남구', '아산'],

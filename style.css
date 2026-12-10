@@ -78,12 +78,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* 상단 여백은 할인·맛집·주차·병원 탭(`.banner-in` / `.park-hero` / `.med-hero`)과 같은 값으로 맞춥니다
    — 제목 '천안·아산 내 아이 교육지도'가 다른 탭 제목과 같은 높이·왼쪽 위치에서 시작합니다. */
-.banner-in{max-width:1360px;margin:0 auto;padding:11px 14px 10px}
+.banner-in{max-width:1360px;margin:0 auto;padding:11px 14px 9px}
 
-/* 분류 탭 — 공통 페이지 제목 아래 */
+/* 분류 탭 — 2026-12-11 v3.22: 공통 페이지 제목이 아니라 '기준' 줄 아래(필터바 바로 위)에 둡니다.
+   배너 맨 아래 요소라서 위 여백은 margin으로만 주고, 아래는 .banner-in의 padding-bottom이 받칩니다. */
 .tabs{
   display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
-  padding:2px 0 8px;margin:8px 0 2px;
+  padding:0;margin:10px 0 0;
 }
 .tabs::-webkit-scrollbar{display:none}
 .tab{
