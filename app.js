@@ -26,7 +26,6 @@
   };
 
   var DATA = null, ITEMS = [], BY_ID = {};
-  var ROW_COUNT = 0;   // 현재 필터 결과 수(더 보기 자동 이어붙임용)
   var map = null, cluster = null, markers = {}, meMarker = null;
 
   // 핀 정보창 — 마커에 매달지 않고 지도에 직접 띄웁니다. (아래 bindPinPopup 설명 참고)
@@ -160,7 +159,6 @@
   function renderList() {
     var rows = view();
     var box = $('list');
-    ROW_COUNT = rows.length;
     $('resultLine').innerHTML = '<b>' + num(rows.length) + '곳</b> · ' +
       (state.tab === '전체' ? '전체 분류' : CAT_ICON[state.tab] + ' ' + state.tab) +
       (state.region === '전체' ? '' : ' · ' + esc(state.region)) +
@@ -419,22 +417,6 @@
     $('more').addEventListener('click', function () {
       state.limit += PAGE; renderList();
     });
-    // 목록 끝이 보이면 다음 60곳을 자동으로 이어 붙입니다.
-    // ('더 보기'를 눌러야만 목록이 이어지던 동작 → 스크롤로 계속 내려가게, 2026-12-10)
-    var moreBusy = false;
-    function autoMore() {
-      var btn = $('more');
-      if (!btn || btn.hidden || moreBusy) return;
-      if (state.limit >= ROW_COUNT) return;
-      var de = document.documentElement;
-      if (de.scrollHeight - (window.scrollY + window.innerHeight) > 420) return;
-      moreBusy = true;
-      state.limit += PAGE;
-      renderList();
-      moreBusy = false;
-    }
-    window.addEventListener('scroll', autoMore, { passive: true });
-    window.addEventListener('resize', autoMore, { passive: true });
     $('list').addEventListener('click', function (e) {
       var c = e.target.closest('[data-id]');
       if (!c) return;
