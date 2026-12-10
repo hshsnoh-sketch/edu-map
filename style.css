@@ -163,7 +163,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .segbtn:hover{color:#33483a}
 .segbtn:focus-visible{outline:2px solid var(--study);outline-offset:2px}
 .segbtn[aria-pressed="true"]{background:#fffefa;color:var(--study);box-shadow:0 1px 4px rgba(52,78,65,.12)}
-.segbtn small{margin-left:5px;font-size:10.5px;font-weight:800;opacity:.7;font-variant-numeric:tabular-nums}
+.segbtn small{margin-left:2px;font-size:10.5px;font-weight:800;opacity:.7;font-variant-numeric:tabular-nums}
 .seg-note{margin:0;min-width:0;color:#87918a;font-size:11px;font-weight:650}
 .fgroup{display:flex;align-items:flex-start;gap:8px;min-width:0}
 .flabel{flex:0 0 auto;width:56px;padding-top:6px;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em}

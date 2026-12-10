@@ -99,7 +99,7 @@
     box.innerHTML = REGIONS.map(function (r) {
       return '<button class="segbtn" data-region="' + esc(r.v) + '" type="button"' +
         ' aria-pressed="' + (state.region === r.v ? 'true' : 'false') + '">' +
-        esc(r.label) + '<small>' + num(regionCount(r.v)) + '</small></button>';
+        esc(r.label) + ' <small>' + num(regionCount(r.v)) + '</small></button>';
     }).join('');
     var note = $('regionNote');
     if (note) {
