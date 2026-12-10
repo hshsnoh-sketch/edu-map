@@ -96,19 +96,17 @@ def main():
                 check(f'{tag} 핀을 누를 수 있음', pin is not None, 'no visible pin')
                 if pin:
                     tap(pin['x'], pin['y'])
-                    page.wait_for_timeout(1000)
+                    # 핀을 누른 직후(300ms) 같은 자리 재탭 — 모바일 고스트 탭으로 정보창이 닫히면 안 됩니다.
+                    page.wait_for_timeout(300)
+                    tap(pin['x'], pin['y'])
+                    page.wait_for_timeout(700)
                     mid = popup_count(page)
-                    page.wait_for_timeout(600)
+                    check(f'{tag} 같은 자리 재탭(고스트 탭)에도 정보창 유지', mid >= 1, mid)
+                    page.wait_for_timeout(500)
                     late = popup_count(page)
-                    check(f'{tag} 핀 탭 1초 뒤 정보창 유지', mid >= 1, mid)
                     check(f'{tag} 핀 탭 1.5초 뒤 정보창 유지', late >= 1, late)
                     check(f'{tag} 정보창에 내용이 보임',
                           len(page.evaluate("() => (document.querySelector('.leaflet-popup-content')||{}).innerText||''").strip()) > 3)
-
-                    # 같은 자리 재탭(고스트 탭)
-                    tap(pin['x'], pin['y'])
-                    page.wait_for_timeout(900)
-                    check(f'{tag} 같은 자리 재탭에도 정보창 유지', popup_count(page) >= 1, popup_count(page))
 
                     # 팝업의 '자세히' → 상세 시트가 열리는지
                     more = page.query_selector('.leaflet-popup-content [data-open]')
@@ -120,15 +118,15 @@ def main():
                         page.evaluate("() => document.getElementById('sheetClose').click()")
                         page.wait_for_timeout(400)
 
-                    # 지도 빈 곳을 누르면 닫힘
+                    # 지도 빈 곳을 누르면 닫힘(정보창·핀·버튼·범례 제외한 지도 면)
                     empty = page.eval_on_selector('#map', """el => {
                         const r = el.getBoundingClientRect();
-                        for (let fy = 0.12; fy <= 0.9; fy += 0.1) {
-                            for (let fx = 0.1; fx <= 0.92; fx += 0.1) {
+                        for (let fy = 0.12; fy <= 0.92; fy += 0.08) {
+                            for (let fx = 0.1; fx <= 0.92; fx += 0.08) {
                                 const x = r.x + r.width * fx, y = r.y + r.height * fy;
                                 const t = document.elementFromPoint(x, y);
                                 if (!t) continue;
-                                if (t.closest('.leaflet-popup, .leaflet-marker-icon, .pin-wrap, .cluster, button, a, .map-legend')) continue;
+                                if (t.closest('.leaflet-popup, .leaflet-marker-icon, .pin-wrap, .cluster, button, a, .map-legend, .legend, .leaflet-control')) continue;
                                 if (t.closest('#map')) return {x: x, y: y};
                             }
                         }

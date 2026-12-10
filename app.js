@@ -26,6 +26,7 @@
   };
 
   var DATA = null, ITEMS = [], BY_ID = {};
+  var ROW_COUNT = 0;   // 현재 필터 결과 수(더 보기 자동 이어붙임용)
   var map = null, cluster = null, markers = {}, meMarker = null;
 
   // 핀 정보창 — 마커에 매달지 않고 지도에 직접 띄웁니다. (아래 bindPinPopup 설명 참고)
@@ -159,6 +160,7 @@
   function renderList() {
     var rows = view();
     var box = $('list');
+    ROW_COUNT = rows.length;
     $('resultLine').innerHTML = '<b>' + num(rows.length) + '곳</b> · ' +
       (state.tab === '전체' ? '전체 분류' : CAT_ICON[state.tab] + ' ' + state.tab) +
       (state.region === '전체' ? '' : ' · ' + esc(state.region)) +
@@ -343,6 +345,16 @@
     map.on('popupclose', function (e) {
       if (!activePopup || !e || e.popup === activePopup.popup) activePopup = null;
     });
+    /* maplibre GL 레이어는 Leaflet이 클릭을 받지 않는 요소(_leaflet_disable_events)라,
+       지도 빈 곳을 누르면 정보창이 닫히는 규칙이 지도 대부분 영역에서 먹지 않았습니다.
+       (지도를 줄이면 GL 레이어가 지도를 다 덮어 현상이 드러남, 2026-12-10) */
+    var glBox = document.querySelector('#map .leaflet-gl-layer');
+    if (glBox) {
+      glBox.addEventListener('click', function () {
+        if (Date.now() - lastPinTapAt < 700) return;   // 핀 누른 직후 고스트 탭 무시
+        map.closePopup();
+      });
+    }
   }
 
   function syncControlsH() {
@@ -407,6 +419,22 @@
     $('more').addEventListener('click', function () {
       state.limit += PAGE; renderList();
     });
+    // 목록 끝이 보이면 다음 60곳을 자동으로 이어 붙입니다.
+    // ('더 보기'를 눌러야만 목록이 이어지던 동작 → 스크롤로 계속 내려가게, 2026-12-10)
+    var moreBusy = false;
+    function autoMore() {
+      var btn = $('more');
+      if (!btn || btn.hidden || moreBusy) return;
+      if (state.limit >= ROW_COUNT) return;
+      var de = document.documentElement;
+      if (de.scrollHeight - (window.scrollY + window.innerHeight) > 420) return;
+      moreBusy = true;
+      state.limit += PAGE;
+      renderList();
+      moreBusy = false;
+    }
+    window.addEventListener('scroll', autoMore, { passive: true });
+    window.addEventListener('resize', autoMore, { passive: true });
     $('list').addEventListener('click', function (e) {
       var c = e.target.closest('[data-id]');
       if (!c) return;

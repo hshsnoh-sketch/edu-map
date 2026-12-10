@@ -246,8 +246,10 @@ def main():
               const map=document.querySelector('#map').getBoundingClientRect();
               const loc=document.querySelector('#btnLocate').getBoundingClientRect();
               const modes=[...document.querySelectorAll('.modes .mode')];
+              const card=document.querySelector('#list .card').getBoundingClientRect();
               return {sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,
                 mapH:map.height,pins:document.querySelectorAll('.leaflet-marker-icon').length,
+                firstCardTop:card.top, listVisible:card.top < window.innerHeight,
                 locateInMap:!!document.querySelector('#btnLocate').closest('.map-panel'),
                 locateRight:loc.right<=map.right+1,locateTop:loc.top>=map.top-1,
                 modeTops:modes.map(x=>Math.round(x.getBoundingClientRect().top)),
@@ -258,7 +260,9 @@ def main():
             }""")
             print('4 모바일:', json.dumps(ms, ensure_ascii=False))
             check(ms['sw'] <= ms['cw'] + 1, f"모바일 가로 넘침 없음 ({ms['sw']}/{ms['cw']})")
-            check(ms['mapH'] >= 280 and ms['pins'] > 0, f"모바일 지도·핀 표시 ({ms['mapH']:.0f}px / {ms['pins']})")
+            check(ms['mapH'] >= 180 and ms['pins'] > 0, f"모바일 지도·핀 표시 ({ms['mapH']:.0f}px / {ms['pins']})")
+            # 2026-12-10: 지도가 첫 화면을 다 덮어 목록이 화면 밖으로 밀리던 문제 → 첫 카드가 첫 화면에 보여야 함
+            check(ms['listVisible'], f"모바일 첫 화면에 학원 목록 노출 (첫 카드 y={ms['firstCardTop']:.0f} / 화면 높이 844)")
             check(ms['locateInMap'] and ms['locateRight'] and ms['locateTop'], '모바일 현재 위치 버튼이 지도 우측 상단')
             check(len(set(ms['modeTops'])) == 1 and max(ms['modeTrunc']) <= 1, '모바일 지도 탭 한 줄·글자 잘림 없음')
             check(ms['basis'] == '기준 나이스 학원교습소 2026.12' and ms['noSort'] and ms['dong'], '모바일 기준 문구·정렬 제거·동별 선택 확인')
