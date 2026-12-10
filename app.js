@@ -355,16 +355,7 @@
     }
   }
 
-  function syncControlsH() {
-    // '지도 크게'(map-large)에서 지도가 시작할 위치 = 공통 머리글 + 지도 탭 + 필터 영역
-    var stamp = document.querySelector('.banner-stamp');
-    var bar = document.querySelector('.modes');
-    var c = document.getElementById('controls');
-    var h = (c ? c.offsetHeight : 150) + (bar ? bar.offsetHeight : 0) + (stamp ? stamp.offsetHeight : 0);
-    document.documentElement.style.setProperty('--controls-h', h + 'px');
-  }
-
-  /* 지도 칸 크기가 바뀌면(필터가 두 줄로 줄바뀜·창 크기·지도 크게) Leaflet에 알려 줍니다. */
+  /* 지도 칸 크기가 바뀌면(필터가 두 줄로 줄바뀜·창 크기) Leaflet에 알려 줍니다. */
   var mapSizeTimer = null;
   function watchMapSize() {
     if (!window.ResizeObserver || !map) return;
@@ -374,20 +365,6 @@
         mapSizeTimer = setTimeout(function () { if (map) map.invalidateSize({ pan: false }); }, 140);
       }).observe($('map'));
     } catch (e) { /* 구형 브라우저는 resize 이벤트로만 처리 */ }
-  }
-
-  /* 모바일 '지도 크게 / 목록 보기' — 할인·맛집 탭과 같은 동작(body.map-large) */
-  function setViewMode(large) {
-    document.body.classList.toggle('map-large', large);
-    var b = $('viewToggle');
-    if (b) {
-      b.textContent = large ? '📋 목록 보기' : '🗺️ 지도 크게';
-      b.setAttribute('aria-pressed', large ? 'true' : 'false');
-    }
-    setTimeout(function () {
-      syncControlsH();
-      if (map) map.invalidateSize();
-    }, 80);
   }
 
   function refresh() {
@@ -505,11 +482,6 @@
         setZoomHint('현재 위치를 가져오지 못했어요 — 브라우저 위치 권한을 확인해 주세요');
       }, { timeout: 8000 });
     });
-    $('viewToggle').addEventListener('click', function () {
-      var toLarge = !document.body.classList.contains('map-large');
-      if (toLarge) window.scrollTo(0, 0);   // 스크롤한 채로 켜도 지도가 머리말 아래에 바로 붙게
-      setViewMode(toLarge);
-    });
   }
 
   function boot() {
@@ -526,9 +498,7 @@
         $('nArt').textContent = num(c['예술']);
         initMap();
         regionChips(); subChips(); tagFilterChips(); bind();
-        syncControlsH();
         watchMapSize();
-        window.addEventListener('resize', function () { syncControlsH(); });
         refresh();
         if (window.L && map) { setTimeout(function () { map.invalidateSize(); }, 120); }
       })
@@ -542,5 +512,5 @@
   else boot();
 
   // 검증 스크립트에서 쓸 수 있도록 최소 노출
-  window.EDU = { state: state, view: view, tags: myTags, TAGSETS: TAGS, openSheet: function (id) { var it = BY_ID[id]; if (it) openSheet(it); }, setViewMode: setViewMode };
+  window.EDU = { state: state, view: view, tags: myTags, TAGSETS: TAGS, openSheet: function (id) { var it = BY_ID[id]; if (it) openSheet(it); } };
 })();

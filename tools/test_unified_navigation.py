@@ -108,21 +108,20 @@ def main():
                       if (!el || !box || !el.offsetParent) return null;
                       const a = el.getBoundingClientRect(), b = box.getBoundingClientRect();
                       const z = document.querySelector('.leaflet-control-zoom');
-                      const f = document.querySelector('#viewToggle');
                       const inter = (x, y) => { if (!y) return 0;
                         const p = y.getBoundingClientRect();
                         return Math.max(0, Math.min(x.right, p.right) - Math.max(x.left, p.left)) *
                                Math.max(0, Math.min(x.bottom, p.bottom) - Math.max(x.top, p.top)); };
                       return {text: el.innerText.trim(), right: Math.round(b.right - a.right),
-                              top: Math.round(a.top - b.top), zoom: inter(a, z), fab: inter(a, f)};
+                              top: Math.round(a.top - b.top), zoom: inter(a, z)};
                     }""", [lsel, msel])
                     check(loc is not None, f'{rel}: 현재 내 위치 버튼 표시')
                     if loc:
                         check(loc['text'] == '현재 내 위치', f'{rel}: 버튼 문구 {loc["text"]}')
                         check(0 <= loc['right'] <= 40 and 0 <= loc['top'] <= 40,
                               f'{rel}: 지도 우측 상단 배치 (우 {loc["right"]}px · 위 {loc["top"]}px)')
-                        check(loc['zoom'] == 0 and loc['fab'] == 0,
-                              f'{rel}: 줌·지도크게 버튼과 겹침 없음 (줌 {loc["zoom"]} · 지도크게 {loc["fab"]})')
+                        check(loc['zoom'] == 0,
+                              f'{rel}: 확대·축소 버튼과 겹침 없음 (줌 {loc["zoom"]})')
                 page.set_viewport_size({'width': 390, 'height': 844})
                 page.wait_for_timeout(120)
                 m = page.evaluate("""() => ({
