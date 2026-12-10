@@ -25,9 +25,10 @@ COLUMNS = {'index.html': ('.list-panel', '.map-panel'), 'parking.html': ('.side-
 LOCATE = {'index.html': ('#btnLocate', '.map-panel'), 'parking.html': ('#locate-me', '.map-card'),
           'medical.html': ('#locate-me', '.map-card')}
 # 페이지별 기대 탭 링크 (할인·맛집은 모드 버튼이라 href 없음)
-LINKED = {'index.html': [GPM, GPM + '?mode=tasty', './', './parking.html', './medical.html', GPM + 'benefits/', ENTRIES],
-          'parking.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', './medical.html', GPM + 'benefits/', ENTRIES],
-          'medical.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', './medical.html', GPM + 'benefits/', ENTRIES]}
+# 2026-12-11: 주차·병원·약국 탭은 edu-map 안의 구버전 사본이 아니라 다른 저장소의 최신 지도로 보낸다.
+LINKED = {'index.html': [GPM, GPM + '?mode=tasty', './', GPM + 'parking.html', GPM + 'medical.html', GPM + 'benefits/', ENTRIES],
+          'parking.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', GPM + 'medical.html', GPM + 'benefits/', ENTRIES],
+          'medical.html': [GPM, GPM + '?mode=tasty', './index.html', GPM + 'parking.html', './medical.html', GPM + 'benefits/', ENTRIES]}
 
 ANALYTICS_HOSTS = ('www.googletagmanager.com', 'www.google-analytics.com',
                    'region1.google-analytics.com', 'analytics.google.com')

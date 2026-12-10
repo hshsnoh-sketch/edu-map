@@ -140,7 +140,7 @@ def main():
             check(st['modesBottom'] <= st['h1Top'] + 1 and st['h1Top'] <= st['tabsTop'] + 1, '상단 지도 탭 → 공통 제목 → 분류 탭 순서로 표시')
             GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
             check(st['modes'] == ['할인', '맛집', '학원', '주차', '병원·약국', '혜택', '응모'], f"지도 탭 순서·라벨: {st['modes']}")
-            check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './', './parking.html', './medical.html', GPM + 'benefits/', GPM + 'entries/'], f"지도 탭 링크: {st['modeHrefs']}")
+            check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './', GPM + 'parking.html', GPM + 'medical.html', GPM + 'benefits/', GPM + 'entries/'], f"지도 탭 링크: {st['modeHrefs']}")
             check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None and st['modeCurrent'][3] is None, '학원 지도 탭이 현재 화면으로 표시')
             check(len(set(st['modeTops'])) == 1 and max(st['modeTrunc']) <= 1, 'PC 지도 탭 한 줄·글자 잘림 없음')
             check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '분류 건수 표시')

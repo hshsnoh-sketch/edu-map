@@ -242,7 +242,7 @@ def check_copy():
         err('최상단 7개 지도 탭 없음(.modes)')
     elif i_tabs >= 0 and i_modes > i_tabs:
         err('7개 지도 탭이 분류 탭보다 아래에 있음')
-    for href in (SIBLING, SIBLING + '?mode=tasty', './', './parking.html', './medical.html',
+    for href in (SIBLING, SIBLING + '?mode=tasty', './', SIBLING + 'parking.html', SIBLING + 'medical.html',
                  SIBLING + 'benefits/', SIBLING + 'entries/'):
         if 'href="%s"' % href not in html:
             err('7개 지도 탭 링크 누락: ' + href)
@@ -268,10 +268,10 @@ def check_copy():
             err('지도 탭 기본 스타일 누락: ' + cls)
     if 'site.css?v=' not in html:
         err('공통 탭 스타일(site.css) 링크 없음')
-    if 'href="./parking.html"' not in html:
-        err('교육 홈에 주차지도 로컬 링크 없음')
-    if 'href="./medical.html"' not in html:
-        err('교육 홈에 병원·약국 로컬 링크 없음')
+    # 2026-12-11: 주차·병원·약국 탭은 다른 저장소의 최신 지도로 보낸다.
+    # edu-map 안의 12월 8일 사본(./parking.html·./medical.html)으로 가면 구버전이 열리므로 로컬 링크는 오류로 본다.
+    if 'href="./parking.html"' in html or 'href="./medical.html"' in html:
+        err('교육 홈이 구버전 주차·병원 사본으로 연결됨(다른 저장소의 최신 지도로 보내야 함)')
     # 병원·약국 탭 데이터·화면
     for required in ('medical.html', 'medical.css', 'medical.js', 'data/medical_cheonansi.json'):
         if not os.path.exists(os.path.join(ROOT, required)):
