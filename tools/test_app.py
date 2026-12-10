@@ -136,6 +136,40 @@ def main():
             check(st['noCoordWarning'], '좌표 비율·출처 주의 문구 미노출')
             check(st['locateOnMap'] and st['locateOutsideSearch'], '현재 위치 버튼이 지도 우측 상단, 검색행에는 없음')
             check(st['dongAfterRegions'] and st['dongRightEdge'], '동별 선택이 지역 칩 뒤 오른쪽 끝에 배치')
+
+            # ── 2026-12-10 v3.19: 할인·맛집 탭과 같은 레이아웃 ──
+            # PC: 문서 전체는 잠기고(스크롤 없음) 왼쪽 학원 목록만 내부 스크롤, 오른쪽 지도는 그대로.
+            lay = page.evaluate("""() => {
+              const lp = document.querySelector('.list-panel');
+              const map = document.querySelector('#map');
+              const before = Math.round(map.getBoundingClientRect().top);
+              lp.scrollTop = 1200;
+              const res = {
+                docScroll: document.documentElement.scrollHeight, vh: window.innerHeight,
+                pageY: window.scrollY,
+                mapTopBefore: before, mapTopAfter: Math.round(map.getBoundingClientRect().top),
+                listScroll: Math.round(lp.scrollTop),
+                listScrollable: lp.scrollHeight > lp.clientHeight + 50,
+                bodyOverflow: getComputedStyle(document.body).overflow,
+                chips: (() => { const cs = [...document.querySelectorAll('#subs .chip')];
+                  const box = document.querySelector('#subs').getBoundingClientRect();
+                  const last = cs[cs.length - 1].getBoundingClientRect();
+                  return {n: cs.length, lastIn: last.right <= box.right + 1 && last.left >= box.left - 1,
+                          rows: new Set(cs.map(c => Math.round(c.getBoundingClientRect().top))).size}; })()
+              };
+              lp.scrollTop = 0;
+              return res;
+            }""")
+            print('5 PC 레이아웃:', json.dumps(lay, ensure_ascii=False))
+            check(lay['docScroll'] <= lay['vh'] + 1 and lay['pageY'] == 0, f"PC 문서 전체 스크롤 없음 ({lay['docScroll']}/{lay['vh']})")
+            check(lay['listScrollable'] and lay['listScroll'] > 0, f"PC 왼쪽 학원 목록 내부 스크롤 ({lay['listScroll']}px)")
+            check(lay['mapTopBefore'] == lay['mapTopAfter'], f"PC 목록을 내려도 오른쪽 지도 고정 ({lay['mapTopBefore']}→{lay['mapTopAfter']})")
+            check(lay['bodyOverflow'] == 'hidden', f"PC 본문 잠금 overflow:hidden ({lay['bodyOverflow']})")
+            check(lay['chips']['lastIn'], f"PC 세부 과목 마지막 칩까지 잘리지 않음 ({lay['chips']['n']}개 · {lay['chips']['rows']}줄)")
+            _subs_txt = page.locator('#subs').inner_text()
+            check('종합·보습' in _subs_txt and '종합보습' not in _subs_txt and '종합(전과목)' not in _subs_txt,
+                  '세부 과목에 종합·보습 하나로 통합 표시')
+
             page.wait_for_timeout(8500)  # 벡터 타일·지명 렌더 완료 후 캡처
             page.screenshot(path=os.path.join(SHOTS, 'education-desktop.png'), full_page=False)
 
@@ -266,6 +300,44 @@ def main():
             check(ms['locateInMap'] and ms['locateRight'] and ms['locateTop'], '모바일 현재 위치 버튼이 지도 우측 상단')
             check(len(set(ms['modeTops'])) == 1 and max(ms['modeTrunc']) <= 1, '모바일 지도 탭 한 줄·글자 잘림 없음')
             check(ms['basis'] == '기준 나이스 학원교습소 2026.12' and ms['noSort'] and ms['dong'], '모바일 기준 문구·정렬 제거·동별 선택 확인')
+            # 2026-12-10 v3.19: 모바일 지도 높이 44dvh 복구 + '지도 크게/목록 보기' 토글
+            check(368 <= ms['mapH'] <= 373, f"모바일 지도 높이 44dvh 복구 ({ms['mapH']:.0f}px / 844)")
+            tog = mobile.evaluate("""() => {
+              const b = document.querySelector('#viewToggle');
+              if (!b) return null;
+              const r = b.getBoundingClientRect();
+              return {shown: r.width > 0 && r.height > 0, label: b.innerText.trim(), top: Math.round(r.top),
+                      inMap: !!b.closest('.map-panel'), scrollable: getComputedStyle(document.body).overflowY !== 'hidden'};
+            }""")
+            check(tog and tog['shown'] and tog['inMap'], f"모바일 '지도 크게' 버튼 표시 {tog}")
+            check(tog and '지도 크게' in tog['label'], f"토글 첫 문구: {tog and tog['label']}")
+            check(tog and tog['scrollable'], '모바일은 body 스크롤(잠금 아님)')
+            mobile.evaluate("window.scrollTo(0, 300)")
+            mobile.wait_for_timeout(300)
+            sticky_top = mobile.evaluate("() => Math.round(document.querySelector('.controls').getBoundingClientRect().top)")
+            check(abs(sticky_top) <= 1, f"스크롤해도 상단 필터바 고정 (top {sticky_top})")
+            mobile.evaluate("window.scrollTo(0, 0)")
+            mobile.click('#viewToggle')
+            mobile.wait_for_timeout(900)
+            big = mobile.evaluate("""() => {
+              const m = document.querySelector('#map').getBoundingClientRect();
+              const c = document.querySelector('#controls').getBoundingClientRect();
+              return {cls: document.body.className, mapTop: Math.round(m.top), mapBottom: Math.round(m.bottom),
+                      mapH: Math.round(m.height), vh: window.innerHeight, ctrlBottom: Math.round(c.bottom),
+                      label: document.querySelector('#viewToggle').innerText.trim(),
+                      list: getComputedStyle(document.querySelector('.list-panel')).display};
+            }""")
+            print('6 모바일 지도 크게:', json.dumps(big, ensure_ascii=False))
+            check('map-large' in big['cls'] and big['list'] == 'none', "'지도 크게' → 목록 접힘(body.map-large)")
+            check(big['mapTop'] <= big['ctrlBottom'] + 2 and big['mapBottom'] >= big['vh'] - 2 and big['mapH'] > 500,
+                  f"'지도 크게'에서 지도가 필터 아래~화면 끝을 채움 ({big['mapTop']}~{big['mapBottom']}, {big['mapH']}px)")
+            check('목록 보기' in big['label'], f"토글 문구 바뀜: {big['label']}")
+            mobile.click('#viewToggle')
+            mobile.wait_for_timeout(800)
+            back = mobile.evaluate("""() => ({cls: document.body.className, mapH: Math.round(document.querySelector('#map').getBoundingClientRect().height),
+              label: document.querySelector('#viewToggle').innerText.trim()})""")
+            check(back['cls'] == '' and 368 <= back['mapH'] <= 373 and '지도 크게' in back['label'],
+                  f"'목록 보기'로 복귀 ({back['mapH']}px · {back['label']})")
             mobile.wait_for_timeout(8500)  # 모바일 벡터 타일·지명 렌더 완료 후 캡처
             mobile.screenshot(path=os.path.join(SHOTS, 'education-mobile.png'), full_page=False)
             mobile.click('.card')
