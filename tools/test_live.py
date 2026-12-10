@@ -53,15 +53,17 @@ def main():
             title: document.title,
             h1: document.querySelector('h1').innerText,
             tabsTop: t.top, h1Top: h.top, tabsBottom: t.bottom,
+            modesBottom: document.querySelector('.modes').getBoundingClientRect().bottom,
             nAll: document.querySelector('#nAll').innerText,
             nStudy: document.querySelector('#nStudy').innerText,
             nSport: document.querySelector('#nSport').innerText,
             nArt: document.querySelector('#nArt').innerText,
             result: document.querySelector('#resultLine').innerText,
             pins: document.querySelectorAll('.leaflet-marker-icon').length,
+            seg: [...document.querySelectorAll('#regions .segbtn')].map(b => b.innerText.replace(/\s+/g,' ').trim()),
+            segRows: new Set([...document.querySelectorAll('#regions .segbtn')].map(b => Math.round(b.getBoundingClientRect().top))).size,
+            dongInSearch: !!document.querySelector('.search-row #dongSelect'),
             sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-            nCoord: document.querySelector('#nCoord').innerText,
-            nTotalSrc: document.querySelector('#nTotalSrc').innerText,
             mapTiles: document.querySelectorAll('.leaflet-tile-loaded').length,
             glCanvas: document.querySelectorAll('#map .maplibregl-canvas').length
           };
@@ -69,13 +71,17 @@ def main():
         print('1 데스크톱:', json.dumps(st, ensure_ascii=False))
         check(st['title'].startswith('천안·아산 내 아이 교육지도'), '문서 제목')
         check('천안·아산 내 아이 교육지도' in st['h1'].replace('\n', ' '), '히어로 제목')
-        check(st['tabsBottom'] <= st['h1Top'] + 1, '분류 탭이 제목 위(최상단)')
+        # 2026-12-11 v3.20부터 지도 탭 → 공통 제목 → 분류 탭 순서 (test_app.py와 같은 기준)
+        check(st['modesBottom'] <= st['h1Top'] + 1 and st['h1Top'] <= st['tabsTop'] + 1, '지도 탭 → 제목 → 분류 탭 순서')
         check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '탭 건수 3,009/1,900/410/699')
         check('3,009곳' in st['result'], f"결과 줄: {st['result']}")
         check(st['sw'] <= st['cw'] + 1, f"가로 넘침 없음 ({st['sw']}/{st['cw']})")
         check(st['pins'] > 0, f"지도 핀 {st['pins']}")
         check(st['mapTiles'] > 0 or st['glCanvas'] > 0, f"지도 바탕 (래스터 타일 {st['mapTiles']} · 벡터 캔버스 {st['glCanvas']})")
-        check(st['nCoord'] == '2,953' and st['nTotalSrc'] == '3,009', f"좌표 표기 {st['nCoord']}/{st['nTotalSrc']}")
+        # 2026-12-11 v3.21: 지역은 혜택 탭과 같은 알약형 세그먼트(1행), 동별 선택은 검색행(2행)
+        check(st['seg'] == ['전체 3,009', '천안 서북구 1,479', '천안 동남구 643', '아산 887'] and st['segRows'] == 1,
+              f"지역 세그먼트 4칸·건수 {st['seg']}")
+        check(st['dongInSearch'], '동별 선택이 검색행에 있음')
         page.screenshot(path=os.path.join(SHOTS, 'edu-map-live-desktop.png'))
 
         page.click('[data-tab="운동"]')
@@ -112,14 +118,21 @@ def main():
           const t = document.querySelector('#tabs').getBoundingClientRect();
           const h = document.querySelector('h1').getBoundingClientRect();
           const mp = document.querySelector('#map').getBoundingClientRect();
-          return {tabsBottom: t.bottom, h1Top: h.top, mapTop: mp.top, mapH: mp.height,
+          return {tabsBottom: t.bottom, h1Top: h.top, tabsTop: t.top, mapTop: mp.top, mapH: mp.height,
+                  modesBottom: document.querySelector('.modes').getBoundingClientRect().bottom,
                   sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
-                  pins: document.querySelectorAll('.leaflet-marker-icon').length};
+                  pins: document.querySelectorAll('.leaflet-marker-icon').length,
+                  segRows: new Set([...document.querySelectorAll('#regions .segbtn')].map(b => Math.round(b.getBoundingClientRect().top))).size,
+                  segFits: [...document.querySelectorAll('#regions .segbtn')].every(b => b.scrollWidth <= b.clientWidth + 1),
+                  more: !document.querySelector('#subsMore').hidden,
+                  mask: getComputedStyle(document.querySelector('#subs')).maskImage};
         }""")
         print('2 모바일:', json.dumps(ms, ensure_ascii=False))
-        check(ms['tabsBottom'] <= ms['h1Top'] + 1, '모바일: 탭이 제목 위')
+        check(ms['modesBottom'] <= ms['h1Top'] + 1 and ms['h1Top'] <= ms['tabsTop'] + 1, '모바일: 지도 탭 → 제목 → 분류 탭 순서')
         check(ms['sw'] <= ms['cw'] + 1, f"모바일: 가로 넘침 없음 ({ms['sw']}/{ms['cw']})")
         check(ms['pins'] > 0, f"모바일 핀 {ms['pins']}")
+        check(ms['segRows'] == 1 and ms['segFits'], '모바일 지역 세그먼트 한 줄·글자 잘림 없음')
+        check(ms['mask'] in ('none', '') and ms['more'], "모바일 세부 과목 칩 페이드 없음·'›' 손잡이 표시")
         m.screenshot(path=os.path.join(SHOTS, 'edu-map-live-mobile.png'), full_page=False)
         ctx2.close()
         b.close()

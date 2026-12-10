@@ -11,7 +11,7 @@
 - **가로 페이드 잘림 제거** — 430px 이하에서 칩 줄에 걸려 있던 `mask-image` 페이드(글자가 흐려지며 잘리던 표시)를 없앴습니다. 세부 과목 17개를 모바일에서 모두 줄바꿈하면 5줄·181px가 되어 첫 화면 목록 노출(390×844)과 지도 44dvh를 지킬 수 없어(측정: 첫 카드 y=982) **한 줄 가로 스크롤은 유지**하고, 넘칠 때만 오른쪽에 `›` 손잡이를 두어 남은 칩이 있음을 알립니다(끝까지 넘기면 사라짐). 첫 카드는 오히려 834 → 816px로 조금 올라왔습니다.
 - **푸터 우선순위 통일** — `footer.css`의 `.site-footer-btn` 선택자를 `good-price-map/footer.css`와 같은 `.site-footer .site-footer-btn`으로 맞췄습니다(두 파일 내용 동일).
 - **검색어 지우기(✕) 버튼** — `.search-clear`의 `display:grid`가 `[hidden]`을 이겨 검색어가 없어도 ✕가 늘 보이던 것을 `[hidden]{display:none}`으로 바로잡았습니다.
-- **점검** — `validate.py` 통과, `test_app.py`(세그먼트 4칸·라벨·건수·한 줄, 모바일 페이드 없음·`›` 손잡이·첫 카드 노출 검사 추가, 지역 선택 셀렉터 갱신)·`test_unified_navigation.py`·`test_footer_app.py`·`test_pin_popup.py`·`test_parking_app.py`·`test_medical_app.py` 전부 통과, 1440×900·390×844·768·430·360·320 스크린샷 육안 확인(가로 넘침 0), 콘솔 오류 0.
+- **점검** — `validate.py` 통과, `test_app.py`(세그먼트 4칸·라벨·건수·한 줄, 모바일 페이드 없음·`›` 손잡이·첫 카드 노출 검사 추가, 지역 선택 셀렉터 갱신)·`test_unified_navigation.py`·`test_footer_app.py`·`test_pin_popup.py`·`test_parking_app.py`·`test_medical_app.py`·`test_live.py` 전부 통과, 1440×900·390×844·768·430·360·320 스크린샷 육안 확인(가로 넘침 0), 라이브 200·자산 200·콘솔 오류 0. `test_live.py`에 남아 있던 `#nCoord`·`#nTotalSrc`(v3.19에서 제거)와 '분류 탭이 제목 위'(v3.20에서 순서 변경) 낡은 검사도 현재 화면 기준으로 고쳤습니다.
 
 ## v3.20에서 달라진 점 (2026-12-11)
 
