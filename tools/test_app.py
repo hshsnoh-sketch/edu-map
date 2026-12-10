@@ -84,8 +84,9 @@ def main():
               const modes = [...document.querySelectorAll('.modes .mode')];
               const map = document.querySelector('#map').getBoundingClientRect();
               const loc = document.querySelector('#btnLocate').getBoundingClientRect();
-              const reg = document.querySelector('.fgroup[aria-label="지역"]');
+              const reg = document.querySelector('#regions').getBoundingClientRect();
               const dong = document.querySelector('#dongSelect').getBoundingClientRect();
+              const search = document.querySelector('.search-row').getBoundingClientRect();
               const full = document.body.innerText;
               return {
                 title: document.title, h1: document.querySelector('h1').innerText,
@@ -113,7 +114,23 @@ def main():
                   loc.right <= map.right + 1 && loc.top >= map.top - 1,
                 locateOutsideSearch: !document.querySelector('.search-row').contains(document.querySelector('#btnLocate')),
                 dongAfterRegions: document.querySelector('#dongSelect').compareDocumentPosition(document.querySelector('#regions')) & Node.DOCUMENT_POSITION_PRECEDING,
-                dongRightEdge: dong.right <= reg.getBoundingClientRect().right + 1,
+                // 2026-12-11: 지역은 칩 대신 혜택 탭과 같은 알약형 세그먼트(1행)로, 동별 선택은 검색행(2행) 오른쪽으로
+                seg: (() => {
+                  const s = [...document.querySelectorAll('#regions .segbtn')];
+                  const rows = new Set(s.map(b => Math.round(b.getBoundingClientRect().top)));
+                  return {
+                    n: s.length,
+                    labels: s.map(b => b.childNodes[0].textContent.trim()),
+                    counts: s.map(b => { const c = b.querySelector('small'); return c ? c.textContent.trim() : ''; }),
+                    countsShown: s.map(b => { const c = b.querySelector('small'); return c ? getComputedStyle(c).display !== 'none' : false; }),
+                    pressed: s.map(b => b.getAttribute('aria-pressed')),
+                    rows: rows.size,
+                    aboveSearch: reg.bottom <= search.top + 1,
+                    fitsWidth: s.every(b => { const r = b.getBoundingClientRect(); return r.width > 0 && b.scrollWidth <= b.clientWidth + 1; })
+                  };
+                })(),
+                dongInSearch: !!document.querySelector('.search-row #dongSelect'),
+                dongRightEdge: dong.right <= document.querySelector('.controls-in').getBoundingClientRect().right - 1,
                 searchPlace: document.querySelector('#q').placeholder
               };
             }""")
@@ -135,7 +152,16 @@ def main():
             check(st['noFeeText'], '화면에 수강료·교습비 표기 없음')
             check(st['noCoordWarning'], '좌표 비율·출처 주의 문구 미노출')
             check(st['locateOnMap'] and st['locateOutsideSearch'], '현재 위치 버튼이 지도 우측 상단, 검색행에는 없음')
-            check(st['dongAfterRegions'] and st['dongRightEdge'], '동별 선택이 지역 칩 뒤 오른쪽 끝에 배치')
+            # 2026-12-11: 지역은 혜택 탭과 같은 알약형 세그먼트로 통일 (칩 → 세그먼트)
+            check(st['seg']['n'] == 4 and st['seg']['labels'] == ['전체', '천안 서북구', '천안 동남구', '아산'],
+                  f"PC 지역 세그먼트 4칸·라벨 {st['seg']['labels']}")
+            check(st['seg']['pressed'] == ['true', 'false', 'false', 'false'], f"PC 세그먼트 기본 '전체' 선택 {st['seg']['pressed']}")
+            check(st['seg']['aboveSearch'] and st['seg']['rows'] == 1, 'PC 지역 세그먼트가 검색행 위 한 줄')
+            check(st['seg']['countsShown'] == [True] * 4 and st['seg']['counts'][0] == '3,009'
+                  and st['seg']['counts'][1] == f"{count_where(lambda i: i.get('gu') == '천안 서북구'):,}",
+                  f"PC 세그먼트 지역별 건수 {st['seg']['counts']}")
+            check(st['seg']['fitsWidth'], 'PC 세그먼트 글자 잘림 없음')
+            check(st['dongAfterRegions'] and st['dongInSearch'] and st['dongRightEdge'], '동별 선택이 검색행 오른쪽 끝에 배치')
 
             # ── 2026-12-10 v3.19: 할인·맛집 탭과 같은 레이아웃 ──
             # PC: 문서 전체는 잠기고(스크롤 없음) 왼쪽 학원 목록만 내부 스크롤, 오른쪽 지도는 그대로.
@@ -290,7 +316,22 @@ def main():
                 modeTrunc:modes.map(x=>x.querySelector('.mode-t').scrollWidth-x.querySelector('.mode-t').clientWidth),
                 basis:document.querySelector('.srcbar').innerText.replace(/\\s+/g,' ').trim(),
                 noSort:!document.querySelector('#sort')&&!document.querySelector('#nearNote'),
-                dong:!!document.querySelector('#dongSelect')};
+                dong:!!document.querySelector('#dongSelect'),
+                seg:(() => {
+                  const s=[...document.querySelectorAll('#regions .segbtn')];
+                  return {n:s.length, labels:s.map(b=>b.childNodes[0].textContent.trim()),
+                    rows:new Set(s.map(b=>Math.round(b.getBoundingClientRect().top))).size,
+                    countsShown:s.some(b=>{const c=b.querySelector('small');return c&&getComputedStyle(c).display!=='none';}),
+                    fits:s.every(b=>b.scrollWidth<=b.clientWidth+1),
+                    pressed:s.filter(b=>b.getAttribute('aria-pressed')==='true').length};
+                })(),
+                subs:(() => { const b=document.querySelector('#subs');
+                  const more=document.querySelector('#subsMore');
+                  return {mask:getComputedStyle(b).maskImage||getComputedStyle(b).webkitMaskImage,
+                    overflow:b.scrollWidth>b.clientWidth+8, moreShown:more?!more.hidden:false,
+                    rows:new Set([...b.querySelectorAll('.chip')].map(c=>Math.round(c.getBoundingClientRect().top))).size,
+                    tagMask:getComputedStyle(document.querySelector('#tagFilter')).maskImage}; })()
+              };
             }""")
             print('4 모바일:', json.dumps(ms, ensure_ascii=False))
             check(ms['sw'] <= ms['cw'] + 1, f"모바일 가로 넘침 없음 ({ms['sw']}/{ms['cw']})")
@@ -300,6 +341,15 @@ def main():
             check(ms['locateInMap'] and ms['locateRight'] and ms['locateTop'], '모바일 현재 위치 버튼이 지도 우측 상단')
             check(len(set(ms['modeTops'])) == 1 and max(ms['modeTrunc']) <= 1, '모바일 지도 탭 한 줄·글자 잘림 없음')
             check(ms['basis'] == '기준 나이스 학원교습소 2026.12' and ms['noSort'] and ms['dong'], '모바일 기준 문구·정렬 제거·동별 선택 확인')
+            # 2026-12-11: 혜택 탭과 같은 세그먼트 + 라벨·칩 줄 (페이드 잘림 없이)
+            check(ms['seg']['n'] == 4 and ms['seg']['labels'] == ['전체', '천안 서북구', '천안 동남구', '아산'],
+                  f"모바일 지역 세그먼트 4칸·라벨 {ms['seg']['labels']}")
+            check(ms['seg']['rows'] == 1 and ms['seg']['fits'] and ms['seg']['pressed'] == 1,
+                  f"모바일 세그먼트 한 줄·글자 잘림 없음 (\"전체\" 선택 {ms['seg']['pressed']}칸)")
+            check(not ms['seg']['countsShown'], '모바일에서는 세그먼트 건수 배지를 숨깁니다')
+            check(ms['subs']['mask'] in ('none', ''), f"모바일 세부 과목 칩에 가로 페이드 없음 ({ms['subs']['mask']})")
+            check(ms['subs']['rows'] == 1, f"모바일 세부 과목 칩 한 줄 유지 ({ms['subs']['rows']}줄)")
+            check(ms['subs']['overflow'] and ms['subs']['moreShown'], "모바일 세부 과목 칩이 넘길 때 '›' 손잡이 표시")
             # 2026-12-10 v3.19: 모바일 지도 높이 44dvh 복구
             check(368 <= ms['mapH'] <= 373, f"모바일 지도 높이 44dvh ({ms['mapH']:.0f}px / 844)")
             # 2026-12-11: 주차·병원·약국 탭처럼 지도 위에는 '현재 내 위치' 버튼만 남깁니다.

@@ -85,14 +85,28 @@
   }
 
   /* ── 칩 그리기 ── */
+  var REGIONS = [
+    { v: '전체', label: '전체' },
+    { v: '천안 서북구', label: '천안 서북구' },
+    { v: '천안 동남구', label: '천안 동남구' },
+    { v: '아산시', label: '아산' }
+  ];
+  function regionCount(r) {
+    return (r === '전체') ? ITEMS.length : ITEMS.filter(function (i) { return i.gu === r; }).length;
+  }
   function regionChips() {
-    var regions = ['전체', '천안 서북구', '천안 동남구', '아산시'];
     var box = $('regions');
-    box.innerHTML = regions.map(function (r) {
-      var c = (r === '전체') ? ITEMS.length : ITEMS.filter(function (i) { return i.gu === r; }).length;
-      return '<button class="chip' + (state.region === r ? ' is-on' : '') + '" data-region="' + esc(r) + '" type="button">' +
-        esc(r) + '<small>' + num(c) + '</small></button>';
+    box.innerHTML = REGIONS.map(function (r) {
+      return '<button class="segbtn" data-region="' + esc(r.v) + '" type="button"' +
+        ' aria-pressed="' + (state.region === r.v ? 'true' : 'false') + '">' +
+        esc(r.label) + '<small>' + num(regionCount(r.v)) + '</small></button>';
     }).join('');
+    var note = $('regionNote');
+    if (note) {
+      note.textContent = (state.region === '전체')
+        ? '천안·아산 전체 ' + num(ITEMS.length) + '곳'
+        : state.region + ' ' + num(regionCount(state.region)) + '곳';
+    }
     var dongs = ITEMS.filter(function (i) { return state.region === '전체' || i.gu === state.region; })
       .map(function (i) { return i.dong; }).filter(Boolean)
       .filter(function (d, i, a) { return a.indexOf(d) === i; })
@@ -115,6 +129,16 @@
         esc(s) + '<small>' + num(cnt[s]) + '</small></button>';
     }).join('');
     $('subs').innerHTML = html;
+    syncSubsMore();
+  }
+
+  /* 모바일에서 세부 과목 칩이 한 줄을 넘칠 때만 오른쪽 '›' 안내를 보입니다.
+     (가로 페이드로 글자를 흐리게 자르던 표시를 없앤 대신 두는 손잡이) */
+  function syncSubsMore() {
+    var box = $('subs'), more = $('subsMore');
+    if (!box || !more) return;
+    var rest = box.scrollWidth - box.clientWidth - box.scrollLeft;
+    more.hidden = !(rest > 8);
   }
 
   function tagFilterChips() {
@@ -126,7 +150,7 @@
     });
     var tags = Object.keys(mine);
     if (!tags.length) {
-      box.innerHTML = '<span class="chip-hint">아직 체크한 태그가 없어요 — 카드를 열어 성향 태그를 눌러 보세요</span>';
+      box.innerHTML = '<span class="chip-hint">카드를 열어 성향 태그를 눌러 보세요</span>';
       return;
     }
     box.innerHTML = tags.sort(function (a, b) { return mine[b] - mine[a]; }).map(function (t) {
@@ -404,6 +428,13 @@
       state.sub = b.getAttribute('data-sub');
       subChips(); refresh();
     });
+    // 세부 과목 칩 줄을 한 화면씩 옆으로 넘기는 안내 버튼(모바일) + 넘김/창 크기에 따른 표시 갱신
+    $('subsMore').addEventListener('click', function () {
+      var box = $('subs');
+      box.scrollBy({ left: Math.max(160, Math.round(box.clientWidth * 0.7)), behavior: 'smooth' });
+    });
+    $('subs').addEventListener('scroll', syncSubsMore, { passive: true });
+    window.addEventListener('resize', syncSubsMore);
     $('tagFilter').addEventListener('click', function (e) {
       var b = e.target.closest('[data-tag]');
       if (!b) return;

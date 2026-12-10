@@ -53,9 +53,9 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=20261211-1">
+<link rel="stylesheet" href="style.css?v=20261211-2">
 <link rel="stylesheet" href="site.css?v=20261208-4">
-<link rel="stylesheet" href="footer.css?v=20261210-1">
+<link rel="stylesheet" href="footer.css?v=20261211-1">
 </head>
 <body>
 
@@ -93,6 +93,13 @@
 
 <section class="controls" id="controls">
   <div class="controls-in">
+    <!-- 1행: 지역 세그먼트 (혜택 탭과 같은 알약형 선택바) -->
+    <div class="filter-row">
+      <div class="seg" id="regions" role="group" aria-label="지역"></div>
+      <p class="seg-note" id="regionNote"></p>
+    </div>
+
+    <!-- 2행: 검색창 + 동별 선택 -->
     <div class="search-row">
       <div class="search">
         <span class="search-ico" aria-hidden="true">🔎</span>
@@ -100,24 +107,22 @@
                placeholder="학원·교습소 이름, 과목, 동네로 찾기" aria-label="검색">
         <button id="qClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>✕</button>
       </div>
+      <select id="dongSelect" class="dong-select" aria-label="동별 선택">
+        <option value="전체">동별 전체</option>
+      </select>
     </div>
 
-    <div class="filters">
-      <div class="fgroup" role="group" aria-label="지역">
-        <span class="flabel">지역</span>
-        <div class="chips" id="regions"></div>
-        <select id="dongSelect" class="dong-select" aria-label="동별 선택">
-          <option value="전체">동별 전체</option>
-        </select>
-      </div>
-      <div class="fgroup" role="group" aria-label="세부 과목">
-        <span class="flabel">세부 과목</span>
+    <!-- 3행~: 라벨 + 줄바꿈 칩 -->
+    <div class="fgroup" role="group" aria-label="세부 과목">
+      <span class="flabel">세부 과목</span>
+      <div class="chips-wrap">
         <div class="chips" id="subs"></div>
+        <button class="chips-more" id="subsMore" type="button" aria-label="세부 과목 더 보기" hidden>›</button>
       </div>
-      <div class="fgroup" role="group" aria-label="내가 체크한 성향 태그">
-        <span class="flabel">성향 태그</span>
-        <div class="chips" id="tagFilter"></div>
-      </div>
+    </div>
+    <div class="fgroup" role="group" aria-label="내가 체크한 성향 태그">
+      <span class="flabel">성향 태그</span>
+      <div class="chips" id="tagFilter"></div>
     </div>
   </div>
 </section>
@@ -188,7 +193,7 @@
 
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
-<script type="module" src="app.js?v=20261211-1"></script>
+<script type="module" src="app.js?v=20261211-2"></script>
 <script>
 window.MAP_SITE = {
   page: '학원',

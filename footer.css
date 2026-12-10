@@ -40,7 +40,7 @@
   white-space: nowrap;
   pointer-events: none;
 }
-.site-footer-btn {
+.site-footer .site-footer-btn {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -62,12 +62,12 @@
   -webkit-tap-highlight-color: transparent;
   transition: background .15s ease, border-color .15s ease;
 }
-.site-footer-btn:hover { background: #eaf0e6; border-color: #dbe5d6; }
-.site-footer-btn:active { background: #e1eade; }
-.site-footer-btn:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
+.site-footer .site-footer-btn:hover { background: #eaf0e6; border-color: #dbe5d6; }
+.site-footer .site-footer-btn:active { background: #e1eade; }
+.site-footer .site-footer-btn:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
 @media (max-width: 400px) {
   .site-footer-in { padding: 2px 6px; }
-  .site-footer-btn { min-height: 32px; padding: 0 5px; }
+  .site-footer .site-footer-btn { min-height: 32px; padding: 0 5px; }
 }
 
 /* ── 공통 창(모달) ───────────────────────────────────────────── */

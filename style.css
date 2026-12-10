@@ -141,6 +141,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   border:0;background:#e8eee7;color:var(--ink-2);border-radius:50%;
   width:22px;height:22px;font-size:11px;line-height:1;display:grid;place-items:center;
 }
+/* display:grid가 [hidden]의 기본 숨김을 이기지 않도록 */
+.search-clear[hidden]{display:none}
 .locate{
   flex:0 0 auto;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
   background:#fffefa;font-size:16px;line-height:1;
@@ -150,12 +152,35 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* 2026-12-11: 주차·병원·약국 탭과 같이 지도 위에는 '현재 내 위치' 버튼만 둡니다
    (모바일 전용 '지도 크게/목록 보기' 버튼과 body.map-large 모드를 걷어냄) */
 
-.filters{display:flex;flex-direction:column;gap:6px}
-.fgroup{display:flex;align-items:center;gap:8px;min-width:0}
-.flabel{flex:0 0 auto;width:56px;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em}
+/* 2026-12-11: 혜택 탭과 같은 틀 — 1행 알약형 지역 세그먼트, 2행 검색+동별 선택, 3행~ 라벨+칩 */
+.filter-row{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+.seg{display:inline-flex;gap:2px;padding:3px;border-radius:11px;background:#e9ecdf}
+.segbtn{
+  border:0;border-radius:8px;padding:6px 14px;background:transparent;color:#5a6b60;
+  font-family:inherit;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em;
+  white-space:nowrap;transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.segbtn:hover{color:#33483a}
+.segbtn:focus-visible{outline:2px solid var(--study);outline-offset:2px}
+.segbtn[aria-pressed="true"]{background:#fffefa;color:var(--study);box-shadow:0 1px 4px rgba(52,78,65,.12)}
+.segbtn small{margin-left:5px;font-size:10.5px;font-weight:800;opacity:.7;font-variant-numeric:tabular-nums}
+.seg-note{margin:0;min-width:0;color:#87918a;font-size:11px;font-weight:650}
+.fgroup{display:flex;align-items:flex-start;gap:8px;min-width:0}
+.flabel{flex:0 0 auto;width:56px;padding-top:6px;font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.01em}
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:1px 2px;min-width:0;flex:1 1 auto}
 .chips::-webkit-scrollbar{display:none}
-.dong-select{flex:0 0 auto;max-width:128px;border:1px solid var(--line);background:#fffefa;color:var(--ink-2);border-radius:10px;padding:6px 8px;font:600 12px inherit;white-space:nowrap}
+/* 칩 줄이 한 줄을 넘칠 때만 오른쪽에 붙는 '›' 손잡이 (가로 페이드 대신) */
+.chips-wrap{position:relative;display:flex;align-items:center;gap:4px;min-width:0;flex:1 1 auto}
+.chips-more{
+  flex:0 0 24px;width:24px;height:24px;display:grid;place-items:center;z-index:2;
+  border:1px solid #cfdccc;border-radius:50%;background:#fffefa;
+  color:var(--ink-2);font-size:14px;font-weight:800;line-height:1;
+  box-shadow:0 1px 6px rgba(56,79,59,.16);
+}
+.chips-more:hover{background:#fff;color:var(--study)}
+.chips-more:focus-visible{outline:2px solid var(--study);outline-offset:2px}
+.chips-more[hidden]{display:none}
+.dong-select{flex:0 0 auto;max-width:132px;border:1px solid var(--line);background:#fffefa;color:var(--ink-2);border-radius:10px;padding:6px 8px;font:600 12px inherit;white-space:nowrap}
 .chip{
   flex:0 0 auto;border:1px solid var(--line);background:#fffefa;color:var(--ink-2);
   border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;white-space:nowrap;
@@ -167,7 +192,19 @@ ul,ol{margin:0;padding:0;list-style:none}
 .chip--my{border-color:#ddd3e6}
 .chip--my.is-on{background:var(--art);border-color:var(--art)}
 .chip-hint{font-size:11.5px;color:var(--ink-3);padding:5px 2px;white-space:nowrap}
-@media(max-width:640px){#tagFilter{overflow:visible}.chip-hint{white-space:normal;flex:1 1 100%;line-height:1.45}}
+@media(max-width:640px){
+  .seg{flex:1 1 100%}
+  .segbtn{flex:1 1 0;min-width:0;padding:6px 6px;font-size:12px}
+  .segbtn small{display:none}
+  .seg-note{display:none}
+  .flabel{width:50px;padding-top:5px;font-size:11px;white-space:nowrap}
+  .chips{flex:1 1 0;padding:1px 0}
+  #tagFilter{flex-wrap:wrap;overflow:visible;row-gap:6px}
+  .chip{padding:4px 9px;font-size:11.5px}
+  .chip-hint{white-space:normal;flex:1 1 100%;line-height:1.45;padding:5px 2px}
+  .dong-select{max-width:106px;font-size:11.5px;padding:5px 6px}
+}
+@media(min-width:900px){.chips-more{display:none}}
 
 /* ───────── 레이아웃 ───────── */
 .wrap{flex:1 1 auto;min-height:0;width:100%;max-width:1360px;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:0}
@@ -363,28 +400,13 @@ ul,ol{margin:0;padding:0;list-style:none}
   .mode{font-size:12.5px;padding:7px 8px;gap:5px}
 }
 @media (max-width:540px){
-  .flabel{width:48px}
   .banner h1{font-size:22px}
   /* 2026-12-11: 범례는 다른 지도 탭과 같이 왼쪽 아래 고정 */
   .legend{left:9px;bottom:28px;top:auto;right:auto;transform:none;gap:5px 7px;padding:5px 8px;font-size:9.5px}
 }
 @media (max-width:430px){
-  .chips:not(#tagFilter):not(#regions){
-    -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 16px),transparent 100%);
-    mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 16px),transparent 100%);
-  }
-  .fgroup{flex-wrap:wrap;gap:8px}
-  .flabel{width:54px;padding-top:6px;white-space:nowrap}
-  .chips{flex:1 1 110px}
-  /* 2026-12-11: 지역 칩 줄이 '동별 전체'에 밀려 135px로 눌리며 '천안 서…'처럼 흐려지며 잘리던 문제.
-     '동별 전체' 앞 50px 공백을 없애 칩 줄을 200px까지 넓히고, 칩 좌우 여백을 줄여
-     '전체'·'천안 서북구'가 온전히 보이게 합니다. 행 높이는 그대로라 지도·목록 위치는 변하지 않습니다. */
-  #regions{
-    -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 10px),transparent 100%);
-    mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 10px),transparent 100%);
-  }
-  .chip{padding:5px 9px}
-  .dong-select{order:2;flex:0 0 auto;max-width:none;margin-left:0;font-size:11.5px;padding:5px 8px}
+  /* 2026-12-11: 혜택 탭처럼 알약형 지역 세그먼트 + 라벨·칩 줄로 정리했습니다.
+     가로 페이드(mask-image)로 글자를 흐리게 자르던 표시는 걷어냈습니다. */
   .tabs{gap:4px}
   .modes{padding:6px 0}
   .modes-in{padding:0 8px;gap:4px}
@@ -396,9 +418,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 
 @media (max-width:380px){
-  /* 2026-12-11: 360px급 좁은 폰에서는 지역 칩의 건수 배지 때문에 '천안 서북구 1,4…'처럼 숫자가 잘립니다.
-     지역 칩에한해 배지를 숨기고 이름을 온전히 보여 줍니다(건수는 분류 탭·결과 줄에 그대로 나옴). */
-  #regions .chip small{display:none}
+  /* 2026-12-11: 360px급 좁은 폰에서도 지역 세그먼트 네 칸이 한 줄에 다 들어가게 */
+  .segbtn{font-size:11px;padding:6px 3px}
 }
 
 /* 군집 마커: 분류 색과 섞이지 않도록 세이지 중립색 */
