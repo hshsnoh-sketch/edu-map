@@ -4,15 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2e9">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>편한 주차지도 · 천안·아산 주차장</title>
 <meta name="description" content="천안·아산 공영주차장과 운영자가 확인된 유료 주차장의 위치·면수·공식 요금을 확인하는 편한 주차지도입니다. 좌표가 확인되지 않은 시설은 목록과 상세에서만 안내합니다.">
+<link rel="canonical" href="https://hshsnoh-sketch.github.io/edu-map/parking.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="천안·아산 우리동네 한곳에">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="천안·아산 편한 주차지도 · 공영주차장 요금">
+<meta property="og:description" content="무료·유료·전기차충전소를 함께 골라 천안·아산 공영주차장을 찾아보세요. 운영자가 확인된 시설만 공식 요금을 표시합니다.">
+<meta property="og:url" content="https://hshsnoh-sketch.github.io/edu-map/parking.html">
+<meta property="og:image" content="https://hshsnoh-sketch.github.io/edu-map/assets/og-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="천안·아산 내 아이 교육지도 — 편한 주차지도">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
 <link rel="stylesheet" href="parking.css?v=20261208-3">
 <link rel="stylesheet" href="site.css?v=20261208-4">
+<link rel="stylesheet" href="footer.css?v=20261210-1">
 </head>
 <body>
 <header class="park-banner">
@@ -92,9 +106,43 @@
   </div>
 
 </main>
-<footer class="park-footer">요금·운영시간은 공식 자료와 운영자 안내로 확인한 값이며 자료 기준일이 서로 다를 수 있습니다. 방문 전 최신 안내를 확인해 주세요. · <a href="https://www.data.go.kr/data/15110970/fileData.do" target="_blank" rel="noopener noreferrer">천안도시공사 주차장 현황 CSV ↗</a> · <a href="https://www.cauc.or.kr/_parking/main.asp?no=2" target="_blank" rel="noopener noreferrer">천안도시공사 요금 안내 ↗</a> · <a href="https://parking.cauc.or.kr/views/parkinglot/fee/fee.html" target="_blank" rel="noopener noreferrer">요금·정기권 운영 목록 ↗</a> · <a href="https://www.data.go.kr/data/15140259/fileData.do" target="_blank" rel="noopener noreferrer">아산시 공영주차장 CSV ↗</a> · <a href="https://parking.asanfmc.or.kr/" target="_blank" rel="noopener noreferrer">아산시 주차포털 ↗</a></footer>
+<footer class="site-footer" id="siteFooter">
+  <div class="site-footer-in">
+    <span class="site-footer-copy">© 2026 천안·아산 생활지도</span>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="guide" aria-haspopup="dialog">안내</button>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="feedback" aria-haspopup="dialog">수정·제보</button>
+  </div>
+</footer>
+<script>
+window.MAP_SITE = {
+  page: '주차',
+  guide: {
+    title: '편한 주차지도 안내',
+    subtitle: '요금·운영시간은 공식 자료와 운영자 안내로 확인한 값입니다.',
+    rows: [
+      ['자료', '천안도시공사 공영주차장 현황 2025.07 · 아산시 공영주차장 2025.12 · 공식 요금 2026.12 확인'],
+      ['요금', '운영자·공식 자료로 확인된 시설만 요금을 표시하고, 확인하지 못한 곳은 ‘요금 미확인’으로 둡니다.'],
+      ['실시간', '잔여면·혼잡도는 공식 자료에 없어 제공하지 않습니다.']
+    ],
+    notes: [
+      '자료 기준일이 서로 달라 같은 날에도 요금·운영시간이 다를 수 있습니다. 방문 전 최신 안내를 확인하세요.',
+      '전기차충전소는 운영자가 확인된 곳만 표시하며, 충전기 종류와 현장 이용 가능 여부는 다를 수 있습니다.'
+    ],
+    links: [
+      ['천안도시공사 주차장 현황', 'https://www.data.go.kr/data/15110970/fileData.do'],
+      ['천안도시공사 요금 안내', 'https://www.cauc.or.kr/_parking/main.asp?no=2'],
+      ['요금·정기권 운영 목록', 'https://parking.cauc.or.kr/views/parkinglot/fee/fee.html'],
+      ['아산시 공영주차장', 'https://www.data.go.kr/data/15140259/fileData.do'],
+      ['아산시 주차포털', 'https://parking.asanfmc.or.kr/']
+    ]
+  }
+};
+</script>
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
 <script type="module" src="parking.js?v=20261208-3"></script>
+<script src="footer.js?v=20261210-1" defer></script>
 </body>
 </html>

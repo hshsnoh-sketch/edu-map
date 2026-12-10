@@ -1,0 +1,339 @@
+/* 천안·아산 생활지도 — 맨 아래 한 줄 푸터 + 공통 '안내' · '수정·제보' 창
+   두 저장소(good---price---map, edu-map)에 같은 파일을 둡니다. */
+
+.site-footer {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  padding: 0;
+  background: #f7f8f2;
+  border-top: 1px solid #e3e9df;
+  color: #64756a;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  letter-spacing: -.02em;
+  -webkit-font-smoothing: antialiased;
+}
+.site-footer-in {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.site-footer-copy {
+  font-size: clamp(10px, 2.9vw, 11.5px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: #64756a;
+  white-space: nowrap;
+}
+.site-footer-sep {
+  display: inline-block;
+  padding: 0 1px;
+  color: #b3c0b4;
+  font-size: 10px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.site-footer-btn {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  min-width: 40px;
+  margin: 0;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #3f5a48;
+  font: inherit;
+  font-size: clamp(10px, 2.9vw, 11.5px);
+  font-weight: 850;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .15s ease, border-color .15s ease;
+}
+.site-footer-btn:hover { background: #eaf0e6; border-color: #dbe5d6; }
+.site-footer-btn:active { background: #e1eade; }
+.site-footer-btn:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
+@media (max-width: 400px) {
+  .site-footer-in { padding: 2px 6px; }
+  .site-footer-btn { min-height: 32px; padding: 0 5px; }
+}
+
+/* ── 공통 창(모달) ───────────────────────────────────────────── */
+.site-modal[hidden] { display: none !important; }
+.site-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(30, 42, 34, .46);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  overscroll-behavior: contain;
+}
+.site-modal-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(86dvh, 720px);
+  overflow: hidden;
+  border: 1px solid #dde6d9;
+  border-radius: 18px;
+  background: #fffefa;
+  box-shadow: 0 18px 50px rgba(38, 58, 44, .22);
+  color: #2d3c31;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  letter-spacing: -.02em;
+}
+.site-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 16px 10px;
+  border-bottom: 1px solid #eef1e8;
+}
+.site-modal-head h2 {
+  margin: 0;
+  color: #31483a;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 850;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.site-modal-sub {
+  margin: 4px 0 0;
+  color: #7a887d;
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-weight: 650;
+}
+.site-modal-x {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin: -4px -4px 0 0;
+  border: 1px solid #e3e9de;
+  border-radius: 10px;
+  background: #f7f9f3;
+  color: #4c6253;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.site-modal-x:hover { background: #eef2e9; }
+.site-modal-x:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
+.site-modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 16px 18px;
+  scrollbar-color: #bdcbbd transparent;
+  scrollbar-width: thin;
+}
+
+/* 안내 — 자료 기준 표 */
+.site-guide-table {
+  width: 100%;
+  margin: 0 0 12px;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.site-guide-table th,
+.site-guide-table td {
+  padding: 7px 0;
+  border-bottom: 1px solid #f0f3ea;
+  text-align: left;
+  vertical-align: top;
+}
+.site-guide-table th {
+  width: 84px;
+  padding-right: 10px;
+  color: #4b6153;
+  font-weight: 850;
+  word-break: keep-all;
+}
+.site-guide-table td { color: #5d6d61; word-break: keep-all; }
+.site-guide-table tr:last-child th,
+.site-guide-table tr:last-child td { border-bottom: 0; }
+.site-guide-notes {
+  margin: 4px 0 0;
+  padding: 0 0 0 14px;
+  color: #5d6d61;
+  font-size: 11.5px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.site-guide-notes li { margin: 0 0 5px; }
+.site-guide-notes li::marker { color: #a8b8a9; }
+.site-guide-notes + .site-guide-block-title { margin-top: 13px; }
+.site-guide-table + .site-guide-notes { margin-top: 6px; }
+.site-guide-links {
+  margin: 0 0 4px;
+  color: #7c8b7f;
+  font-size: 11px;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+.site-guide-links a { color: #3f6a52; text-decoration: underline; text-underline-offset: 2px; }
+.site-guide-links a:hover { color: #2f6b53; }
+.site-guide-linksep { padding: 0 3px; color: #bcc8bc; }
+.site-guide-deep {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 6px;
+  padding: 0 12px;
+  border: 1px solid #d9e4d5;
+  border-radius: 10px;
+  background: #f4f8f0;
+  color: #3f5a48;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.site-guide-deep:hover { background: #eaf1e5; }
+.site-guide-block + .site-guide-block { margin-top: 14px; }
+.site-guide-block-title {
+  margin: 0 0 6px;
+  color: #31483a;
+  font-size: 12.5px;
+  font-weight: 850;
+  letter-spacing: -.03em;
+}
+
+/* 수정·제보 — 폼 */
+.site-field { display: block; margin: 0 0 12px; }
+.site-field > span {
+  display: block;
+  margin: 0 0 5px;
+  color: #46594c;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: -.02em;
+}
+.site-field > span em { color: #b4623c; font-style: normal; font-size: 10.5px; margin-left: 3px; font-weight: 800; }
+.site-field-note { color: #8d9a90; font-size: 10.5px; font-weight: 700; margin-left: 3px; }
+.site-field select,
+.site-field input[type="text"],
+.site-field input[type="email"],
+.site-field input[type="tel"],
+.site-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #dbe4d7;
+  border-radius: 10px;
+  background: #fbfcf8;
+  color: #2d3c31;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  letter-spacing: -.02em;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.site-field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235f7263' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 11px;
+  padding-right: 30px;
+}
+.site-field textarea { min-height: 96px; resize: vertical; line-height: 1.55; }
+.site-field select:focus,
+.site-field input:focus,
+.site-field textarea:focus {
+  outline: 0;
+  border-color: #86a88c;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(120, 156, 124, .16);
+}
+.site-field-row { display: flex; gap: 8px; }
+.site-field-row .site-field { flex: 1 1 0; min-width: 0; }
+.site-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.site-count { display: block; margin-top: 4px; color: #93a094; font-size: 10.5px; font-weight: 700; text-align: right; }
+.site-submit {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  margin: 4px 0 0;
+  border: 1px solid #2f6b53;
+  border-radius: 11px;
+  background: #2f6b53;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 850;
+  letter-spacing: -.02em;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.site-submit:hover { background: #2a5f4a; }
+.site-submit:disabled { background: #9fb4a4; border-color: #9fb4a4; cursor: default; }
+.site-submit:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
+.site-status {
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 750;
+  color: #5d6d61;
+  word-break: keep-all;
+}
+.site-status[data-tone="ok"] { padding: 10px 12px; border: 1px solid #cfe1c9; border-radius: 10px; background: #f1f8ed; color: #2f6b53; }
+.site-status[data-tone="err"] { padding: 10px 12px; border: 1px solid #f0d5c8; border-radius: 10px; background: #fdf3ee; color: #a8502f; }
+.site-privacy {
+  margin: 10px 0 0;
+  color: #8d9a90;
+  font-size: 10.5px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.site-done { padding: 6px 0 2px; }
+.site-done strong { display: block; margin: 0 0 6px; color: #2f6b53; font-size: 15px; font-weight: 850; letter-spacing: -.03em; }
+.site-done p { margin: 0 0 4px; color: #5d6d61; font-size: 12.5px; line-height: 1.6; }
+.site-done .site-done-id { color: #8d9a90; font-size: 11px; font-weight: 700; }
+
+body.site-modal-open { overflow: hidden; }
+
+@media (max-width: 420px) {
+  .site-modal { padding: 10px; align-items: flex-end; }
+  .site-modal-card { max-height: 90dvh; border-radius: 18px 18px 14px 14px; }
+  .site-modal-head { padding: 14px 14px 9px; }
+  .site-modal-body { padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .site-guide-table th { width: 72px; padding-right: 8px; font-size: 11.5px; }
+  .site-guide-table td { font-size: 11.5px; }
+}

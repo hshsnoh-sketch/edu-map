@@ -4,15 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2e9">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <title>병원·약국 지도 · 천안·아산 응급실·달빛어린이병원·휴일야간 병의원·심야약국</title>
 <meta name="description" content="천안·아산에서 밤·일요일·공휴일에 문 여는 곳만 모은 병원·약국 지도입니다. 응급실 7곳, 달빛어린이병원 4곳, 일요일·공휴일 진료나 평일 밤 20시 이후 진료가 공식 등록된 병·의원 411곳, 공공심야·휴일지킴이 약국을 E-Gen 자료 기준으로 안내합니다. 방문 전 전화 확인이 필요합니다.">
+<link rel="canonical" href="https://hshsnoh-sketch.github.io/edu-map/medical.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="천안·아산 우리동네 한곳에">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="천안·아산 문 연 병원·약국 (휴일·야간)">
+<meta property="og:description" content="응급실·달빛어린이병원·휴일야간 병의원·심야약국을 한 화면에. 방문 전 전화 확인이 필요합니다.">
+<meta property="og:url" content="https://hshsnoh-sketch.github.io/edu-map/medical.html">
+<meta property="og:image" content="https://hshsnoh-sketch.github.io/edu-map/assets/og-map.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="천안·아산 내 아이 교육지도 — 병원·약국">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="vendor/leaflet/MarkerCluster.Default.css">
 <link rel="stylesheet" href="medical.css?v=20261208-3">
 <link rel="stylesheet" href="site.css?v=20261208-4">
+<link rel="stylesheet" href="footer.css?v=20261210-1">
 </head>
 <body>
 <header class="med-banner">
@@ -130,9 +144,44 @@
     </div>
   </div>
 </main>
-<footer class="med-footer">운영시간은 공식 자료 기준일(2026.12)의 값입니다. 명절·임시휴진으로 달라질 수 있으니 방문 전 전화로 확인해 주세요. · 급성·중증 응급은 119</footer>
+<footer class="site-footer" id="siteFooter">
+  <div class="site-footer-in">
+    <span class="site-footer-copy">© 2026 천안·아산 생활지도</span>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="guide" aria-haspopup="dialog">안내</button>
+    <span class="site-footer-sep" aria-hidden="true">·</span>
+    <button class="site-footer-btn" type="button" data-map-footer="feedback" aria-haspopup="dialog">수정·제보</button>
+  </div>
+</footer>
+<script>
+window.MAP_SITE = {
+  page: '병원·약국',
+  guide: {
+    title: '병원·약국 지도 안내',
+    subtitle: '밤·일요일·공휴일에 문 여는 곳만 담았습니다.',
+    rows: [
+      ['자료', '충남 응급의료지원단 응급의료기관 현황 2026.9 · 응급의료포털 E-Gen 2026.12 · 대한약사회 휴일지킴이약국'],
+      ['범위', '평일 낮에만 여는 병·의원과 일반 약국은 넣지 않았습니다. 응급실·달빛어린이병원·휴일야간 병·의원·심야약국만 담았습니다.'],
+      ['진료과목', '기관 이름에서 확인되는 값만 표시합니다.']
+    ],
+    notes: [
+      '운영시간은 E-Gen·약사회에 등록된 값이라 실제와 다를 수 있습니다. 방문 전 꼭 전화로 확인하세요.',
+      '응급실 병상·대기 여부는 실시간으로 반영되지 않습니다. 위급하면 119에 먼저 신고하세요.',
+      '명절 연휴·임시휴진으로 운영시간이 바뀔 수 있습니다.'
+    ],
+    links: [
+      ['충남 응급의료지원단', 'https://chnet4u.org/?page_id=43'],
+      ['E-Gen 병원 찾기', 'https://www.e-gen.or.kr/egen/search_hospital.do'],
+      ['E-Gen 달빛어린이병원', 'https://www.e-gen.or.kr/moonlight/main.do'],
+      ['휴일지킴이약국', 'https://www.pharm114.or.kr/main/'],
+      ['천안시 보건소', 'https://www.cheonan.go.kr/shealth/sub02_06_01.do']
+    ]
+  }
+};
+</script>
 <script type="module" src="vendor/maplibre/maplibre-leaflet.js"></script>
 <script type="module" src="vendor/leaflet/leaflet.markercluster.js"></script>
 <script type="module" src="medical.js?v=20261208-3"></script>
+<script src="footer.js?v=20261210-1" defer></script>
 </body>
 </html>

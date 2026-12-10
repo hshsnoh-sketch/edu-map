@@ -121,7 +121,14 @@ def check_copy():
     html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     app = open(os.path.join(ROOT, 'app.js'), encoding='utf-8').read()
     css = open(os.path.join(ROOT, 'style.css'), encoding='utf-8').read()
-    blob = html + '\n' + app
+    # 맨 아래 푸터의 '안내' 창 내용은 화면 본문이 아니라 안내 문구라 따로 본다.
+    # (2026-12-10 복원: 출처·주의 안내 + 수강료·운영 여부 변동 면책)
+    footer_block = ''
+    _m = re.search(r'<script>\s*window\.MAP_SITE.*?</script>', html, re.S)
+    if _m:
+        footer_block = _m.group(0)
+    body_html = html.replace(footer_block, '')
+    blob = body_html + '\n' + app
 
     # 제목·배지·부제
     if '<h1 class="unified-page-title">천안·아산 내 아이 교육지도</h1>' not in html:
@@ -147,6 +154,25 @@ def check_copy():
         err('화면 코드에 수강료·교습비 표기 잔여')
     if '좌표 확인' in blob or '2953/3009' in blob or '출처·주의' in blob:
         err('좌표 확인 수치 또는 출처 주의 문구 잔여')
+
+    # 2026-12-10 배포 전 갈무리: 맨 아래 한 줄 푸터 · 공통 안내/제보 창 · 공유 카드
+    if 'class="site-footer"' not in html or 'data-map-footer="guide"' not in html:
+        err('맨 아래 한 줄 푸터(안내) 없음')
+    if 'data-map-footer="feedback"' not in html:
+        err('맨 아래 한 줄 푸터(수정·제보) 없음')
+    if 'footer.js' not in html or 'footer.css' not in html:
+        err('푸터 스크립트·스타일 연결 없음')
+    if not footer_block:
+        err('페이지별 안내 내용(window.MAP_SITE) 없음')
+    else:
+        for need in ('나이스 학원교습소 2026.12', '행안부 체육시설업 인허가', '수강료', '운영 여부'):
+            if need not in footer_block:
+                err('교육지도 안내 창에 빠진 내용: ' + need)
+    if 'og:image' not in html or 'assets/og-map.png' not in html:
+        err('공유 썸네일(og:image) 없음')
+    for rel in ('assets/og-map.png', 'assets/favicon.png', 'footer.js', 'footer.css'):
+        if not os.path.exists(os.path.join(ROOT, rel)):
+            err('배포 자산 없음: ' + rel)
     map_panel = html.find('class="map-panel"')
     locate = html.find('id="btnLocate"')
     if map_panel < 0 or locate < map_panel or 'class="locate map-locate"' not in html:
@@ -204,6 +230,9 @@ def check_copy():
         if url.startswith(SIBLING):
             continue
         if url == GA_TAG:
+            continue
+        # 2026-12-10: 표준 주소 표기(canonical)와 공유 카드(og:image)는 자기 사이트 주소라 자산이 아니다.
+        if url.startswith('https://hshsnoh-sketch.github.io/edu-map/'):
             continue
         err('외부 자산 참조: ' + url)
 
