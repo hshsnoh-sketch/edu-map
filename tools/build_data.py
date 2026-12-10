@@ -53,6 +53,35 @@ def parse_jibun(addr):
         return None
     return city, gu, mm.group(1), mm.group(3), (mm.group(4) or '0')
 
+# ────────────────── 1-1. 동(법정동·읍·면) 판정용 색인 ──────────────────
+# 상가(상권)정보의 법정동명에서 ①법정동 화이트리스트 ②도로명→법정동 색인을 만든다.
+DONG_CTX = {'legal': {}, 'exact': {}, 'bon': {}, 'road': {}}
+DONG_TOKEN = re.compile(r'(?<![가-힣0-9])([가-힣]{1,8}(?:동|읍|면))(?![가-힣0-9])')
+
+def build_dong_context():
+    """① 천안·아산 법정동/읍/면 화이트리스트 ② 도로명주소→법정동 색인(번지·본번·도로 단위)"""
+    legal = collections.defaultdict(collections.Counter)
+    exact = collections.defaultdict(collections.Counter)
+    bon = collections.defaultdict(collections.Counter)
+    roads = collections.defaultdict(collections.Counter)
+    with open(SANG, encoding='utf-8-sig') as f:
+        for row in csv.DictReader(f):
+            d = (row['법정동명'] or '').strip()
+            if row['시군구명'] not in CITIES or not d or not re.search(r'(동|읍|면)$', d):
+                continue
+            reg = region_of(row['도로명주소'])
+            if not reg:
+                continue
+            legal[reg][d] += 1
+            p = parse_road(row['도로명주소'])
+            if not p:
+                continue
+            exact[(reg, p[2], p[3], p[4])][d] += 1
+            bon[(reg, p[2], p[3])][d] += 1
+            roads[(reg, p[2])][d] += 1
+    DONG_CTX.update(legal=dict(legal), exact=dict(exact), bon=dict(bon), road=dict(roads))
+
+
 # ────────────────────────── 2. 상가 좌표 인덱스 ──────────────────────────
 def build_sang_index():
     roads = collections.defaultdict(list)      # (city, road) -> [(bon, bu, lat, lng)]
@@ -208,16 +237,38 @@ def region_of(addr):
     return None
 
 def dong_of(addr, detail=''):
+    """주소 → 법정동·읍·면.
+    아파트·건물 동(401동, 상가동, 토마토타워1동 등)은 법정동 화이트리스트에 없으므로 배제하고,
+    괄호 안 지번 표기 → 시·구 뒤 읍·면/동 → 도로명주소의 법정동 색인 순으로 판정한다."""
     a = ((addr or '') + ' ' + (detail or '')).strip()
-    m = re.search(r'(?:서북구|동남구|아산시)\s+([가-힣0-9]+?(?:읍|면))\s', a)
-    if m:
-        return m.group(1)
+    a = re.split(r'\s*/', a)[0]            # '본주소 / 실습장: …' 형태는 앞(본 주소)만 사용
+    reg = region_of(a) or ''
+    allowed = DONG_CTX['legal'].get(reg, {})
+    # ① 괄호 안 지번 표기 — NEIS 상세주소의 '(모종동, 아파트명)' 포함
     for g in re.findall(r'\(([^)]*)\)', a):
-        mm = re.search(r'(?:^|[,\s])([가-힣0-9]{1,10}동)(?:[,\s)]|$)', g)
-        if mm:
-            return mm.group(1)
-    mm = re.search(r'(?:서북구|동남구|아산시)\s+([가-힣0-9]{1,10}동)\s', a)
-    return mm.group(1) if mm else ''
+        for t in DONG_TOKEN.findall(g):
+            if t in allowed:
+                return t
+    # ② 시·구 바로 뒤의 읍·면, 그다음 동
+    m = re.search(r'(?:서북구|동남구|아산시)\s+([가-힣]{1,6}(?:읍|면))(?=\s|$)', a)
+    if m and m.group(1) in allowed:
+        return m.group(1)
+    m = re.search(r'(?:서북구|동남구|아산시)\s+([가-힣]{1,6}동)(?=\s|$)', a)
+    if m and m.group(1) in allowed:
+        return m.group(1)
+    # ③ 도로명주소 → 법정동 (상가정보 색인): 번지 일치 → 본번 일치 → 도로 전체가 한 동일 때만
+    p = parse_road(addr)
+    if p:
+        for key in ((reg, p[2], p[3], p[4]), (reg, p[2], p[3])):
+            c = DONG_CTX['exact'].get(key) or DONG_CTX['bon'].get(key)
+            if c:
+                return c.most_common(1)[0][0]
+        c = DONG_CTX['road'].get((reg, p[2]))
+        if c:
+            top, n = c.most_common(1)[0]
+            if n / sum(c.values()) >= 0.9:
+                return top
+    return ''
 
 def tel_fmt(t):
     t = re.sub(r'[^0-9]', '', t or '')
@@ -345,7 +396,9 @@ def apply_transform(la, lo, tr):
 
 def main():
     roads, jibun = build_sang_index()
-    print('상가 인덱스: 도로', len(roads), '지번', len(jibun))
+    build_dong_context()
+    print('상가 인덱스: 도로', len(roads), '지번', len(jibun),
+          '법정동', {k: len(v) for k, v in DONG_CTX['legal'].items()})
 
     neis = [r for r in csv.DictReader(open(NEIS, encoding='utf-8-sig')) if r['행정구역명'] in ('천안시', '아산시')]
     sports_raw = []
@@ -496,6 +549,8 @@ def main():
         filled += 1
     print('도로명 보간:', filled)
 
+    nodong = [i for i in items if not i['dong']]
+    print('동 미판정:', len(nodong), [i['addr'] for i in nodong[:5]])
     cnt = collections.Counter(i['cat'] for i in items)
     regions = collections.Counter(i['gu'] for i in items)
     coords = collections.Counter(i['coord'] for i in items)
