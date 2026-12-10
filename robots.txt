@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 천안·아산 내 아이 교육지도 (학원·주차·병원·약국)
+Sitemap: https://hshsnoh-sketch.github.io/edu-map/sitemap.xml
