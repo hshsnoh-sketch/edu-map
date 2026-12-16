@@ -14,7 +14,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = 8262
 PAGES = ['index.html', 'parking.html', 'medical.html']
-LABELS = ['할인', '맛집', '학원', '주차', '병원·약국', '혜택', '응모']
+LABELS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모']
 GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
 EDU = 'https://hshsnoh-sketch.github.io/edu-map/'
 ENTRIES = GPM + 'entries/'
@@ -26,9 +26,9 @@ LOCATE = {'index.html': ('#btnLocate', '.map-panel'), 'parking.html': ('#locate-
           'medical.html': ('#locate-me', '.map-card')}
 # 페이지별 기대 탭 링크 (할인·맛집은 모드 버튼이라 href 없음)
 # 2026-12-11: 주차·병원·약국 탭은 edu-map 안의 구버전 사본이 아니라 다른 저장소의 최신 지도로 보낸다.
-LINKED = {'index.html': [GPM, GPM + '?mode=tasty', './', GPM + 'parking.html', GPM + 'medical.html', GPM + 'benefits/', ENTRIES],
-          'parking.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', GPM + 'medical.html', GPM + 'benefits/', ENTRIES],
-          'medical.html': [GPM, GPM + '?mode=tasty', './index.html', GPM + 'parking.html', './medical.html', GPM + 'benefits/', ENTRIES]}
+LINKED = {'index.html': [GPM, GPM + '?mode=tasty', './', GPM + 'parking.html', GPM + 'fuel.html', GPM + 'medical.html', GPM + 'benefits/', ENTRIES],
+          'parking.html': [GPM, GPM + '?mode=tasty', './index.html', './parking.html', GPM + 'fuel.html', GPM + 'medical.html', GPM + 'benefits/', ENTRIES],
+          'medical.html': [GPM, GPM + '?mode=tasty', './index.html', GPM + 'parking.html', GPM + 'fuel.html', './medical.html', GPM + 'benefits/', ENTRIES]}
 
 ANALYTICS_HOSTS = ('www.googletagmanager.com', 'www.google-analytics.com',
                    'region1.google-analytics.com', 'analytics.google.com')
@@ -134,7 +134,7 @@ def main():
                 })""")
                 check(m['sw'] <= m['cw'] + 1, f'{rel}: 390px 가로 넘침 없음 ({m["sw"]}/{m["cw"]})')
                 check(m['brandTrunc'] <= 1 and m['h1'] == '24px', f'{rel}: 390px 제목 잘림 없음·글꼴 ({m["h1"]})')
-                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 일곱 탭 한 줄·잘림 없음')
+                check(len(set(m['tops'])) == 1 and max(m['trunc'], default=0) <= 1, f'{rel}: 여덟 탭 한 줄·잘림 없음')
                 page.set_viewport_size({'width': 320, 'height': 740})
                 page.wait_for_timeout(120)
                 n = page.evaluate("""() => ({
@@ -144,7 +144,7 @@ def main():
                   brandTrunc: document.querySelector('.unified-brand-title').scrollWidth - document.querySelector('.unified-brand-title').clientWidth
                 })""")
                 check(n['sw'] <= n['cw'] + 1 and n['brandTrunc'] <= 1, f'{rel}: 320px 가로 넘침·제목 잘림 없음')
-                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 일곱 탭 한 줄')
+                check(len(set(n['tops'])) == 1 and max(n['trunc'], default=0) <= 1, f'{rel}: 320px 여덟 탭 한 줄')
             browser.close()
     finally:
         httpd.shutdown()

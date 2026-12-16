@@ -18,7 +18,7 @@
   var FEEDBACK_URL = 'https://agent-talk-webapp.onrender.com/api/map-feedback';
   var CONFIG = window.MAP_SITE || {};
   var GUIDE = CONFIG.guide || {};
-  var TABS = ['할인', '맛집', '학원', '주차', '병원·약국', '응모', '혜택'];
+  var TABS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '응모', '혜택'];
   var KINDS = ['오류 수정', '폐업·변경', '신규 등록 요청', '기타'];
   var COMMON_ROWS = [
     ['접속 통계', 'Google Analytics(GA4) 접속 통계만 봅니다. 이름·전화번호·이메일 같은 개인정보를 수집하지 않습니다.'],
