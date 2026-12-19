@@ -12,10 +12,35 @@ const $ = (selector) => document.querySelector(selector);
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]); }
 function formatSpaces(value) { return value == null || value === '' ? '면수 미확인' : `${NUMBER.format(Number(value) || 0)}면`; }
 function hasRestriction(value) { const text = String(value ?? '').trim(); return Boolean(text && !['0','없음','해당없음','-'].includes(text)); }
-function naverPinUrl(name, lat, lng) {
-  // 최신 네이버 지도 길찾기 URL: 지점 칸은 경도,위도,이름,장소ID,종류 5칸(이름에 쉼표가 들어가면 파싱이 깨져 공백으로 치환).
-  const title = encodeURIComponent(String(name == null ? '' : name).replace(/,/g, ' ').trim() || '위치');
-  return `https://map.naver.com/p/directions/-/${lng},${lat},${title},,/-/car`;
+// 네이버 지도는 바로 길찾기(/p/directions/) 대신 장소 정보가 뜨는 검색(/p/search/)으로 연다.
+// 가게명 + 풀 도로명주소(번지·층·호)로 검색하면 표기가 조금만 달라도 "검색 결과가 없습니다"가 떠서
+// 가게명 + 시(천안/아산) + 읍·면·동(없으면 구)까지만 짧게 붙인다.
+function buildNaverSearchQuery(name, addr, extra) {
+  const clean = (v) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  const nm = clean(name);
+  const addrText = clean(addr);
+  const extraText = clean(extra);
+  const all = [addrText, extraText].filter(Boolean).join(' ');
+  const cityMatch = all.match(/(천안|아산)시/) || all.match(/(천안|아산)/);
+  const city = cityMatch ? cityMatch[1] : '';
+  const dongFrom = (text) => {
+    const re = /(?:^|[\s,(·])([가-힣]{1,4}\d{0,2}[가-힣]{0,2}(?:읍|면|동|리))(?=$|[\s,)·])/g;
+    let m;
+    while ((m = re.exec(text))) {
+      if (!/(상가|시설|아파트|빌딩|근생|주차|호점|아울렛)/.test(m[1])) return m[1];
+    }
+    return '';
+  };
+  const dong = dongFrom(extraText) || dongFrom(addrText);
+  const guMatch = all.match(/(서북구|동남구)/);
+  const tokens = [nm];
+  if (city) tokens.push(city);
+  if (dong) tokens.push(dong);
+  else if (guMatch) tokens.push(guMatch[1]);
+  return tokens.filter(Boolean).join(' ');
+}
+function naverSearchUrl(name, addr, extra) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(buildNaverSearchQuery(name, addr, extra))}`;
 }
 function hasCoordinates(row) { return row?.lat != null && row?.lng != null && row.lat !== '' && row.lng !== '' && Number.isFinite(Number(row.lat)) && Number.isFinite(Number(row.lng)) && Number(row.lat) >= 33 && Number(row.lat) <= 39 && Number(row.lng) >= 124 && Number(row.lng) <= 132; }
 function hasEvStation(row) { return row?.evStationConfirmed === true; }
@@ -115,7 +140,7 @@ function renderDetail(row) {
   const fields = [['지역',region],['공영/민영',category],['운영자',operator],['운영시간',hours],['주차 가능 면수',formatSpaces(row.totalSpaces)],['전기차 정보',evText],['주소',row.address,true],['이용 제한',restriction,true]];
   if (special && special !== String(fee.notice || '').trim() && special !== rawRestriction) fields.push(['특이사항', special, true]);
   fields.push(['지도 좌표', coord, true], ['기준일', basis, true], ['시설별 출처', sourceHtml, true]);
-  const mapsUrl = hasCoordinates(row) ? naverPinUrl(row.name, Number(row.lat), Number(row.lng)) : `https://map.naver.com/p/search/${encodeURIComponent(`${row.name || ''} ${row.address || ''}`)}`;
+  const mapsUrl = naverSearchUrl(row.name, row.address, row.region || '');
   detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(priceLabel(row))}</span></div>${renderFeePanel(row)}<div class="detail-grid">${fields.map(([label,value,wide]) => `<div class="detail-field${wide ? ' wide' : ''}"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value${label === '시설별 출처' ? ' detail-source-value' : ''}">${label === '시설별 출처' ? value : escapeHtml(value)}</span></div>`).join('')}</div><p class="detail-note">${hasEvStation(row) ? `충전기 종류: ${escapeHtml(chargerTypes.length ? chargerTypes.join(' · ') : '충전기 종류 미확인')}. ${escapeHtml(row.evNote || '커넥터 규격과 실시간 상태는 별도 확인해 주세요.')}${chargerSources.length ? ` · 근거 ${chargerSources.map((u) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>`).join(' · ')}` : ''}` : `원본의 전기차 구획 수만으로 충전소를 단정하지 않습니다. ${escapeHtml(row.evNote || '')}`}</p><div class="detail-actions"><a class="detail-action" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기</a></div>`;
 }
 function highlightSelectedRow() { document.querySelectorAll('.result-item').forEach((item) => item.classList.toggle('is-selected', item.dataset.id === state.selectedId)); }

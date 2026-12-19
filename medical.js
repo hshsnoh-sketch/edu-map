@@ -68,20 +68,45 @@ function sortedRows(rows) {
   });
 }
 
-// 좌표가 있으면 텍스트 검색 대신 네이버 좌표 핀·카카오 좌표 길찾기 링크를 쓴다.
-function naverPinUrl(name, lat, lng) {
-  // 최신 네이버 지도 길찾기 URL: 지점 칸은 경도,위도,이름,장소ID,종류 5칸(이름에 쉼표가 들어가면 파싱이 깨져 공백으로 치환).
-  const title = encodeURIComponent(String(name == null ? '' : name).replace(/,/g, ' ').trim() || '위치');
-  return `https://map.naver.com/p/directions/-/${lng},${lat},${title},,/-/car`;
+// 네이버 지도는 바로 길찾기(/p/directions/) 대신 장소 정보가 뜨는 검색(/p/search/)으로 연다.
+// 가게명 + 풀 도로명주소(번지·층·호)로 검색하면 표기가 조금만 달라도 "검색 결과가 없습니다"가 떠서
+// 가게명 + 시(천안/아산) + 읍·면·동(없으면 구)까지만 짧게 붙인다. 카카오는 좌표 길찾기를 쓴다.
+function buildNaverSearchQuery(name, addr, extra) {
+  const clean = (v) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+  const nm = clean(name);
+  const addrText = clean(addr);
+  const extraText = clean(extra);
+  const all = [addrText, extraText].filter(Boolean).join(' ');
+  const cityMatch = all.match(/(천안|아산)시/) || all.match(/(천안|아산)/);
+  const city = cityMatch ? cityMatch[1] : '';
+  const dongFrom = (text) => {
+    const re = /(?:^|[\s,(·])([가-힣]{1,4}\d{0,2}[가-힣]{0,2}(?:읍|면|동|리))(?=$|[\s,)·])/g;
+    let m;
+    while ((m = re.exec(text))) {
+      if (!/(상가|시설|아파트|빌딩|근생|주차|호점|아울렛)/.test(m[1])) return m[1];
+    }
+    return '';
+  };
+  const dong = dongFrom(extraText) || dongFrom(addrText);
+  const guMatch = all.match(/(서북구|동남구)/);
+  const tokens = [nm];
+  if (city) tokens.push(city);
+  if (dong) tokens.push(dong);
+  else if (guMatch) tokens.push(guMatch[1]);
+  return tokens.filter(Boolean).join(' ');
+}
+function naverSearchUrl(name, addr, extra) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(buildNaverSearchQuery(name, addr, extra))}`;
 }
 function mapLinks(row) {
   const name = row.name || '';
   const addr = row.address || '';
-  const query = encodeURIComponent(`${name} ${addr}`);
+  const region = `${row.city || ''} ${row.district || ''}`;
+  const query = encodeURIComponent(buildNaverSearchQuery(name, addr, region));
   const safeName = String(name).replace(/,/g, ' ').trim();
   const coords = hasCoordinates(row);
   return {
-    naver: coords ? naverPinUrl(name, row.lat, row.lng) : `https://map.naver.com/p/search/${query}`,
+    naver: naverSearchUrl(name, addr, region),
     kakao: coords ? `https://map.kakao.com/link/to/${encodeURIComponent(safeName)},${row.lat},${row.lng}` : `https://map.kakao.com/link/search/${query}`,
     tel: row.phone ? `tel:${row.phone.replace(/[^\d+]/g, '')}` : '',
   };

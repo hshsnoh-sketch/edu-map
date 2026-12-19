@@ -218,20 +218,36 @@
       '<div class="pop-act">' + links + '<a href="#" data-open="' + esc(it.id) + '">자세히</a></div>';
   }
 
-  // 좌표가 있으면 텍스트 검색 대신 네이버 좌표 핀 링크를 쓴다(검색 표기 차이로 인한 '결과 없음' 방지).
-  function hasValidCoords(lat, lng) {
-    if (lat === null || lat === undefined || lat === '' || lng === null || lng === undefined || lng === '') return false;
-    var y = Number(lat), x = Number(lng);
-    return isFinite(y) && isFinite(x) && y >= 33 && y <= 39 && x >= 124 && x <= 132;
-  }
-  function naverPinUrl(name, lat, lng) {
-    // 최신 네이버 지도 길찾기 URL: 지점 칸은 경도,위도,이름,장소ID,종류 5칸(이름에 쉼표가 들어가면 파싱이 깨져 공백으로 치환).
-    var title = encodeURIComponent(String(name == null ? '' : name).replace(/,/g, ' ').trim() || '위치');
-    return 'https://map.naver.com/p/directions/-/' + lng + ',' + lat + ',' + title + ',,/-/car';
+  // 네이버 지도는 바로 길찾기(/p/directions/) 대신 장소 정보가 뜨는 검색(/p/search/)으로 연다.
+  // 가게명 + 풀 도로명주소(번지·층·호)로 검색하면 표기가 조금만 달라도 "검색 결과가 없습니다"가 떠서
+  // 가게명 + 시(천안/아산) + 읍·면·동(없으면 구)까지만 짧게 붙인다.
+  function buildNaverSearchQuery(name, addr, extra) {
+    var clean = function (v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); };
+    var nm = clean(name);
+    var addrText = clean(addr);
+    var extraText = clean(extra);
+    var all = [addrText, extraText].filter(function (v) { return !!v; }).join(' ');
+    var cityMatch = all.match(/(천안|아산)시/) || all.match(/(천안|아산)/);
+    var city = cityMatch ? cityMatch[1] : '';
+    var dongFrom = function (text) {
+      var re = /(?:^|[\s,(·])([가-힣]{1,4}\d{0,2}[가-힣]{0,2}(?:읍|면|동|리))(?=$|[\s,)·])/g;
+      var m;
+      while ((m = re.exec(text))) {
+        if (!/(상가|시설|아파트|빌딩|근생|주차|호점|아울렛)/.test(m[1])) return m[1];
+      }
+      return '';
+    };
+    var dong = dongFrom(extraText) || dongFrom(addrText);
+    var guMatch = all.match(/(서북구|동남구)/);
+    var tokens = [nm];
+    if (city) tokens.push(city);
+    if (dong) tokens.push(dong);
+    else if (guMatch) tokens.push(guMatch[1]);
+    return tokens.filter(function (v) { return !!v; }).join(' ');
   }
   function naverUrl(it) {
-    if (hasValidCoords(it.lat, it.lng)) return naverPinUrl(it.n, it.lat, it.lng);
-    return 'https://map.naver.com/p/search/' + encodeURIComponent(it.n + ' ' + it.addr);
+    var extra = (it.gu || '') + ' ' + (it.dong || '');
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(buildNaverSearchQuery(it.n, it.addr, extra));
   }
 
   function setZoomHint(message) {
