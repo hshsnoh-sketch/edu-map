@@ -225,9 +225,9 @@
     return isFinite(y) && isFinite(x) && y >= 33 && y <= 39 && x >= 124 && x <= 132;
   }
   function naverPinUrl(name, lat, lng) {
-    var title = encodeURIComponent(String(name == null ? '' : name).trim() || '위치');
-    var inner = 'https://m.map.naver.com/?lng=' + lng + '&lat=' + lat + '&title=' + title + '&app=N&appMenu=location&menu=location&version=2&pinType=site';
-    return 'https://app.map.naver.com/launchApp/?app=Y&appMenu=location&fallbackUrl=' + encodeURIComponent(inner) + '&lat=' + lat + '&lng=' + lng + '&menu=location&pinType=site&title=' + title + '&version=2';
+    // 최신 네이버 지도 길찾기 URL: 지점 칸은 경도,위도,이름,장소ID,종류 5칸(이름에 쉼표가 들어가면 파싱이 깨져 공백으로 치환).
+    var title = encodeURIComponent(String(name == null ? '' : name).replace(/,/g, ' ').trim() || '위치');
+    return 'https://map.naver.com/p/directions/-/' + lng + ',' + lat + ',' + title + ',,/-/car';
   }
   function naverUrl(it) {
     if (hasValidCoords(it.lat, it.lng)) return naverPinUrl(it.n, it.lat, it.lng);
