@@ -68,11 +68,21 @@ function sortedRows(rows) {
   });
 }
 
+// 좌표가 있으면 텍스트 검색 대신 네이버 좌표 핀·카카오 좌표 길찾기 링크를 쓴다.
+function naverPinUrl(name, lat, lng) {
+  const title = encodeURIComponent(String(name == null ? '' : name).trim() || '위치');
+  const inner = `https://m.map.naver.com/?lng=${lng}&lat=${lat}&title=${title}&app=N&appMenu=location&menu=location&version=2&pinType=site`;
+  return `https://app.map.naver.com/launchApp/?app=Y&appMenu=location&fallbackUrl=${encodeURIComponent(inner)}&lat=${lat}&lng=${lng}&menu=location&pinType=site&title=${title}&version=2`;
+}
 function mapLinks(row) {
-  const query = encodeURIComponent(`${row.name} ${row.address}`);
+  const name = row.name || '';
+  const addr = row.address || '';
+  const query = encodeURIComponent(`${name} ${addr}`);
+  const safeName = String(name).replace(/,/g, ' ').trim();
+  const coords = hasCoordinates(row);
   return {
-    naver: `https://map.naver.com/p/search/${query}`,
-    kakao: `https://map.kakao.com/link/search/${query}`,
+    naver: coords ? naverPinUrl(name, row.lat, row.lng) : `https://map.naver.com/p/search/${query}`,
+    kakao: coords ? `https://map.kakao.com/link/to/${encodeURIComponent(safeName)},${row.lat},${row.lng}` : `https://map.kakao.com/link/search/${query}`,
     tel: row.phone ? `tel:${row.phone.replace(/[^\d+]/g, '')}` : '',
   };
 }

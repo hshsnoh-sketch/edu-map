@@ -12,6 +12,11 @@ const $ = (selector) => document.querySelector(selector);
 function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]); }
 function formatSpaces(value) { return value == null || value === '' ? '면수 미확인' : `${NUMBER.format(Number(value) || 0)}면`; }
 function hasRestriction(value) { const text = String(value ?? '').trim(); return Boolean(text && !['0','없음','해당없음','-'].includes(text)); }
+function naverPinUrl(name, lat, lng) {
+  const title = encodeURIComponent(String(name == null ? '' : name).trim() || '위치');
+  const inner = `https://m.map.naver.com/?lng=${lng}&lat=${lat}&title=${title}&app=N&appMenu=location&menu=location&version=2&pinType=site`;
+  return `https://app.map.naver.com/launchApp/?app=Y&appMenu=location&fallbackUrl=${encodeURIComponent(inner)}&lat=${lat}&lng=${lng}&menu=location&pinType=site&title=${title}&version=2`;
+}
 function hasCoordinates(row) { return row?.lat != null && row?.lng != null && row.lat !== '' && row.lng !== '' && Number.isFinite(Number(row.lat)) && Number.isFinite(Number(row.lng)) && Number(row.lat) >= 33 && Number(row.lat) <= 39 && Number(row.lng) >= 124 && Number(row.lng) <= 132; }
 function hasEvStation(row) { return row?.evStationConfirmed === true; }
 function evChargerTypes(row) {
@@ -110,7 +115,7 @@ function renderDetail(row) {
   const fields = [['지역',region],['공영/민영',category],['운영자',operator],['운영시간',hours],['주차 가능 면수',formatSpaces(row.totalSpaces)],['전기차 정보',evText],['주소',row.address,true],['이용 제한',restriction,true]];
   if (special && special !== String(fee.notice || '').trim() && special !== rawRestriction) fields.push(['특이사항', special, true]);
   fields.push(['지도 좌표', coord, true], ['기준일', basis, true], ['시설별 출처', sourceHtml, true]);
-  const mapsUrl = `https://map.naver.com/p/search/${encodeURIComponent(`${row.name || ''} ${row.address || ''}`)}`;
+  const mapsUrl = hasCoordinates(row) ? naverPinUrl(row.name, Number(row.lat), Number(row.lng)) : `https://map.naver.com/p/search/${encodeURIComponent(`${row.name || ''} ${row.address || ''}`)}`;
   detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(priceLabel(row))}</span></div>${renderFeePanel(row)}<div class="detail-grid">${fields.map(([label,value,wide]) => `<div class="detail-field${wide ? ' wide' : ''}"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value${label === '시설별 출처' ? ' detail-source-value' : ''}">${label === '시설별 출처' ? value : escapeHtml(value)}</span></div>`).join('')}</div><p class="detail-note">${hasEvStation(row) ? `충전기 종류: ${escapeHtml(chargerTypes.length ? chargerTypes.join(' · ') : '충전기 종류 미확인')}. ${escapeHtml(row.evNote || '커넥터 규격과 실시간 상태는 별도 확인해 주세요.')}${chargerSources.length ? ` · 근거 ${chargerSources.map((u) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>`).join(' · ')}` : ''}` : `원본의 전기차 구획 수만으로 충전소를 단정하지 않습니다. ${escapeHtml(row.evNote || '')}`}</p><div class="detail-actions"><a class="detail-action" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기</a></div>`;
 }
 function highlightSelectedRow() { document.querySelectorAll('.result-item').forEach((item) => item.classList.toggle('is-selected', item.dataset.id === state.selectedId)); }
