@@ -120,7 +120,7 @@ def main():
             check('천안제일약국' in detail and '심야 22:00~익일 01:00' in detail, '상세 운영시간')
             tel = page.locator('#medical-detail a[href^="tel:"]').count()
             naver = page.locator('#medical-detail a', has_text='네이버 지도').count()
-            kakao = page.locator('#medical-detail a', has_text='카카오 길찾기').count()
+            kakao = page.locator('#medical-detail a', has_text='카카오 지도').count()
             check(tel == 1 and naver == 1 and kakao == 1, f'상세 버튼 tel={tel} naver={naver} kakao={kakao}')
             popup = page.evaluate("() => { const el = document.querySelector('.leaflet-popup-content'); return el ? el.innerText : ''; }")
             check('천안제일약국' in popup, f'핀 팝업 열림: {popup.replace(chr(10), " | ")[:60]}')
