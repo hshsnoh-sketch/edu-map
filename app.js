@@ -218,7 +218,19 @@
       '<div class="pop-act">' + links + '<a href="#" data-open="' + esc(it.id) + '">자세히</a></div>';
   }
 
+  // 좌표가 있으면 텍스트 검색 대신 네이버 좌표 핀 링크를 쓴다(검색 표기 차이로 인한 '결과 없음' 방지).
+  function hasValidCoords(lat, lng) {
+    if (lat === null || lat === undefined || lat === '' || lng === null || lng === undefined || lng === '') return false;
+    var y = Number(lat), x = Number(lng);
+    return isFinite(y) && isFinite(x) && y >= 33 && y <= 39 && x >= 124 && x <= 132;
+  }
+  function naverPinUrl(name, lat, lng) {
+    var title = encodeURIComponent(String(name == null ? '' : name).trim() || '위치');
+    var inner = 'https://m.map.naver.com/?lng=' + lng + '&lat=' + lat + '&title=' + title + '&app=N&appMenu=location&menu=location&version=2&pinType=site';
+    return 'https://app.map.naver.com/launchApp/?app=Y&appMenu=location&fallbackUrl=' + encodeURIComponent(inner) + '&lat=' + lat + '&lng=' + lng + '&menu=location&pinType=site&title=' + title + '&version=2';
+  }
   function naverUrl(it) {
+    if (hasValidCoords(it.lat, it.lng)) return naverPinUrl(it.n, it.lat, it.lng);
     return 'https://map.naver.com/p/search/' + encodeURIComponent(it.n + ' ' + it.addr);
   }
 
