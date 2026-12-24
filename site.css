@@ -1,4 +1,5 @@
-/* Shared header, page-title, and seven-category navigation for the unified maps. */
+/* Shared header, page-title, and nine-category navigation for the unified maps.
+   두 저장소(good---price---map, edu-map)에 같은 파일을 둡니다. */
 .unified-brand {
   box-sizing: border-box;
   width: 100%; max-width: none; height: auto; min-height: 0; margin: 0;
@@ -15,6 +16,7 @@
 /* Keep all page-title text at the same visual scale below the shared navigation. */
 .banner h1.unified-page-title,
 .park-hero h1.unified-page-title,
+.fuel-hero h1.unified-page-title,
 .med-hero h1.unified-page-title,
 .benefit-banner h1.unified-page-title,
 .entries-banner h1.unified-page-title {
@@ -30,7 +32,7 @@
 }
 .shell > .unified-brand { padding-left: max(14px, calc((100vw - 1360px) / 2 + 18px)); padding-right: max(14px, calc((100vw - 1360px) / 2 + 18px)); }
 
-.modes { padding: 6px 0; background: #fbfcf8; border-bottom: 1px solid #e3e9e1; }
+.modes { position: relative; padding: 6px 0; background: #fbfcf8; border-bottom: 1px solid #e3e9e1; }
 .modes-in { box-sizing: border-box; display: flex; justify-content: center; align-items: stretch; gap: 5px; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 14px; }
 .modes-tabs { display: contents; }
 .mode { box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: auto; min-width: 92px; max-width: none; min-height: 40px; margin: 0; padding: 7px 16px; border: 1px solid transparent; border-radius: 10px; background: transparent; color: #596d5e; font: inherit; font-family: inherit; font-size: 14px; font-weight: 850; line-height: 1.1; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease; }
@@ -38,39 +40,79 @@
 .mode:focus-visible { outline: 2px solid #61856a; outline-offset: 2px; }
 .mode.is-on { background: #e6eee3; border-color: #c9d9c7; color: #2f6144; box-shadow: 0 2px 8px rgba(52, 78, 65, .08); }
 .mode-t { display: block; min-width: 0; overflow: visible; text-overflow: clip; white-space: nowrap; text-align: center; }
+/* ‹/› 손잡이는 모바일 가로 스크롤(≤900px)에서만 JS가 띄운다. */
+.modes-more { display: none; }
+
+/* 아홉 탭이 좁은 PC 폭(901~940px)에서도 한 줄에 들어가게 살짝 좁힌다. */
+@media (max-width: 940px) and (min-width: 901px) {
+  .modes-in { gap: 4px; padding: 0 10px; }
+  .mode { min-width: 84px; padding: 7px 12px; font-size: 13px; }
+}
+
+/* 2026-12-25: 9탭(공연·행사 추가) — ≤900px는 한 줄 가로 스크롤 + 양쪽 페이드 + 동그란 ‹/› 손잡이.
+   9탭을 그리드로 욱여넣으면 390px에서 글자가 10px 이하가 되고 320px에서는 넘친다. */
+@media (max-width: 900px) {
+  .modes { padding: 5px 0; }
+  .modes .modes-in {
+    display: flex; justify-content: flex-start; align-items: stretch; gap: 4px;
+    max-width: none; width: 100%; padding: 0 38px 0 10px;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; scroll-padding-left: 10px;
+  }
+  .modes .modes-in::-webkit-scrollbar { display: none; }
+  .modes .modes-in .mode {
+    width: auto; min-width: 0; max-width: none; flex: 0 0 auto; min-height: 36px;
+    padding: 7px 12px; font-size: 12.5px; letter-spacing: -.03em; scroll-snap-align: start;
+  }
+  .modes .modes-in .mode-t { white-space: nowrap; line-height: 1.1; }
+  .modes.has-next .modes-in {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+  }
+  .modes.has-prev .modes-in {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px);
+    mask-image: linear-gradient(to right, transparent 0, #000 36px);
+  }
+  .modes.has-prev.has-next .modes-in {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent);
+  }
+  .modes .modes-more {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 26px; height: 26px; display: grid; place-items: center; z-index: 3;
+    margin: 0; padding: 0; border: 1px solid #cfdccc; border-radius: 50%;
+    background: #fffefa; color: #3d5346; font: inherit; font-size: 15px; font-weight: 800; line-height: 1;
+    box-shadow: 0 1px 6px rgba(56, 79, 59, .16); cursor: pointer;
+  }
+  .modes .modes-more.is-prev { left: 5px; }
+  .modes .modes-more.is-next { right: 5px; }
+  .modes .modes-more[hidden] { display: none; }
+}
+
 @media (max-width: 640px) {
   .unified-brand { padding: 8px 12px; gap: 8px; }
   .unified-brand-title { font-size: 17px; }
   .unified-brand-meta { font-size: 10px; padding-left: 8px; }
   .shell > .unified-brand { padding: 8px 12px; }
-  .modes { padding: 5px 0; }
-  .modes .modes-in { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; padding: 0 4px; }
-  .modes .modes-in .mode { width: 100%; min-width: 0; min-height: 38px; padding: 6px 0; font-size: 11px; letter-spacing: -.04em; }
-  /* 8탭(주유 추가): 좁은 화면에서 '병원·약국'이 두 줄로 갈라지지 않게 한 줄 고정 */
-  .modes .modes-in .mode { padding-left: 0; padding-right: 0; }
-  .modes .modes-in .mode .mode-t { white-space: nowrap; line-height: 1.1; }
   .banner h1.unified-page-title,
   .park-hero h1.unified-page-title,
+  .fuel-hero h1.unified-page-title,
   .med-hero h1.unified-page-title,
   .benefit-banner h1.unified-page-title,
   .entries-banner h1.unified-page-title { font-size: 24px; line-height: 1.24; }
-}
-@media (max-width: 400px) {
-  .modes .modes-in { gap: 0; padding: 0 3px; }
-  .modes .modes-in .mode { font-size: 10.5px; letter-spacing: -.05em; }
 }
 @media (max-width: 360px) {
   .unified-brand { padding-right: 10px; padding-left: 10px; gap: 6px; }
   .unified-brand-title { font-size: 15px; }
   .unified-brand-meta { font-size: 9px; padding-left: 6px; }
   .shell > .unified-brand { padding-right: 10px; padding-left: 10px; }
-  .modes .modes-in { gap: 0; padding: 0 2px; }
-  .modes .modes-in .mode { min-height: 36px; padding: 5px 0; font-size: 9px; letter-spacing: -.055em; }
 }
-/* 2026-12-24: 320px 소형 화면에서 긴 제목이 깔끔하게 앉도록 살짝 줄이고 줄바꿈을 균형 있게 */
+/* 2026-12-24: 320px 소형 화면에서 긴 제목(할인·주유·병원·약국·혜택)이 깔끔하게 앉도록 살짝 줄이고 줄바꿈을 균형 있게 */
 @media (max-width: 380px) {
   .banner h1.unified-page-title,
   .park-hero h1.unified-page-title,
+  .fuel-hero h1.unified-page-title,
   .med-hero h1.unified-page-title,
   .benefit-banner h1.unified-page-title { font-size: clamp(17.5px, 5.5vw, 20px); line-height: 1.28; text-wrap: balance; }
 }

@@ -236,23 +236,23 @@ def check_copy():
             continue
         err('외부 자산 참조: ' + url)
 
-    # 상단 8개 지도 탭: 다섯 지도와 같은 순서·디자인, 공통 제목 아래
+    # 상단 9개 지도 탭: 다섯 지도와 같은 순서·디자인, 공통 제목 아래
     i_modes = html.find('class="modes"')
     if i_modes < 0:
-        err('최상단 8개 지도 탭 없음(.modes)')
+        err('최상단 9개 지도 탭 없음(.modes)')
     elif i_tabs >= 0 and i_modes > i_tabs:
-        err('8개 지도 탭이 분류 탭보다 아래에 있음')
+        err('9개 지도 탭이 분류 탭보다 아래에 있음')
     for href in (SIBLING, SIBLING + '?mode=tasty', './', SIBLING + 'parking.html', SIBLING + 'fuel.html',
-                 SIBLING + 'medical.html', SIBLING + 'benefits/', SIBLING + 'entries/'):
+                 SIBLING + 'medical.html', SIBLING + 'benefits/', SIBLING + 'entries/', SIBLING + 'events/'):
         if 'href="%s"' % href not in html:
-            err('8개 지도 탭 링크 누락: ' + href)
+            err('9개 지도 탭 링크 누락: ' + href)
     for lab in ('<span class="mode-t">할인</span>', '<span class="mode-t">맛집</span>',
                 '<span class="mode-t">학원</span>', '<span class="mode-t">주차</span>',
                 '<span class="mode-t">주유</span>',
                 '<span class="mode-t">병원·약국</span>', '<span class="mode-t">혜택</span>',
-                '<span class="mode-t">응모</span>'):
+                '<span class="mode-t">응모</span>', '<span class="mode-t">공연·행사</span>'):
         if lab not in html:
-            err('8개 지도 탭 라벨 누락: ' + lab)
+            err('9개 지도 탭 라벨 누락: ' + lab)
     if 'class="mode is-on"' not in html or 'aria-current="page"' not in html:
         err('학원 지도 탭이 active(aria-current)로 표시되지 않음')
     _e = html.find('>할인</span>')
@@ -263,8 +263,20 @@ def check_copy():
     _m = html.find('>병원·약국</span>')
     _b = html.find('>혜택</span>')
     _en = html.find('>응모</span>')
-    if not (0 <= _e < _t < _s < _p < _f < _m < _b < _en):
-        err('8개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 주유 → 병원·약국 → 혜택 → 응모가 아님')
+    _ev = html.find('>공연·행사</span>')
+    if not (0 <= _e < _t < _s < _p < _f < _m < _b < _en < _ev):
+        err('9개 지도 탭 순서가 할인 → 맛집 → 학원 → 주차 → 주유 → 병원·약국 → 혜택 → 응모 → 공연·행사가 아님')
+    # 2026-12-25: 9탭 공용 모바일 가로 스크롤 스타일·다른 페이지 탭 링크
+    _site_css = open(os.path.join(ROOT, 'site.css'), encoding='utf-8').read()
+    for need in ('.modes-more', 'overflow-x: auto', '@media (max-width: 900px)'):
+        if need not in _site_css:
+            err('site.css 9탭 모바일 가로 스크롤 스타일 누락: ' + need)
+    if 'repeat(8,' in _site_css:
+        err('site.css에 8탭 그리드 규칙이 남아 있음')
+    for _other in ('parking.html', 'medical.html'):
+        _oh = open(os.path.join(ROOT, _other), encoding='utf-8').read()
+        if ('href="%sevents/"' % SIBLING) not in _oh or '<span class="mode-t">공연·행사</span>' not in _oh:
+            err('공연·행사 탭 링크 누락: ' + _other)
     for cls in ('.modes{', '.modes-in{', '.mode{', '.mode.is-on{'):
         if cls not in css:
             err('지도 탭 기본 스타일 누락: ' + cls)

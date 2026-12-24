@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-# 천안·아산 내 아이 교육지도 (학원 — 상단 8탭: 할인·맛집·학원·주차·주유·병원·약국·혜택·응모)
+# 천안·아산 내 아이 교육지도 (학원 — 상단 9탭: 할인·맛집·학원·주차·주유·병원·약국·혜택·응모·공연·행사)
 Sitemap: https://hshsnoh-sketch.github.io/edu-map/sitemap.xml

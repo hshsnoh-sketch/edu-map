@@ -18,7 +18,7 @@
   var FEEDBACK_URL = 'https://agent-talk-webapp.onrender.com/api/map-feedback';
   var CONFIG = window.MAP_SITE || {};
   var GUIDE = CONFIG.guide || {};
-  var TABS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '응모', '혜택'];
+  var TABS = ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모', '공연·행사'];
   var KINDS = ['오류 수정', '폐업·변경', '신규 등록 요청', '기타'];
   var COMMON_ROWS = [
     ['접속 통계', 'Google Analytics(GA4) 접속 통계만 봅니다. 이름·전화번호·이메일 같은 개인정보를 수집하지 않습니다.'],
@@ -361,6 +361,91 @@
     return modal;
   }
 
+  /* ── 상단 지도 탭 가로 스크롤(≤900px) ───────────────────────────────
+     9탭(공연·행사 추가)은 좁은 화면에서 한 줄 가로 스크롤로 두고,
+     양쪽이 더 있을 때만 페이드 + 동그란 ‹/› 손잡이를 띄운다. (site.css와 짝) */
+  var MODE_OVERFLOW_SLACK = 4;
+
+  function bindModeStrip(nav) {
+    var inEl = nav.querySelector('.modes-in');
+    if (!inEl) return;
+    var prev = nav.querySelector('.modes-more.is-prev');
+    var next = nav.querySelector('.modes-more.is-next');
+    if (!prev) {
+      prev = el('button', { 'class': 'modes-more is-prev', type: 'button', 'aria-label': '이전 탭 보기', hidden: 'hidden' }, '‹');
+      nav.appendChild(prev);
+    }
+    if (!next) {
+      next = el('button', { 'class': 'modes-more is-next', type: 'button', 'aria-label': '다음 탭 보기', hidden: 'hidden' }, '›');
+      nav.appendChild(next);
+    }
+    var wasOverflow = false;
+
+    function overflowNow() { return inEl.scrollWidth - inEl.clientWidth > MODE_OVERFLOW_SLACK; }
+    function sync() {
+      var overflow = overflowNow();
+      var prevOn = overflow && inEl.scrollLeft > MODE_OVERFLOW_SLACK;
+      var nextOn = overflow && (inEl.scrollLeft + inEl.clientWidth) < (inEl.scrollWidth - MODE_OVERFLOW_SLACK);
+      nav.classList.toggle('has-prev', prevOn);
+      nav.classList.toggle('has-next', nextOn);
+      prev.hidden = !prevOn;
+      next.hidden = !nextOn;
+      wasOverflow = overflow;
+    }
+    function activeVisible() {
+      var active = inEl.querySelector('.mode.is-on');
+      if (!active) return true;
+      var box = active.getBoundingClientRect();
+      var view = inEl.getBoundingClientRect();
+      return box.left >= view.left - 1 && box.right <= view.right + 1;
+    }
+    function scrollActiveIntoView() {
+      if (!overflowNow()) return;
+      var active = inEl.querySelector('.mode.is-on');
+      if (!active) return;
+      var box = active.getBoundingClientRect();
+      var view = inEl.getBoundingClientRect();
+      var leftVisible = box.left - view.left;
+      var rightVisible = box.right - view.left;
+      var maxLeft = inEl.scrollWidth - inEl.clientWidth;
+      if (rightVisible > inEl.clientWidth - 44) {
+        inEl.scrollLeft = Math.min(inEl.scrollLeft + (rightVisible - (inEl.clientWidth - 44)), maxLeft);
+      } else if (leftVisible < 8) {
+        inEl.scrollLeft = Math.max(0, inEl.scrollLeft + leftVisible - 10);
+      }
+    }
+    function step() { return Math.max(120, Math.round(inEl.clientWidth * 0.6)); }
+
+    prev.addEventListener('click', function () {
+      if (inEl.scrollBy) inEl.scrollBy({ left: -step(), behavior: 'smooth' });
+      else inEl.scrollLeft = inEl.scrollLeft - step();
+    });
+    next.addEventListener('click', function () {
+      if (inEl.scrollBy) inEl.scrollBy({ left: step(), behavior: 'smooth' });
+      else inEl.scrollLeft = inEl.scrollLeft + step();
+    });
+    inEl.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', function () {
+      sync();
+      // 폭이 바뀌어 지금 보고 있는 탭이 화면 밖으로 밀렸으면 다시 보이게 맞춘다.
+      if (overflowNow() && !activeVisible()) { scrollActiveIntoView(); sync(); }
+    });
+    window.addEventListener('load', function () { scrollActiveIntoView(); sync(); });
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(sync).observe(inEl); } catch (e) {}
+    }
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { scrollActiveIntoView(); sync(); }).catch(function () {});
+    }
+    scrollActiveIntoView();
+    sync();
+    window.setTimeout(function () { scrollActiveIntoView(); sync(); }, 120);
+  }
+
+  function initModeStrips() {
+    Array.prototype.forEach.call(document.querySelectorAll('.modes'), bindModeStrip);
+  }
+
   function ensure() {
     if (!document.getElementById('siteGuideModal')) {
       document.body.appendChild(buildGuide());
@@ -371,6 +456,7 @@
   }
 
   function boot() {
+    initModeStrips();
     // 창은 그때 만들어 올린다 — 화면을 열자마자 숨은 입력 폼을 만들지 않는다.
     document.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest(OPEN_BUTTONS) : null;

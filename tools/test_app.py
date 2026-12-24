@@ -152,8 +152,8 @@ def main():
             check(6 <= st['tabsTop'] - st['srcbarBottom'] <= 16 and 6 <= st['controlsTop'] - st['tabsBottom'] <= 16,
                   f"PC 기준·칩·필터바 사이 간격 ({st['tabsTop'] - st['srcbarBottom']:.0f}px / {st['controlsTop'] - st['tabsBottom']:.0f}px)")
             GPM = 'https://hshsnoh-sketch.github.io/good---price---map/'
-            check(st['modes'] == ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모'], f"지도 탭 순서·라벨: {st['modes']}")
-            check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './', GPM + 'parking.html', GPM + 'fuel.html', GPM + 'medical.html', GPM + 'benefits/', GPM + 'entries/'], f"지도 탭 링크: {st['modeHrefs']}")
+            check(st['modes'] == ['할인', '맛집', '학원', '주차', '주유', '병원·약국', '혜택', '응모', '공연·행사'], f"지도 탭 순서·라벨: {st['modes']}")
+            check(st['modeHrefs'] == [GPM, GPM + '?mode=tasty', './', GPM + 'parking.html', GPM + 'fuel.html', GPM + 'medical.html', GPM + 'benefits/', GPM + 'entries/', GPM + 'events/'], f"지도 탭 링크: {st['modeHrefs']}")
             check(st['modeCurrent'][2] == 'page' and st['modeCurrent'][0] is None and st['modeCurrent'][3] is None, '학원 지도 탭이 현재 화면으로 표시')
             check(len(set(st['modeTops'])) == 1 and max(st['modeTrunc']) <= 1, 'PC 지도 탭 한 줄·글자 잘림 없음')
             check(st['nAll'] == '3,009' and st['nStudy'] == '1,900' and st['nSport'] == '410' and st['nArt'] == '699', '분류 건수 표시')
