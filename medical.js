@@ -147,11 +147,12 @@ function renderDetail(row) {
 }
 
 function popupHtml(row) {
+  const links = mapLinks(row);
   return `<div class="popup-title">${escapeHtml(row.name)}</div>
     <div class="popup-sub">${escapeHtml(row.address)}</div>
     <div class="popup-hours">${escapeHtml(hoursFirst(row))}</div>
     <div class="popup-badges">${badges(row).map(([, t]) => `<span class="popup-badge">${escapeHtml(t)}</span>`).join('')}${row.phone ? `<span class="popup-badge">${escapeHtml(row.phone)}</span>` : ''}</div>
-    <a class="popup-link" href="${mapLinks(row).naver}" target="_blank" rel="noopener noreferrer">네이버 지도로 열기 ↗</a>`;
+    <div class="popup-links"><a class="popup-link" href="${links.naver}" target="_blank" rel="noopener noreferrer">네이버 지도로 열기 ↗</a><a class="popup-link" href="${links.kakao}" target="_blank" rel="noopener noreferrer">카카오 지도로 열기 ↗</a></div>`;
 }
 
 function makeMarker(row) {
@@ -380,7 +381,7 @@ function wireControls() {
 async function start() {
   wireControls();
   try {
-    const response = await fetch(DATA_URL, { cache: 'no-store' });
+    const response = await fetch(DATA_URL, { cache: 'no-cache' });
     if (!response.ok) throw new Error(`의료기관 데이터 응답 ${response.status}`);
     const data = await response.json();
     state.rows = data.items || [];

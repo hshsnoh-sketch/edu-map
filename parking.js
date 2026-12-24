@@ -42,6 +42,12 @@ function buildNaverSearchQuery(name, addr, extra) {
 function naverSearchUrl(name, addr, extra) {
   return `https://map.naver.com/p/search/${encodeURIComponent(buildNaverSearchQuery(name, addr, extra))}`;
 }
+// 카카오는 좌표 핀 보기(link/map), 좌표가 없으면 검색 링크를 쓴다.
+function kakaoMapUrl(row) {
+  const safeName = String(row.name || '').replace(/,/g, ' ').trim();
+  if (hasCoordinates(row)) return `https://map.kakao.com/link/map/${encodeURIComponent(safeName)},${row.lat},${row.lng}`;
+  return `https://map.kakao.com/link/search/${encodeURIComponent(buildNaverSearchQuery(row.name, row.address, row.region || ''))}`;
+}
 function hasCoordinates(row) { return row?.lat != null && row?.lng != null && row.lat !== '' && row.lng !== '' && Number.isFinite(Number(row.lat)) && Number.isFinite(Number(row.lng)) && Number(row.lat) >= 33 && Number(row.lat) <= 39 && Number(row.lng) >= 124 && Number(row.lng) <= 132; }
 function hasEvStation(row) { return row?.evStationConfirmed === true; }
 function evChargerTypes(row) {
@@ -141,7 +147,8 @@ function renderDetail(row) {
   if (special && special !== String(fee.notice || '').trim() && special !== rawRestriction) fields.push(['특이사항', special, true]);
   fields.push(['지도 좌표', coord, true], ['기준일', basis, true], ['시설별 출처', sourceHtml, true]);
   const mapsUrl = naverSearchUrl(row.name, row.address, row.region || '');
-  detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(priceLabel(row))}</span></div>${renderFeePanel(row)}<div class="detail-grid">${fields.map(([label,value,wide]) => `<div class="detail-field${wide ? ' wide' : ''}"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value${label === '시설별 출처' ? ' detail-source-value' : ''}">${label === '시설별 출처' ? value : escapeHtml(value)}</span></div>`).join('')}</div><p class="detail-note">${hasEvStation(row) ? `충전기 종류: ${escapeHtml(chargerTypes.length ? chargerTypes.join(' · ') : '충전기 종류 미확인')}. ${escapeHtml(row.evNote || '커넥터 규격과 실시간 상태는 별도 확인해 주세요.')}${chargerSources.length ? ` · 근거 ${chargerSources.map((u) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>`).join(' · ')}` : ''}` : `원본의 전기차 구획 수만으로 충전소를 단정하지 않습니다. ${escapeHtml(row.evNote || '')}`}</p><div class="detail-actions"><a class="detail-action" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기</a></div>`;
+  const kakaoUrl = kakaoMapUrl(row);
+  detail.innerHTML = `<div class="detail-top"><div><div class="detail-kicker">PARKING INFO</div><h2>${escapeHtml(row.name)}</h2></div><span class="type-badge">${escapeHtml(priceLabel(row))}</span></div>${renderFeePanel(row)}<div class="detail-grid">${fields.map(([label,value,wide]) => `<div class="detail-field${wide ? ' wide' : ''}"><span class="detail-label">${escapeHtml(label)}</span><span class="detail-value${label === '시설별 출처' ? ' detail-source-value' : ''}">${label === '시설별 출처' ? value : escapeHtml(value)}</span></div>`).join('')}</div><p class="detail-note">${hasEvStation(row) ? `충전기 종류: ${escapeHtml(chargerTypes.length ? chargerTypes.join(' · ') : '충전기 종류 미확인')}. ${escapeHtml(row.evNote || '커넥터 규격과 실시간 상태는 별도 확인해 주세요.')}${chargerSources.length ? ` · 근거 ${chargerSources.map((u) => `<a href="${escapeHtml(u)}" target="_blank" rel="noopener noreferrer">출처 ↗</a>`).join(' · ')}` : ''}` : `원본의 전기차 구획 수만으로 충전소를 단정하지 않습니다. ${escapeHtml(row.evNote || '')}`}</p><div class="detail-actions"><a class="detail-action" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">네이버 지도에서 위치 보기</a><a class="detail-action" href="${kakaoUrl}" target="_blank" rel="noopener noreferrer">카카오 지도</a></div>`;
 }
 function highlightSelectedRow() { document.querySelectorAll('.result-item').forEach((item) => item.classList.toggle('is-selected', item.dataset.id === state.selectedId)); }
 function renderRows(rows) {
@@ -187,6 +194,6 @@ function wireControls() {
   $('#locate-me').addEventListener('click',() => { if(!navigator.geolocation){$('#map-status').textContent='이 브라우저는 현재 위치를 지원하지 않습니다.';return;} $('#map-status').textContent='현재 위치를 확인하고 있어요…'; navigator.geolocation.getCurrentPosition((p)=>{const ll=[p.coords.latitude,p.coords.longitude]; state.userLayer.clearLayers(); if(Number.isFinite(p.coords.accuracy) && p.coords.accuracy>0) L.circle(ll,{radius:p.coords.accuracy,color:'#4d8177',weight:1,fillColor:'#4d8177',fillOpacity:.12}).addTo(state.userLayer); L.circleMarker(ll,{radius:7,color:'#fffefa',weight:2,fillColor:'#2f6b53',fillOpacity:1,title:'내 위치'}).addTo(state.userLayer); state.map.flyTo(ll,15,{duration:.65});$('#map-status').textContent='내 위치로 이동했어요. 위치는 이 기기에서만 사용합니다.';},()=>{$('#map-status').textContent='위치 권한을 허용하면 현재 위치로 이동할 수 있어요.'},{enableHighAccuracy:false,timeout:8000,maximumAge:300000}); });
 }
 async function start() {
-  wireControls(); try { const response=await fetch(DATA_URL,{cache:'no-store'}); if(!response.ok) throw new Error(`주차장 데이터 응답 ${response.status}`); const data=await response.json(); state.rows=data.items || []; initMap(state.rows); applyFilters(); } catch(error) { console.error('주차장 자료를 불러오지 못했습니다.',error); $('#result-list').innerHTML='<div class="empty-results">공식 주차장 자료를 불러오지 못했어요.<br>페이지를 새로고침해 주세요.</div>'; $('#results-summary').textContent='공식 주차장 자료를 불러오지 못했습니다.'; $('#map-status').textContent='주차장 데이터 연결을 확인해 주세요.'; }
+  wireControls(); try { const response=await fetch(DATA_URL,{cache:'no-cache'}); if(!response.ok) throw new Error(`주차장 데이터 응답 ${response.status}`); const data=await response.json(); state.rows=data.items || []; initMap(state.rows); applyFilters(); } catch(error) { console.error('주차장 자료를 불러오지 못했습니다.',error); $('#result-list').innerHTML='<div class="empty-results">공식 주차장 자료를 불러오지 못했어요.<br>페이지를 새로고침해 주세요.</div>'; $('#results-summary').textContent='공식 주차장 자료를 불러오지 못했습니다.'; $('#map-status').textContent='주차장 데이터 연결을 확인해 주세요.'; }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();

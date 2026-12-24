@@ -212,6 +212,7 @@
     var links = '';
     if (it.tel) links += '<a href="tel:' + esc(it.tel) + '">전화</a>';
     links += '<a href="' + naverUrl(it) + '" target="_blank" rel="noopener">네이버 지도</a>';
+    links += '<a href="' + kakaoUrl(it) + '" target="_blank" rel="noopener">카카오 지도</a>';
     return '<p class="pop-name">' + esc(it.n) + '</p>' +
       '<p class="pop-meta">' + esc(it.cat) + ' · ' + esc(it.sub) + (it.dong ? ' · ' + esc(it.dong) : '') + '</p>' +
       '<p class="pop-meta">' + esc(it.addr) + '</p>' +
@@ -248,6 +249,14 @@
   function naverUrl(it) {
     var extra = (it.gu || '') + ' ' + (it.dong || '');
     return 'https://map.naver.com/p/search/' + encodeURIComponent(buildNaverSearchQuery(it.n, it.addr, extra));
+  }
+  // 카카오는 좌표 핀 보기(link/map). 좌표가 없는 항목은 이름+주소 검색으로 보낸다.
+  function kakaoUrl(it) {
+    var safe = String(it.n || '').replace(/,/g, ' ').trim();
+    if (it.lat != null && it.lng != null) {
+      return 'https://map.kakao.com/link/map/' + encodeURIComponent(safe) + ',' + it.lat + ',' + it.lng;
+    }
+    return 'https://map.kakao.com/link/search/' + encodeURIComponent(safe + ' ' + String(it.addr || ''));
   }
 
   function setZoomHint(message) {
@@ -334,6 +343,7 @@
     var acts = '';
     if (it.tel) acts += '<a class="act act--tel" href="tel:' + esc(it.tel) + '">📞 ' + esc(it.tel) + '</a>';
     acts += '<a class="act act--naver" href="' + naverUrl(it) + '" target="_blank" rel="noopener">네이버 지도</a>';
+    acts += '<a class="act act--kakao" href="' + kakaoUrl(it) + '" target="_blank" rel="noopener">카카오 지도</a>';
     if (it.lat != null) acts += '<button class="act act--zoom" type="button" id="actZoom">건물 확대(19)</button>';
     $('sheetActs').innerHTML = acts;
 

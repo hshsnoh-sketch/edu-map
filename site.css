@@ -67,3 +67,10 @@
   .modes .modes-in { gap: 0; padding: 0 2px; }
   .modes .modes-in .mode { min-height: 36px; padding: 5px 0; font-size: 9px; letter-spacing: -.055em; }
 }
+/* 2026-12-24: 320px 소형 화면에서 긴 제목이 깔끔하게 앉도록 살짝 줄이고 줄바꿈을 균형 있게 */
+@media (max-width: 380px) {
+  .banner h1.unified-page-title,
+  .park-hero h1.unified-page-title,
+  .med-hero h1.unified-page-title,
+  .benefit-banner h1.unified-page-title { font-size: clamp(17.5px, 5.5vw, 20px); line-height: 1.28; text-wrap: balance; }
+}

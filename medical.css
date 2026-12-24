@@ -156,7 +156,9 @@ button{cursor:pointer}
 .popup-hours{color:#4f6b57;font-size:9.5px;font-weight:750;line-height:1.4;margin-top:3px}
 .popup-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
 .popup-badge{padding:4px 6px;border-radius:999px;background:#edf4ec;color:#506951;font-size:9px;font-weight:750}
-.popup-link{display:inline-block;margin-top:7px;color:#2f6b53;font-size:9.5px;font-weight:800;text-decoration:none}
+.popup-links{display:flex;gap:5px;margin-top:7px}
+.popup-link{display:inline-flex;align-items:center;justify-content:center;flex:1;min-height:26px;padding:4px 7px;border:1px solid #dce5da;border-radius:8px;background:#f8faf6;color:#45604d;font-size:9px;font-weight:800;text-decoration:none;white-space:nowrap}
+.popup-link:hover{background:#edf4ec}
 .leaflet-control-zoom a{color:#405b49!important}
 @media(max-width:900px){
   .med-hero{padding-top:10px}
